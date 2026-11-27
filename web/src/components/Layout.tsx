@@ -5,7 +5,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   return (
     <div className="app">
       <header className="site-header">
-        <span className="brand">🌱 Beyond Text</span>
+        <span className="brand">🌱 Second Perspective</span>
         <span className="tag">Research prototype</span>
       </header>
       {!isConfigured && (

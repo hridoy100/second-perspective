@@ -1,4 +1,4 @@
--- Beyond Text: initial schema
+-- Second Perspective: initial schema
 -- Participants type only a name (no auth). The browser uses the public anon key, so RLS
 -- lets anon INSERT into participant-facing tables and never SELECT. Researchers read the data
 -- in the Supabase dashboard (Table editor → export CSV).

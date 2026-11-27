@@ -34,7 +34,8 @@ export default function Welcome() {
 
   return (
     <form className="card" onSubmit={start}>
-      <h1>Seeing a hard moment differently</h1>
+      <h1>Second Perspective</h1>
+      <p className="tagline">Another way to see a hard moment.</p>
       <p>
         When something goes wrong, our first thought about it is often harsher than the facts. In this study you'll
         describe an everyday situation and the thought it brought up, and the prototype will suggest another way of

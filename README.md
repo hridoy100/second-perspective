@@ -1,4 +1,8 @@
-# Beyond Text: Experience-Grounded Cognitive Reframing
+# Second Perspective
+
+*Another way to see a hard moment.*
+
+Report title: **Beyond Text: Experience-Grounded Cognitive Reframing with Real-Life Video Narratives**
 
 A course research prototype (HCI, Milestone 2). Participants describe a situation and a negative thought. The site
 returns an AI-generated reframe, and in the *video* condition also 1–2 timestamped real-life YouTube clips with an

@@ -1,4 +1,4 @@
-# Beyond Text: Milestone 2 Plan
+# Second Perspective: Milestone 2 Plan
 
 **Focus: Milestone 2 only.** Run 3–4 formative interviews in which participants use a live website that
 shows (1) text-only reframing and (2) reframing + real-life video clips. M3 work (full usability study, video
