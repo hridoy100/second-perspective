@@ -1,0 +1,78 @@
+import { useState, type FormEvent } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { createParticipant } from "../lib/api";
+import { setLastResult, setParticipant } from "../lib/session";
+import type { Condition } from "../types";
+
+export default function Welcome() {
+  const nav = useNavigate();
+  const [params] = useSearchParams();
+  const [name, setName] = useState("");
+  const [agree, setAgree] = useState(false);
+  // Researchers pick the condition via ?c=text / ?c=video, or the settings panel below.
+  const [condition, setCond] = useState<Condition>(params.get("c") === "text" ? "text" : "video");
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+
+  async function start(e: FormEvent) {
+    e.preventDefault();
+    if (!name.trim() || !agree) return;
+    setBusy(true);
+    setErr("");
+    const id = crypto.randomUUID();
+    try {
+      await createParticipant(id, name.trim());
+      setParticipant({ id, name: name.trim(), condition });
+      setLastResult(null);
+      nav("/write");
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : "Could not start the session.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <form className="card" onSubmit={start}>
+      <h1>Seeing a hard moment differently</h1>
+      <p>
+        When something goes wrong, our first thought about it is often harsher than the facts. In this study you'll
+        describe an everyday situation and the thought it brought up. The prototype will suggest another way of
+        looking at it{condition === "video" ? ", along with short real-life video stories from people who faced something similar" : ""}.
+      </p>
+      <ul className="muted">
+        <li>Takes about 10–15 minutes. You can stop at any time.</li>
+        <li>You don't need to share anything personal: example situations are provided.</li>
+        <li>What you type and your ratings are saved for our course research project.</li>
+        <li>This is not therapy or medical advice.</li>
+      </ul>
+
+      <label className="field">
+        <span>Your name</span>
+        <input value={name} onChange={(e) => setName(e.target.value)} maxLength={100} autoComplete="off" required />
+      </label>
+
+      <label className="check">
+        <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
+        I'm 18 or older and agree to take part in this study.
+      </label>
+
+      <details className="researcher">
+        <summary>Researcher settings</summary>
+        <div className="row">
+          <label className="check">
+            <input type="radio" name="cond" checked={condition === "text"} onChange={() => setCond("text")} /> Text-only reframe
+          </label>
+          <label className="check">
+            <input type="radio" name="cond" checked={condition === "video"} onChange={() => setCond("video")} /> Reframe + video stories
+          </label>
+        </div>
+      </details>
+
+      {err && <p className="error">{err}</p>}
+      <button type="submit" disabled={!name.trim() || !agree || busy}>
+        {busy ? "Starting…" : "Start"}
+      </button>
+    </form>
+  );
+}

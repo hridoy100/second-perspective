@@ -1,0 +1,11 @@
+# Minimal Supabase CLI config. `npx supabase link --project-ref <ref>` fills in the rest.
+project_id = "cognitive-reframing"
+
+[functions.reframe]
+# Public endpoint (there's no login). JWT check is off so it works with both the legacy
+# anon key and the newer sb_publishable_ keys; the public key gives no real protection anyway.
+verify_jwt = false
+
+[functions.index-segments]
+# Protected by the x-admin-token header instead.
+verify_jwt = false

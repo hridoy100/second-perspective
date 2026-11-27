@@ -1,0 +1,19 @@
+[
+  {
+    "id": "TEMPLATE_channel_videoid_start",
+    "video_id": "REPLACE_WITH_YOUTUBE_ID",
+    "channel": "Soft White Underbelly",
+    "title": "Exact video title as on YouTube",
+    "start_seconds": 0,
+    "end_seconds": 90,
+    "speaker_context": "Short neutral description, e.g. 'Former college athlete in his 30s'",
+    "challenge": "What they struggled with, in one sentence",
+    "how_they_coped": "What changed or what they did, in one sentence",
+    "summary": "2-3 sentence summary of what is said in THIS clip only",
+    "themes": ["rejection"],
+    "thinking_traps": ["overgeneralizing"],
+    "content_warnings": [],
+    "transcript_excerpt": "Paste the transcript text for start..end here (scripts/fetch_transcript.py prints it)",
+    "verified": false
+  }
+]

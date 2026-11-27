@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.env
+.env.local
+web/.env
+web/.env.local
+supabase/.temp/
+supabase/.branches/
+supabase/functions/.env
+__pycache__/
+.venv/
+data/transcripts/
+.DS_Store
+.claude/
+*.tsbuildinfo
