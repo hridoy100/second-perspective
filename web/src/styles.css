@@ -126,3 +126,23 @@ button.link { background: none; color: var(--accent); padding: 0 6px; text-decor
   .row.end { justify-content: stretch; }
   .row.end button { flex: 1; }
 }
+
+/* Study flow */
+.step { font-size: 0.85rem; color: var(--muted); margin: 0 0 8px; text-transform: uppercase; letter-spacing: 0.04em; }
+.choice { border: none; padding: 0; margin: 0 0 16px; }
+.choice legend { font-weight: 600; margin-bottom: 4px; padding: 0; }
+.choice .check { margin: 6px 0; }
+
+/* Video-diary mockup */
+.mock { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0 6px; }
+.mock-title { font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; }
+.mock-screen {
+  border: 2px solid var(--border); border-radius: 18px; padding: 12px; min-height: 140px;
+  background: var(--bg); display: flex; flex-direction: column; gap: 6px; justify-content: center;
+}
+.mock-screen p { margin: 0; }
+.mock-screen.record { align-items: center; font-size: 1.4rem; font-weight: 600; }
+.rec-dot { width: 18px; height: 18px; border-radius: 50%; background: #d93025; display: inline-block; }
+.mock-btn { align-self: flex-start; font-size: 0.8rem; border: 1px solid var(--border); border-radius: 8px; padding: 2px 8px; }
+.mock-video { background: #000; color: #fff; border-radius: 8px; height: 56px; display: flex; align-items: center; justify-content: center; }
+@media (max-width: 600px) { .mock { grid-template-columns: 1fr; } }

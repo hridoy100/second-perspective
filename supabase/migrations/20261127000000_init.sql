@@ -11,6 +11,7 @@ create extension if not exists vector with schema extensions;
 create table public.participants (
   id          uuid primary key,              -- generated in the browser
   name        text not null check (char_length(name) between 1 and 100),
+  condition_order text check (condition_order in ('text-first', 'video-first')),
   created_at  timestamptz not null default now()
 );
 
@@ -47,6 +48,7 @@ create table public.entries (
   id               uuid primary key default gen_random_uuid(),
   participant_id   uuid references public.participants(id) on delete cascade,
   condition        text not null check (condition in ('text', 'video')),
+  round            smallint,        -- 1 = Version A, 2 = Version B, in the participant's session
   situation        text not null,
   thought          text not null,
   analysis         jsonb,           -- themes, thinking traps, summary from the LLM
@@ -87,6 +89,17 @@ create table public.events (
 );
 
 -- ---------------------------------------------------------------------------
+-- Study responses: end-of-session questionnaires (comparison, video-diary concept)
+-- ---------------------------------------------------------------------------
+create table public.study_responses (
+  id              uuid primary key default gen_random_uuid(),
+  participant_id  uuid references public.participants(id) on delete cascade,
+  section         text not null check (section in ('comparison', 'video_diary')),
+  answers         jsonb not null,
+  created_at      timestamptz not null default now()
+);
+
+-- ---------------------------------------------------------------------------
 -- Row level security
 -- ---------------------------------------------------------------------------
 alter table public.participants enable row level security;
@@ -94,11 +107,13 @@ alter table public.segments     enable row level security;
 alter table public.entries      enable row level security;
 alter table public.feedback     enable row level security;
 alter table public.events       enable row level security;
+alter table public.study_responses enable row level security;
 
--- Browser (anon) may only insert into these three; no reads.
+-- Browser (anon) may only insert into these four; no reads.
 create policy "anon insert participants" on public.participants for insert to anon with check (true);
 create policy "anon insert feedback"     on public.feedback     for insert to anon with check (true);
 create policy "anon insert events"       on public.events       for insert to anon with check (true);
+create policy "anon insert responses"    on public.study_responses for insert to anon with check (true);
 -- entries and segments: no anon policies → only the edge functions (service role) touch them.
 
 -- ---------------------------------------------------------------------------

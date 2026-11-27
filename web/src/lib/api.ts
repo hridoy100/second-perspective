@@ -1,17 +1,18 @@
 import { FunctionsHttpError } from "@supabase/supabase-js";
 import { isConfigured, supabase } from "./supabase";
-import type { Condition, Ratings, ReframeResult } from "../types";
+import type { Condition, Order, Ratings, ReframeResult } from "../types";
 import { mockReframe } from "./mock";
 
-export async function createParticipant(id: string, name: string): Promise<void> {
+export async function createParticipant(id: string, name: string, order: Order): Promise<void> {
   if (!supabase) return;
-  const { error } = await supabase.from("participants").insert({ id, name });
+  const { error } = await supabase.from("participants").insert({ id, name, condition_order: order });
   if (error) throw new Error(error.message);
 }
 
 export async function requestReframe(args: {
   participant_id: string;
   condition: Condition;
+  round: 1 | 2;
   situation: string;
   thought: string;
 }): Promise<ReframeResult> {
@@ -45,4 +46,14 @@ export function logEvent(participant_id: string | undefined, entry_id: string | 
     .from("events")
     .insert({ participant_id, entry_id, type, payload: payload ?? null })
     .then(({ error }) => error && console.warn("logEvent failed", error.message));
+}
+
+export async function saveStudyResponse(
+  participant_id: string,
+  section: "comparison" | "video_diary",
+  answers: Record<string, unknown>,
+): Promise<void> {
+  if (!supabase) return;
+  const { error } = await supabase.from("study_responses").insert({ participant_id, section, answers });
+  if (error) throw new Error(error.message);
 }

@@ -2,15 +2,15 @@ import { useState, type FormEvent } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { createParticipant } from "../lib/api";
 import { setLastResult, setParticipant } from "../lib/session";
-import type { Condition } from "../types";
+import type { Order } from "../types";
 
 export default function Welcome() {
   const nav = useNavigate();
   const [params] = useSearchParams();
   const [name, setName] = useState("");
   const [agree, setAgree] = useState(false);
-  // Researchers pick the condition via ?c=text / ?c=video, or the settings panel below.
-  const [condition, setCond] = useState<Condition>(params.get("c") === "text" ? "text" : "video");
+  // Researchers set the order via ?order=text-first / ?order=video-first, or the settings panel below.
+  const [order, setOrder] = useState<Order>(params.get("order") === "video-first" ? "video-first" : "text-first");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
 
@@ -21,8 +21,8 @@ export default function Welcome() {
     setErr("");
     const id = crypto.randomUUID();
     try {
-      await createParticipant(id, name.trim());
-      setParticipant({ id, name: name.trim(), condition });
+      await createParticipant(id, name.trim(), order);
+      setParticipant({ id, name: name.trim(), order, round: 1 });
       setLastResult(null);
       nav("/write");
     } catch (e) {
@@ -37,11 +37,15 @@ export default function Welcome() {
       <h1>Seeing a hard moment differently</h1>
       <p>
         When something goes wrong, our first thought about it is often harsher than the facts. In this study you'll
-        describe an everyday situation and the thought it brought up. The prototype will suggest another way of
-        looking at it{condition === "video" ? ", along with short real-life video stories from people who faced something similar" : ""}.
+        describe an everyday situation and the thought it brought up, and the prototype will suggest another way of
+        looking at it.
+      </p>
+      <p>
+        You'll try <strong>two versions</strong> of the prototype (A and B), then answer a few questions comparing
+        them and give your opinion on one future idea.
       </p>
       <ul className="muted">
-        <li>Takes about 10–15 minutes. You can stop at any time.</li>
+        <li>Takes about 20–30 minutes. You can stop at any time.</li>
         <li>You don't need to share anything personal: example situations are provided.</li>
         <li>What you type and your ratings are saved for our course research project.</li>
         <li>This is not therapy or medical advice.</li>
@@ -61,10 +65,12 @@ export default function Welcome() {
         <summary>Researcher settings</summary>
         <div className="row">
           <label className="check">
-            <input type="radio" name="cond" checked={condition === "text"} onChange={() => setCond("text")} /> Text-only reframe
+            <input type="radio" name="order" checked={order === "text-first"} onChange={() => setOrder("text-first")} />
+            A = text-only, B = with videos
           </label>
           <label className="check">
-            <input type="radio" name="cond" checked={condition === "video"} onChange={() => setCond("video")} /> Reframe + video stories
+            <input type="radio" name="order" checked={order === "video-first"} onChange={() => setOrder("video-first")} />
+            A = with videos, B = text-only
           </label>
         </div>
       </details>

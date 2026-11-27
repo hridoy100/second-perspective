@@ -3,6 +3,7 @@ import { Navigate, useNavigate } from "react-router-dom";
 import { logEvent, requestReframe } from "../lib/api";
 import { getParticipant, setLastResult } from "../lib/session";
 import { SCENARIOS } from "../scenarios";
+import { conditionFor, versionLabel } from "../types";
 
 export default function Write() {
   const nav = useNavigate();
@@ -22,11 +23,12 @@ export default function Write() {
     try {
       const result = await requestReframe({
         participant_id: p.id,
-        condition: p.condition,
+        condition: conditionFor(p),
+        round: p.round,
         situation: situation.trim(),
         thought: thought.trim(),
       });
-      setLastResult({ situation: situation.trim(), thought: thought.trim(), result });
+      setLastResult({ situation: situation.trim(), thought: thought.trim(), round: p.round, result });
       nav("/result");
     } catch (e) {
       setErr(e instanceof Error ? e.message : "Something went wrong.");
@@ -37,7 +39,11 @@ export default function Write() {
 
   return (
     <form className="card" onSubmit={submit}>
-      <h1>Hi {p.name.split(" ")[0]}, what happened?</h1>
+      <p className="step">Part {p.round} of 2 · <strong>{versionLabel(p.round)}</strong></p>
+      <h1>{p.round === 1 ? `Hi ${p.name.split(" ")[0]}, what happened?` : "Now try the other version"}</h1>
+      {p.round === 2 && (
+        <p className="muted">You can use the same situation as before or a different one.</p>
+      )}
 
       <div className="examples">
         <span className="muted small">Use an example situation if you prefer:</span>

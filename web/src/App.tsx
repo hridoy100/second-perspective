@@ -3,6 +3,8 @@ import Layout from "./components/Layout";
 import Welcome from "./pages/Welcome";
 import Write from "./pages/Write";
 import Result from "./pages/Result";
+import Compare from "./pages/Compare";
+import Diary from "./pages/Diary";
 import Done from "./pages/Done";
 
 // HashRouter: GitHub Pages has no server-side routing, so URLs look like /#/write.
@@ -14,6 +16,8 @@ export default function App() {
           <Route path="/" element={<Welcome />} />
           <Route path="/write" element={<Write />} />
           <Route path="/result" element={<Result />} />
+          <Route path="/compare" element={<Compare />} />
+          <Route path="/diary" element={<Diary />} />
           <Route path="/done" element={<Done />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

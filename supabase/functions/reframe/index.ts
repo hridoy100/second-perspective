@@ -1,5 +1,5 @@
 // POST /functions/v1/reframe
-// body: { participant_id, condition: "text" | "video", situation, thought }
+// body: { participant_id, condition: "text" | "video", round?: 1 | 2, situation, thought }
 // Generates a reframe, and in the video condition also retrieves + explains 1-2 segments.
 // Every request is stored in `entries` (service role) and the new entry id is returned.
 
@@ -30,11 +30,12 @@ Deno.serve(async (req) => {
 
   const participant_id = typeof body.participant_id === "string" ? body.participant_id : null;
   const condition = body.condition === "text" ? "text" : "video";
+  const round = body.round === 1 || body.round === 2 ? body.round : null;
   const situation = String(body.situation ?? "").trim().slice(0, 2000);
   const thought = String(body.thought ?? "").trim().slice(0, 1000);
   if (!situation || !thought) return json({ error: "Please describe both the situation and the thought." }, 400);
 
-  const base = { participant_id, condition, situation, thought, model: MODEL };
+  const base = { participant_id, condition, round, situation, thought, model: MODEL };
 
   // 1. Safety screen
   if (isCrisis(situation, thought)) {

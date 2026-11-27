@@ -5,8 +5,8 @@ import StoryCard from "../components/StoryCard";
 import RatingScale from "../components/RatingScale";
 import CrisisNotice from "../components/CrisisNotice";
 import { sendFeedback } from "../lib/api";
-import { getLastResult, getParticipant, setLastResult } from "../lib/session";
-import type { Ratings } from "../types";
+import { advanceRound, getLastResult, getParticipant, setLastResult } from "../lib/session";
+import { versionLabel, type Ratings } from "../types";
 
 export default function Result() {
   const nav = useNavigate();
@@ -19,7 +19,7 @@ export default function Result() {
 
   if (!p) return <Navigate to="/" replace />;
   if (!stored) return <Navigate to="/write" replace />;
-  const { situation, thought, result } = stored;
+  const { situation, thought, round, result } = stored;
   const segments = result.segments ?? [];
   const isVideo = result.condition === "video";
 
@@ -41,9 +41,18 @@ export default function Result() {
     setLastResult(null);
     nav(path);
   };
+  const continueStudy = () => {
+    if (round === 1) {
+      advanceRound();
+      next("/write");
+    } else {
+      next("/compare");
+    }
+  };
 
   return (
     <>
+      <p className="step">Part {round} of 2 · <strong>{versionLabel(round)}</strong></p>
       <section className="card you-wrote">
         <p className="muted small">You wrote</p>
         <p>{situation}</p>
@@ -113,8 +122,10 @@ export default function Result() {
       )}
 
       <div className="row end">
-        <button className="secondary" onClick={() => next("/write")}>Try another situation</button>
-        <button className="secondary" onClick={() => next("/done")}>Finish</button>
+        <button className="secondary" onClick={() => next("/write")}>Try another situation in {versionLabel(round)}</button>
+        <button onClick={continueStudy}>
+          {round === 1 ? "Continue to Version B →" : "Continue to final questions →"}
+        </button>
       </div>
     </>
   );

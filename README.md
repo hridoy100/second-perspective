@@ -22,7 +22,7 @@ Open-source LLM host (Groq by default; swappable via 3 secrets)
 
 ```
 web/                      React + Vite + TypeScript site (deployed to GitHub Pages)
-  src/pages/              Welcome → Write → Result → Done
+  src/pages/              Welcome → Write → Result (×2 versions) → Compare → Diary → Done
   src/components/         ReframeCard, StoryCard, RatingScale, CrisisNotice, Layout
   src/lib/                supabase client, api calls, session storage, mock mode
   src/scenarios.ts        hypothetical example situations for participants
@@ -88,12 +88,26 @@ Curate clips in `data/segments.json` (rules in `data/README.md`), then:
 SUPABASE_URL=https://<ref>.supabase.co SUPABASE_SERVICE_ROLE_KEY=<key> ADMIN_TOKEN=<token> node scripts/seed_segments.mjs
 ```
 
-## Running a study session
-- Text-only condition: `https://<user>.github.io/<repo>/#/?c=text`
-- Reframe + video: `https://<user>.github.io/<repo>/#/?c=video`
-- Or open "Researcher settings" on the welcome page.
+## Running a formative study session
+Each participant goes through: **Welcome → Version A → Version B → comparison questions → video-diary concept → Done.**
+Counterbalance which version has the videos:
 
-Data lives in Supabase → Table editor (`participants`, `entries`, `feedback`, `events`) → export CSV.
+- A = text-only, B = with videos: `https://<user>.github.io/<repo>/#/?order=text-first`
+- A = with videos, B = text-only: `https://<user>.github.io/<repo>/#/?order=video-first`
+- Or set it under "Researcher settings" on the welcome page.
+
+The interview guide is in `study/interview_protocol.md`.
+
+Data lives in Supabase → Table editor → export CSV:
+
+| table | one row per |
+|---|---|
+| `participants` | participant (name, condition order) |
+| `entries` | submitted thought (condition, round, reframe, clips shown) |
+| `feedback` | ratings after a result |
+| `events` | interaction (clip played / skipped / not relevant, example picked) |
+| `study_responses` | end-of-session answers (`section` = `comparison` or `video_diary`, `answers` JSON) |
+
 Join on `participant_id` / `entry_id`.
 
 ## Safety notes

@@ -1,6 +1,14 @@
 export type Condition = "text" | "video";
 
-export type Participant = { id: string; name: string; condition: Condition };
+export type Order = "text-first" | "video-first";
+
+/** round 1 = Version A, round 2 = Version B. The condition for each round comes from `order`. */
+export type Participant = { id: string; name: string; order: Order; round: 1 | 2 };
+
+export const conditionFor = (p: Participant): Condition =>
+  (p.order === "text-first") === (p.round === 1) ? "text" : "video";
+
+export const versionLabel = (round: 1 | 2) => (round === 1 ? "Version A" : "Version B");
 
 export type Segment = {
   id: string;
