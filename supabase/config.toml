@@ -1,5 +1,5 @@
 # Minimal Supabase CLI config. `npx supabase link --project-ref <ref>` fills in the rest.
-project_id = "cognitive-reframing"
+project_id = "second-perspective"
 
 [functions.reframe]
 # Public endpoint (there's no login). JWT check is off so it works with both the legacy

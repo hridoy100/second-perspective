@@ -1,4 +1,4 @@
-import type { Participant, ReframeResult } from "../types";
+import type { Before, Participant, ReframeResult } from "../types";
 
 // sessionStorage: survives a page refresh during a session, cleared when the tab closes.
 const P_KEY = "bt.participant";
@@ -28,6 +28,6 @@ export const advanceRound = () => {
   if (p) setParticipant({ ...p, round: 2 });
 };
 
-export type StoredResult = { situation: string; thought: string; round: 1 | 2; result: ReframeResult };
+export type StoredResult = { situation: string; thought: string; round: 1 | 2; before: Before; result: ReframeResult };
 export const getLastResult = () => read<StoredResult>(R_KEY);
 export const setLastResult = (r: StoredResult | null) => write(R_KEY, r);

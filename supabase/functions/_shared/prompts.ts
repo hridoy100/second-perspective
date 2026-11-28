@@ -1,6 +1,9 @@
 // Prompts for the two LLM calls.
-// Thinking-trap labels follow Sharma et al. (ACL 2023). The few-shot examples below were
-// written for this prototype. Swap in examples from their released dataset (check license, cite) if you want.
+// Thinking-trap labels follow Sharma et al. (ACL 2023).
+// Two kinds of examples guide the model:
+//  - EXAMPLES below: hand-written, show the *format* we want (empathy → balanced view → small next step).
+//  - ExpertReference: the most similar expert-written reframes from the Sharma et al. dataset
+//    (table reframing_examples), retrieved per request and shown as inspiration for the *content*.
 
 export const THINKING_TRAPS = [
   "all-or-nothing thinking",
@@ -16,7 +19,10 @@ export const THINKING_TRAPS = [
   "comparing and despairing",
   "blaming",
   "negative feeling or emotion",
+  "magnification",
 ];
+
+export type ExpertReference = { situation: string; thought: string; reframes: string[]; thinking_traps: string[] };
 
 const EXAMPLES = [
   {
@@ -42,7 +48,12 @@ const EXAMPLES = [
   },
 ];
 
-export function analyzeAndReframeMessages(situation: string, thought: string) {
+export function analyzeAndReframeMessages(
+  situation: string,
+  thought: string,
+  emotion: string | null,
+  references: ExpertReference[] = [],
+) {
   const system = `You help people reflect on negative thoughts using cognitive reframing.
 You are a supportive peer, not a therapist. Never diagnose, never mention disorders, and never give medical advice.
 
@@ -60,10 +71,21 @@ Return ONLY a JSON object with these keys:
     },
   ]);
 
+  const refs = references.length
+    ? "\n\nReframes written by mental health experts for similar thoughts (use them as inspiration for ideas; " +
+      "don't copy them, and keep the JSON format above):\n" +
+      references
+        .map((r, i) => `${i + 1}. Situation: ${r.situation}\n   Thought: ${r.thought}\n   Expert reframes: ${r.reframes.slice(0, 2).join(" | ")}`)
+        .join("\n")
+    : "";
+
   return [
     { role: "system" as const, content: system },
     ...shots,
-    { role: "user" as const, content: `Situation: ${situation}\nThought: ${thought}` },
+    {
+      role: "user" as const,
+      content: `Situation: ${situation}\nThought: ${thought}${emotion ? `\nFeeling: ${emotion}` : ""}${refs}`,
+    },
   ];
 }
 

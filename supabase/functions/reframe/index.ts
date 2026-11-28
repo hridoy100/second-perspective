@@ -1,5 +1,6 @@
 // POST /functions/v1/reframe
-// body: { participant_id, condition: "text" | "video", round?: 1 | 2, situation, thought }
+// body: { participant_id, condition: "text" | "video", round?: 1 | 2, situation, thought,
+//         emotion?, belief_before?: 1-10, emotion_before?: 1-10 }
 // Generates a reframe, and in the video condition also retrieves + explains 1-2 segments.
 // Every request is stored in `entries` (service role) and the new entry id is returned.
 
@@ -9,7 +10,13 @@ import { corsHeaders, json } from "../_shared/cors.ts";
 import { chatJSON, MODEL } from "../_shared/llm.ts";
 import { embed } from "../_shared/embed.ts";
 import { isCrisis } from "../_shared/safety.ts";
-import { analyzeAndReframeMessages, explainMessages, THINKING_TRAPS, type Candidate } from "../_shared/prompts.ts";
+import {
+  analyzeAndReframeMessages,
+  explainMessages,
+  THINKING_TRAPS,
+  type Candidate,
+  type ExpertReference,
+} from "../_shared/prompts.ts";
 
 const supabase = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 
@@ -34,8 +41,14 @@ Deno.serve(async (req) => {
   const situation = String(body.situation ?? "").trim().slice(0, 2000);
   const thought = String(body.thought ?? "").trim().slice(0, 1000);
   if (!situation || !thought) return json({ error: "Please describe both the situation and the thought." }, 400);
+  const emotion = String(body.emotion ?? "").trim().slice(0, 60) || null;
+  const scale = (v: unknown) => (Number.isInteger(v) && (v as number) >= 1 && (v as number) <= 10 ? (v as number) : null);
+  const belief_before = scale(body.belief_before);
+  const emotion_before = scale(body.emotion_before);
 
-  const base = { participant_id, condition, round, situation, thought, model: MODEL };
+  const base = {
+    participant_id, condition, round, situation, thought, emotion, belief_before, emotion_before, model: MODEL,
+  };
 
   // 1. Safety screen
   if (isCrisis(situation, thought)) {
@@ -48,8 +61,20 @@ Deno.serve(async (req) => {
   }
 
   try {
-    // 2. Analyze + reframe in one call (keeps us well inside free-tier rate limits)
-    const a = await chatJSON<Analysis>(analyzeAndReframeMessages(situation, thought));
+    // 2. One embedding of the participant's input, reused for both retrievals below.
+    const queryEmbedding = JSON.stringify(await embed(`${situation}\n${thought}`));
+
+    // 3. Most similar expert reframes (Sharma et al. dataset) as references. Optional: skip on error.
+    let references: (ExpertReference & { id: number })[] = [];
+    const { data: refs, error: refErr } = await supabase.rpc("match_reframing_examples", {
+      query_embedding: queryEmbedding,
+      match_count: 3,
+    });
+    if (refErr) console.warn("reference retrieval failed:", refErr.message);
+    else references = (refs ?? []) as typeof references;
+
+    // 4. Analyze + reframe in one call (keeps us well inside free-tier rate limits)
+    const a = await chatJSON<Analysis>(analyzeAndReframeMessages(situation, thought, emotion, references));
     const analysis = {
       summary: String(a.summary ?? ""),
       themes: Array.isArray(a.themes) ? a.themes.map(String).slice(0, 3) : [],
@@ -60,14 +85,12 @@ Deno.serve(async (req) => {
     const reframe = String(a.reframe ?? "").trim();
     if (!reframe) throw new Error("Empty reframe from model");
 
-    // 3. Video condition: retrieve + explain
+    // 5. Video condition: retrieve + explain
     let segments: unknown[] = [];
     let segments_shown: unknown[] = [];
     if (condition === "video") {
-      const query = `${situation}\n${thought}\n${analysis.summary}\nThemes: ${analysis.themes.join(", ")}`;
-      const queryEmbedding = await embed(query);
       const { data: candidates, error } = await supabase.rpc("match_segments", {
-        query_embedding: JSON.stringify(queryEmbedding),
+        query_embedding: queryEmbedding,
         match_count: 5,
       });
       if (error) throw error;
@@ -92,7 +115,14 @@ Deno.serve(async (req) => {
 
     const { data: entry } = await supabase
       .from("entries")
-      .insert({ ...base, analysis, reframe, segments_shown, latency_ms: Date.now() - t0 })
+      .insert({
+        ...base,
+        analysis,
+        reframe,
+        examples_used: references.map((r) => r.id),
+        segments_shown,
+        latency_ms: Date.now() - t0,
+      })
       .select("id")
       .single();
 

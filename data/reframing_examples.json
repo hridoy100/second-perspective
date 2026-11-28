@@ -1,0 +1,3926 @@
+[
+ {
+  "id": 1,
+  "situation": "A Roomate of mine stole my comptuer",
+  "thought": "Someone I trusted stole something valuable of mine, I was extremely angry and wanted justice",
+  "reframes": [
+   "My roommate stole something of mine, and I will focus on actionable solutions to address this.",
+   "While I would like there to be consequences for my roommate's actions, it may not always be possible."
+  ],
+  "thinking_traps": [
+   "emotional reasoning"
+  ]
+ },
+ {
+  "id": 2,
+  "situation": "A few days ago, I got angry at my husband's grandmother who lives next door for beeping her horn till I came out of the house and asking me to come to dinner.",
+  "thought": "She doesn't respect me.",
+  "reframes": [
+   "She is older and may have been tired",
+   "I felt disrespected by her actions, but that doesn't mean she has no respect for me."
+  ],
+  "thinking_traps": [
+   "overgeneralizing"
+  ]
+ },
+ {
+  "id": 3,
+  "situation": "A friend who is a recent widower has started dating.",
+  "thought": "My friend is ignoring his recently-deceased wife.",
+  "reframes": [
+   "Maybe my friend is in a healthy spot to date now. Maybe they have accepted the loss of their partner, and maybe their new partner helps to address some of their loneliness and sadness.",
+   "Maybe my friend has mourned the loss of their partner. It doesn't mean they are no longer sad about it or are completely over it, but maybe they have made peace with the situation."
+  ],
+  "thinking_traps": [
+   "disqualifying the positive",
+   "mind reading"
+  ]
+ },
+ {
+  "id": 4,
+  "situation": "A neighbor borrowed my smartphone charger and never returned it.",
+  "thought": "he took me for granted!",
+  "reframes": [
+   "I know my neighbor is busy with his job and family. He probably just forgot to return it to me. I should stop by and ask for it back.",
+   "He forgot to bring me back my charger but I doubt it was done maliciously. It probably just slipped his mind."
+  ],
+  "thinking_traps": [
+   "labeling",
+   "catastrophizing",
+   "personalizing"
+  ]
+ },
+ {
+  "id": 5,
+  "situation": "A new policy at work was established and required cooperation of efforts from another department in order to meet the new requirements. I took initiative and set meetings to talk about the new roles. After the meeting a verbal agreements were made I drafted a memorandum of agreement outlining the verbal agreements. A day later, the other department refused to participate because they did not want to do any extra work.",
+  "thought": "We will not be able to complete the work that needs to be done",
+  "reframes": [
+   "i can figure this out",
+   "i can problem solve and figure out a way to make this work."
+  ],
+  "thinking_traps": [
+   "catastrophizing"
+  ]
+ },
+ {
+  "id": 6,
+  "situation": "A potential client decided to work with another company",
+  "thought": "I failed our company & myself",
+  "reframes": [
+   "Did I? I am merely a small part of this company and shouldn't take the sole responsibility for its successes and failures",
+   "I'm a small part of this company and shouldn't take the sole responsibility for its successes and failures"
+  ],
+  "thinking_traps": [
+   "personalizing"
+  ]
+ },
+ {
+  "id": 7,
+  "situation": "A student let me know they are struggling to grasp any of the concepts in class.",
+  "thought": "Am I not explaining the material well?",
+  "reframes": [
+   "One student struggling does not negate my efforts and triumphs as a teacher. I am doing the best I can.",
+   "There could be a lot of factors contributing to why this student is struggling. I should ask the student about how I can support them and the parts they are struggling with."
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking",
+   "personalizing"
+  ]
+ },
+ {
+  "id": 8,
+  "situation": "A week ago me and my GF were trying to find a store in a nearby town but we got lost.",
+  "thought": "We won't be able to find the store before it closes.",
+  "reframes": [
+   "I am feeling anxious and overwhelmed. Let me take a moment to refocus so we can work together to find the right way to go to get to the store on time.",
+   "It is possible the store may close but being lost is not purposeful. If the store closes before we can get there we can just figure out another option to get what we need to get through the night."
+  ],
+  "thinking_traps": [
+   "fortune telling",
+   "all-or-nothing thinking",
+   "emotional reasoning",
+   "catastrophizing"
+  ]
+ },
+ {
+  "id": 9,
+  "situation": "After I complained about not spending time together, my boyfriend did not want to go on a date last weekend.",
+  "thought": "He doesn't love me.",
+  "reframes": [
+   "He has been open to meeting my needs in the past so this one situation does not define his love for me.",
+   "I am worthy of voicing my needs and my lovability does not change because I have done so"
+  ],
+  "thinking_traps": [
+   "overgeneralizing",
+   "personalizing"
+  ]
+ },
+ {
+  "id": 10,
+  "situation": "All of my relationship attempts have ended in failure",
+  "thought": "Suicidal thoughts",
+  "reframes": [
+   "Even very attractive people sometimes have a hard time finding love. Dating is hard, and I don't need to beat myself up.",
+   "I may not always like the way I look, but I can still find someone who thinks I'm beautiful."
+  ],
+  "thinking_traps": [
+   "emotional reasoning",
+   "fortune telling"
+  ]
+ },
+ {
+  "id": 11,
+  "situation": "An mturk requester rejected my task and I wasn't sure why because I work very hard on my tasks. Being new it affected my approval rating more negatively.",
+  "thought": "I'm not smart enough to succeed at mturk",
+  "reframes": [
+   "I am learning still and can improve. Just because this one task did not go as well as I would like does not mean I cannot improve and do better in the future.",
+   "It seems like there was some miscommunication. It doesn't mean that I do not have the skills to do well with mturk. I should reach out to see if I can get more clarity on why my task was rejected."
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking",
+   "labeling",
+   "overgeneralizing",
+   "fortune telling",
+   "personalizing"
+  ]
+ },
+ {
+  "id": 12,
+  "situation": "At dinner my mother in law kept trying to tell me how to watch my daughter and was being condensending, I finally got angry and told her to mind her own business.",
+  "thought": "My mother in law thinks I am an incompetent father.",
+  "reframes": [
+   "My mother in law has a different style of parenting than me and was being unfair. I am doing my best to be a good father and I don't need to take her advice if I don't want to.",
+   "My mother in law was being condescending and unfair to me. I do not need to take her parenting advice and I can distance myself from her and my kids if this is not a relationship that I want to invest in."
+  ],
+  "thinking_traps": [
+   "mind reading",
+   "negative feeling or emotion",
+   "all-or-nothing thinking",
+   "labeling",
+   "personalizing"
+  ]
+ },
+ {
+  "id": 13,
+  "situation": "At work I was frustrated after a meeting because I was told a certain amount of documents had to be indexed that week. I had a lot of other tasks and I started frantically naming them off. I was not expected to be indexing the full collection of documents like I thought I was so I was later embarassed I had acted so frustrated and snappy.",
+  "thought": "I thought I was being taken advantage of.",
+  "reframes": [
+   "My frustration is valid. The expectations at work changed and it felt upsetting. I might need to seek support to finish this project.",
+   "I'm not perfect, and I'm doing the best that I can at work with the resources available."
+  ],
+  "thinking_traps": [
+   "labeling",
+   "emotional reasoning",
+   "mind reading",
+   "blaming"
+  ]
+ },
+ {
+  "id": 14,
+  "situation": "Becoming broke again.",
+  "thought": "I can't and never will escape this prison at my moms house",
+  "reframes": [
+   "Living with my mom isn’t what I  want for rest of my life",
+   "Sounds like my son that lives here with me"
+  ],
+  "thinking_traps": [
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 15,
+  "situation": "Being transgender",
+  "thought": "I'm not who I want to be. I hate my appearance and my voice.",
+  "reframes": [
+   "Many people are transgender and it's just a label.  The sound of my voice and my appearance will eventually change to the appropriate gender.",
+   "Although I do not like the sound of my voice or the way I look right now they do not define who I am.  I have many other positive attributes.  I will learn to focus on the positive."
+  ],
+  "thinking_traps": [
+   "labeling",
+   "disqualifying the positive"
+  ]
+ },
+ {
+  "id": 16,
+  "situation": "Breakup after loving truly.",
+  "thought": "I am scared of my future life and being in sorrow of breakup and didn't feel light of overthinking",
+  "reframes": [
+   "Being afraid of the future is understandable considering the depths of my emotions and my sorrow.  I could be responding on a strictly emotional level rather than a rational reasoning level.",
+   "It's not unusual for someone to over think a situation when experiencing strong emotions.  I will refrain from judgment about  my future until more time has passed."
+  ],
+  "thinking_traps": [
+   "emotional reasoning"
+  ]
+ },
+ {
+  "id": 17,
+  "situation": "Dealing with PTSD",
+  "thought": "If I don't sleep well one night due to panic attack, then I it will only get worse",
+  "reframes": [
+   "If I have a night of panic attacks and not sleeping wellit will only get worse",
+   "I have PTSD it’s difficult to deal with"
+  ],
+  "thinking_traps": [
+   "fortune telling"
+  ]
+ },
+ {
+  "id": 18,
+  "situation": "Don't have a job",
+  "thought": "I'm a failure",
+  "reframes": [
+   "I now have time to get caught up on household tasks I did not have time to do while working.  I also have time to devote to my arts and crafts which really helps to boost my self-esteem.",
+   "I am not a failure.  Many people are out of work.  My worth is not based on my employment."
+  ],
+  "thinking_traps": [
+   "disqualifying the positive",
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 19,
+  "situation": "Every time I think I have another chance at love, I am reminded how insufferable and unlovable I make myself.",
+  "thought": "I am a hard person to love",
+  "reframes": [
+   "I don't need to be so hard on myself. Relationships take work.",
+   "I have been in relationships before where I have been loved and it didn't seem like I was hard to love then."
+  ],
+  "thinking_traps": [
+   "labeling"
+  ]
+ },
+ {
+  "id": 20,
+  "situation": "Everyone in my life has left me",
+  "thought": "Someone please kill me",
+  "reframes": [
+   "I'm having a hard time feeling hopeful right now. It might be a good time to look for help from a mental health professional",
+   "It's hard when people grow apart from each other. I can mourn the people I've lost while building new relationships in the future"
+  ],
+  "thinking_traps": [
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 21,
+  "situation": "Everyone is mean to me",
+  "thought": "I hate everyone",
+  "reframes": [
+   "Some of the people in my life are mean to me. I would like to find friends who treat me well and appreciate the good things about me",
+   "When people are mean to me, it makes me feel angry. I can focus on what I can control about the situation and let go of what I can't control."
+  ],
+  "thinking_traps": [
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 22,
+  "situation": "Fired for not meeting quota as a salesman.",
+  "thought": "I can't pay my bills.",
+  "reframes": [
+   "I'm feeling anxious about losing that job. I will have to be careful with my spending and work efficiently to find a new way to ensure that I can pay my bills.",
+   "I feel bad for getting fired and it makes me scared about my financial future. I have gotten through other hard things and can get through this hard thing too."
+  ],
+  "thinking_traps": [
+   "negative feeling or emotion",
+   "catastrophizing"
+  ]
+ },
+ {
+  "id": 23,
+  "situation": "First interview after studying and getting my diploma.",
+  "thought": "I'll screw it over",
+  "reframes": [
+   "There is no way of knowing exactly how the interview will go at this time.",
+   "I will prepare for the interview the best that I can."
+  ],
+  "thinking_traps": [
+   "fortune telling",
+   "catastrophizing"
+  ]
+ },
+ {
+  "id": 24,
+  "situation": "For many years I've been tutoring students online in math and reading. One of my newer students requested to my supervisor that she be assigned to a different tutor because she didn't like me.",
+  "thought": "I was searching my brain to figure out why she didn't like me, and it made me so sad to think I'd hurt her feelings or caused a problem for her.",
+  "reframes": [
+   "it's ok if people dont like me",
+   "I might not have hurt her feelings or caused a problem for her, we just might not have been a good fit."
+  ],
+  "thinking_traps": [
+   "negative feeling or emotion",
+   "personalizing"
+  ]
+ },
+ {
+  "id": 25,
+  "situation": "Go fuck yourself",
+  "thought": "Fuck you",
+  "reframes": [
+   "It's okay to feel angry. I can focus on what I can control and let go of what I can't",
+   "Sometimes I feel so angry, I don't know how to express myself. It might help to write down what I'm feeling and think about what's behind my anger"
+  ],
+  "thinking_traps": [
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 26,
+  "situation": "Having problems coming up with words to write essay.",
+  "thought": "I will get a bad grade.",
+  "reframes": [
+   "I'm feeling anxious about this assignment. I can use skills to calm myself, try my best on the essay, ask for any appropriate help, and whatever grade I get I will know that I tried my hardest.",
+   "I'm having trouble writing this essay but will do my best."
+  ],
+  "thinking_traps": [
+   "fortune telling",
+   "catastrophizing",
+   "all-or-nothing thinking",
+   "magnification"
+  ]
+ },
+ {
+  "id": 27,
+  "situation": "I actually cannot help it on my own. No matter how hard I try, looking at the bright side of things, logically trying to reason things out, giving myself the benefit of the doubt.. Everything is driving me up the wall. Anger, frustration, sadness, you name it. It's like everything I was able to blow off before is just hitting straight at me and it's relentless.",
+  "thought": "Everything driving me nuts...",
+  "reframes": [
+   "My emotions are valid but I am in control of them.",
+   "I'm really emotional about a lot of things right now. I wonder if it truly is EVERYTHING that's driving me nuts or if it's 1 or 2 big things that are causing me to blow up at everything."
+  ],
+  "thinking_traps": [
+   "blaming"
+  ]
+ },
+ {
+  "id": 28,
+  "situation": "I always do the wrong thing, I always make mistakes",
+  "thought": "I hate myself",
+  "reframes": [
+   "I have made some good decisions with positive results in the past and will do so again.  This situation is not indicative of my overall worth.",
+   "I have been under a lot of stress and taken on more than I can handle.  This is impairing my ability to make good decisions.  I may feel negative about myself right now, but I can get this under control of my responsibilities and ask for help."
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking",
+   "labeling"
+  ]
+ },
+ {
+  "id": 29,
+  "situation": "I am alone none understands",
+  "thought": "Can not move have so much to do mind numb",
+  "reframes": [
+   "I may feel that I am unable to move and get things done, but I was able to get dressed and eat breakfast today.",
+   "I feel numb and alone right now and think no one can understand how I feel.  This is a temporary situation that will pass."
+  ],
+  "thinking_traps": [
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 30,
+  "situation": "I am at a party where I do not know very many people. When I try to talk to a stranger, he gives one word replies and then ignores me. .",
+  "thought": "I am being annoying.",
+  "reframes": [
+   "I'm noticing that I feel socially anxious based on this person's response. They could be responding like this for many reasons. I can calm myself and try to have a conversation with someone else.",
+   "I'm not having a connection with the person at this party."
+  ],
+  "thinking_traps": [
+   "emotional reasoning",
+   "mind reading"
+  ]
+ },
+ {
+  "id": 31,
+  "situation": "I am quite fond of a coworker and decide to talk to them. I offer up the idea that it might be fun to go out together sometime, and they respond with the fact they are too busy.",
+  "thought": "I'm not attractive or have a good enough personality.",
+  "reframes": [
+   "My feeling are hurt after getting rejected like that. It could be true that they are too busy or maybe there are other reasons they don't want to go out with me. I can't know for sure but I will get over this and find a good match for me.",
+   "Wow. If this person is so busy that they don't have time to go out I really feel bad for them."
+  ],
+  "thinking_traps": [
+   "labeling",
+   "negative feeling or emotion",
+   "mind reading",
+   "personalizing"
+  ]
+ },
+ {
+  "id": 32,
+  "situation": "I am single and isolated",
+  "thought": "im unlovable",
+  "reframes": [
+   "Just because I’m still single doesn’t make me not lovable",
+   "I just haven’t been able to get out more in healthy places to meet healthy mates"
+  ],
+  "thinking_traps": [
+   "labeling",
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 33,
+  "situation": "I am trying to diet but I gained weight this week.",
+  "thought": "I don't have the discipline to diet.",
+  "reframes": [
+   "I am having difficulty losing weight but I can stay dedicated to the process.",
+   "I am determined to reach this goal and will find ways to develop the willpower to do so."
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking",
+   "disqualifying the positive"
+  ]
+ },
+ {
+  "id": 34,
+  "situation": "I am trying to help my son pay his bills and find a job.",
+  "thought": "He does not appreciate anything I do for him.",
+  "reframes": [
+   "I can't anticipate all of my son's needs, and he needs to ask for help when he needs it.",
+   "I can't assume what my son needs or wants. I want to ask him how I can be supportive of his needs."
+  ],
+  "thinking_traps": [
+   "overgeneralizing",
+   "all-or-nothing thinking",
+   "blaming"
+  ]
+ },
+ {
+  "id": 35,
+  "situation": "I am trying to write up an essay and can't think of anything",
+  "thought": "I'm wasting all my time",
+  "reframes": [
+   "Each minute of thinking is bringing me closer to what I want to write. Don't think this is a waste of time as such",
+   "I may have wasted time. But now I know which directions do not work and which ones I should prioritize"
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking"
+  ]
+ },
+ {
+  "id": 36,
+  "situation": "I am unable to give my children any time",
+  "thought": "A good mother spends time with her kids on some activity every night",
+  "reframes": [
+   "A good mother regularly spends time with her kids. I'm not the best mother, but not bad either",
+   "I spend some time when I can and want to, but it isn't feasible always"
+  ],
+  "thinking_traps": [
+   "overgeneralizing"
+  ]
+ },
+ {
+  "id": 37,
+  "situation": "I am under appreciated at work",
+  "thought": "Self worth",
+  "reframes": [
+   "I may not always get a raise or promotion every year but it does not mean I’m worthless and under appreciated It May be because of external reasons outside the company’s control",
+   "Just because work folks are working hard and are quietly working doesn’t mean they don’t realize my team player role and appreciate my part in the team effort"
+  ],
+  "thinking_traps": [
+   "comparing and despairing"
+  ]
+ },
+ {
+  "id": 38,
+  "situation": "I am walking down the street in a new red jeans and a stranger looked at the jeans",
+  "thought": "I should have never worn these jeans and stick to blue ones",
+  "reframes": [
+   "These jeans look great and I can wear them whenever I want",
+   "What I wear is completely up to me. I should not pressurize myself about what I ought to have done"
+  ],
+  "thinking_traps": [
+   "should statements"
+  ]
+ },
+ {
+  "id": 39,
+  "situation": "I applied for a job and just got a call saying I didn't get the job.",
+  "thought": "I am not good enough for anyone.",
+  "reframes": [
+   "Being rejected is hard but I'm proud of myself for taking the steps and will try again.",
+   "I feel hurt and sad that I didn't get the job but there could be many reasons I didn't get it and I will work to find the right fit for me."
+  ],
+  "thinking_traps": [
+   "labeling",
+   "all-or-nothing thinking",
+   "overgeneralizing"
+  ]
+ },
+ {
+  "id": 40,
+  "situation": "I applied for a new part-time position and took the qualifying exam but didn't pass because they  changed some of the guidelines for the job. They warned us beforehand that this may happen in the hiring process.",
+  "thought": "I thought that I should have studied harder. If I knew enough information I would pass no matter how the standards changed. It was my fault I didn't try hard enough and was furious with myself",
+  "reframes": [
+   "I prepared for this exam, but the material wasn't known to me. I may not have been able to prepare better than I had.",
+   "I didn't know what would be on the exam, and it wasn't clear how I should have prepared better."
+  ],
+  "thinking_traps": [
+   "blaming",
+   "should statements",
+   "personalizing"
+  ]
+ },
+ {
+  "id": 41,
+  "situation": "I applied for a promotion but was told I haven't shown the necessary ambition yet. This happened at work where I always go the extra mile, stay late, and even work when I'm not being paid. I feel like the response to my request for a promotion was inaccurate and that I am being taken advantage of because nothing I could do is enough. I was denied the promotion by the department head who is a woman that seems to always talk down to and be rude to men at the company.",
+  "thought": "I felt as if my talents and efforts were being unrecognized by the company yet they are perfectly happy to accept all of my hard work, just not pay me what I deserve for it.",
+  "reframes": [
+   "I should acknowledge how hard I am working. My hard work and determination will help me get a promotion in the future. I just need to be patient.",
+   "Maybe there was a different candidate who deserved the promotion more than I did. I should ask the company for some feedback. Maybe it is not so personal, maybe there was just somebody who deserved it more."
+  ],
+  "thinking_traps": [
+   "disqualifying the positive",
+   "personalizing"
+  ]
+ },
+ {
+  "id": 42,
+  "situation": "I ask out a co-worker who I became fond of recently but was turned down.",
+  "thought": "I won't find someone I can be with",
+  "reframes": [
+   "It hurt to be rejected and I feel lonely not having found my person yet, but I will stay open minded and put myself out there and do my best to find a good fit for me.",
+   "I'm sad I don't get to be with that person but I will eventually find the right match."
+  ],
+  "thinking_traps": [
+   "catastrophizing",
+   "all-or-nothing thinking",
+   "fortune telling",
+   "emotional reasoning"
+  ]
+ },
+ {
+  "id": 43,
+  "situation": "I ask out a co-worker who I became fond of recently but was turned down.",
+  "thought": "I'm not good enough for her.",
+  "reframes": [
+   "I feel sad that she turned me down but maybe this is for the best.",
+   "Getting rejected hurts. There are many reasons she could have said no. I'll recover and eventually find the person who is right for me."
+  ],
+  "thinking_traps": [
+   "negative feeling or emotion",
+   "emotional reasoning",
+   "mind reading",
+   "personalizing"
+  ]
+ },
+ {
+  "id": 44,
+  "situation": "I asked my daughter a question, and she responded in a snotty way.",
+  "thought": "She doesn't love me like she used to.",
+  "reframes": [
+   "Kids say snappy things to their parents all the time. It doesn't mean I'm a bad parent or that she doesn't love me.",
+   "My daughter may have not liked the question I asked or is going through something emotionally. I should ask if she wants to talk about what's going on with her."
+  ],
+  "thinking_traps": [
+   "personalizing",
+   "labeling"
+  ]
+ },
+ {
+  "id": 45,
+  "situation": "I asked my husband to get me wine on the way home from work, but he forgot.",
+  "thought": "He is selfish",
+  "reframes": [
+   "My husband probably had a busy day at work and that is why he forgot. I should have reminded him, but that's OK, I can just get the wine tomorrow.",
+   "My husband would usually remember these things. Maybe he had a bad or a busy day. I should ask him how his day was before I jump to  conclusions."
+  ],
+  "thinking_traps": [
+   "labeling"
+  ]
+ },
+ {
+  "id": 46,
+  "situation": "I became very stressed out after getting a bad score on a quiz",
+  "thought": "My grades are important and I did poorly",
+  "reframes": [
+   "This is just one test that contributes to my overall grade.",
+   "I will calm down before the next test."
+  ],
+  "thinking_traps": [
+   "disqualifying the positive"
+  ]
+ },
+ {
+  "id": 47,
+  "situation": "I burnt the potatoes while cooking",
+  "thought": "I should have been perfect",
+  "reframes": [
+   "I am putting unnecessary pressure on myself. It is not possible for things to be perfect and having unrealistic standards will only make me feel bad about myself",
+   "I could have been perfect, but rest of the food is still great anyways"
+  ],
+  "thinking_traps": [
+   "should statements"
+  ]
+ },
+ {
+  "id": 48,
+  "situation": "I called a woman I love by accident during a bad time",
+  "thought": "She will never love me now",
+  "reframes": [
+   "This woman could have thought it was not a bad time. I can share my uncertainty with her and go from there",
+   "I do not know how she felt about this call and can express that it was a mistake to her"
+  ],
+  "thinking_traps": [
+   "fortune telling",
+   "catastrophizing",
+   "mind reading"
+  ]
+ },
+ {
+  "id": 49,
+  "situation": "I called an old friend, but she wasn't home and didn't return my call.",
+  "thought": "Maybe she doesn't want to talk to me anymore.",
+  "reframes": [
+   "I hope my friend is okay. I will let her know she can call me for support or to talk if she needs it.",
+   "Maybe my friend has a lot going on. She will call me back when she is free to talk."
+  ],
+  "thinking_traps": [
+   "mind reading",
+   "fortune telling"
+  ]
+ },
+ {
+  "id": 50,
+  "situation": "I called my friend three times this past week but she hasn't answered or called/messaged me back yet.",
+  "thought": "Maybe she doesn't really like me as much as I thought and like her. Maybe I'm awkward.",
+  "reframes": [
+   "Maybe my friend is busy with work or school. She will probably contact me when she gets a chance. It probably has nothing to do with me.",
+   "My friend is probably busy and wants to respond when she has more time to talk to me."
+  ],
+  "thinking_traps": [
+   "mind reading"
+  ]
+ },
+ {
+  "id": 51,
+  "situation": "I came home to find my spouse had taken all of his things and left a note saying our marriage was over.",
+  "thought": "My marriage is over.",
+  "reframes": [
+   "There are serious issues in my marriage that need to be addressed. This might be the end of our marriage or maybe we can find a way to work to rehabilitate it.",
+   "I am feeling a lot of grief and panic about what this means. If it's the right thing to do, I will work hard to fix this relationship."
+  ],
+  "thinking_traps": [
+   "catastrophizing",
+   "overgeneralizing",
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 52,
+  "situation": "I can feel everyone becoming distant with me, including my boyfriend. He just cheated on me not even a week ago and i cant bring myself to leave him no matter what he does. He does not care. I have no family, i only ever had him. Im annoying and i am never happy with anything and i hate myself for it because i want to be happy and i want to be a good person. I can feel my heart breaking more and more as i cone to the realization that i am not wanted nor needed.",
+  "thought": "I am a problem.",
+  "reframes": [
+   "I am not a problem. I should reconnect with some friends because I feel like I'm distant from them.",
+   "My boyfriend who cheated is the problem, not me."
+  ],
+  "thinking_traps": [
+   "labeling"
+  ]
+ },
+ {
+  "id": 53,
+  "situation": "I can't do anything right and I'm crying over spilling cereal on my bed and dress",
+  "thought": "I'm worthless",
+  "reframes": [
+   "Spills are a natural part of life",
+   "I am not a failure for spilling something"
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking",
+   "catastrophizing"
+  ]
+ },
+ {
+  "id": 54,
+  "situation": "I cant work out what my real personality is because my opinions and moods change all the time and Its like I change into different personalities kind of but its not different conciousmesses its just i dont know how to explain it but I think im insane because I dont know much about who I am because who I am changes and it can change very fast, is this normal?",
+  "thought": "i have no stable identity and I dont know why or if its normal",
+  "reframes": [
+   "It can be scary to feel like I have no identity, but I do have one whether or not I'm aware of it.",
+   "It's ok to not know my exact identity. That is normal."
+  ],
+  "thinking_traps": [
+   "overgeneralizing"
+  ]
+ },
+ {
+  "id": 55,
+  "situation": "I completely overreacted to my teenage son's grades.",
+  "thought": "Why isn't this kid applying himself?",
+  "reframes": [
+   "My son may be trying his best, but may have other things going on. I should try to talk to him to make sure there is nothing he is struggling with. I do not want me son to feel alone.",
+   "Maybe my son is having a hard time this year. Instead of blaming him for his grades, I should try to talk to him about possibly getting a tutor. He may need some extra help outside of class, but this doesn't mean he is not trying."
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking",
+   "overgeneralizing"
+  ]
+ },
+ {
+  "id": 56,
+  "situation": "I confronted a coworker about eating my food from the refrigerator, only to realize the custodians threw away my food the night before.",
+  "thought": "My coworkers are making fun of me now",
+  "reframes": [
+   "I don't know what my coworkers are thinking but they likely have more going on today than thinking about these conversations we had earlier.",
+   "It was an accident and misunderstanding. I can't let this take up my entire day. I will just apologize and move on."
+  ],
+  "thinking_traps": [
+   "mind reading",
+   "negative feeling or emotion",
+   "catastrophizing"
+  ]
+ },
+ {
+  "id": 57,
+  "situation": "I couldn't find my bank card and realized my husband must have taken it.",
+  "thought": "He shouldn't have taken it without asking me first.",
+  "reframes": [
+   "I can ask my partner if he has my bank card, and ask for their help in finding it if they don't have it.",
+   "My bank card could be in many different places and I want to check them first before making any conclusions."
+  ],
+  "thinking_traps": [
+   "blaming"
+  ]
+ },
+ {
+  "id": 58,
+  "situation": "I couldn't finish the task in time",
+  "thought": "I'm incompetent",
+  "reframes": [
+   "I may be \"incompetent\", but atleast I attempted the task",
+   "I'm not \"incompetent\" as a whole. There are certain skills I possess"
+  ],
+  "thinking_traps": [
+   "labeling"
+  ]
+ },
+ {
+  "id": 59,
+  "situation": "I did badly in a writing contest I entered. I did not final.",
+  "thought": "I am a bad writer.",
+  "reframes": [
+   "My submission likely had both good and bad. While I did not win this contest, I may win others in the future.",
+   "This may not have been my best work, but that doesn't mean I am a bad writer."
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking",
+   "labeling",
+   "overgeneralizing"
+  ]
+ },
+ {
+  "id": 60,
+  "situation": "I did nothing with my day",
+  "thought": "Don't feel like I deserve fun/enjoyment",
+  "reframes": [
+   "I still deserve fun and enjoyment even if I did not have a productive day.",
+   "It is ok to take a day off and rest."
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking"
+  ]
+ },
+ {
+  "id": 61,
+  "situation": "I did things that made my group look bad",
+  "thought": "They hate me.",
+  "reframes": [
+   "What I do affects the group",
+   "I need to be more aware of my groups needs"
+  ],
+  "thinking_traps": [
+   "mind reading",
+   "negative feeling or emotion",
+   "fortune telling",
+   "magnification",
+   "overgeneralizing",
+   "personalizing"
+  ]
+ },
+ {
+  "id": 62,
+  "situation": "I didn't complete the tasks that I had written down earlier today.",
+  "thought": "Getting abused was my fault",
+  "reframes": [
+   "I didn't do everything I had hoped to, but I did accomplish some things. Even rest is an accomplishment.",
+   "I feel disappointed today, but I can learn from my mistakes and plan better in the future."
+  ],
+  "thinking_traps": [
+   "disqualifying the positive",
+   "fortune telling"
+  ]
+ },
+ {
+  "id": 63,
+  "situation": "I didn't get as good of feedback on a work assignment as I wanted",
+  "thought": "I didn't do as good a job as I thought",
+  "reframes": [
+   "I did the best I could in the moment",
+   "Some things I did well and other things need work and that is okay."
+  ],
+  "thinking_traps": [
+   "disqualifying the positive"
+  ]
+ },
+ {
+  "id": 64,
+  "situation": "I do gas stations audits and I messed up and forgot something I was supposed to do",
+  "thought": "I felt like a failure and am ashamed I made this mistake",
+  "reframes": [
+   "Everyone makes mistakes. This is something I can fix.",
+   "It makes sense I am ashamed about this mistake. I will fix it."
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking",
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 65,
+  "situation": "I don't know why I am writing the essay",
+  "thought": "Nobody cares what I have to say",
+  "reframes": [
+   "Many people don't care about what I have to say. However, that is true for the vast majority of written essays",
+   "Not true! People care what I have to say. My previous essay was well received"
+  ],
+  "thinking_traps": [
+   "overgeneralizing"
+  ]
+ },
+ {
+  "id": 66,
+  "situation": "I don't work. I rely heavily on my partner, I'm so easily scared",
+  "thought": "I am a burden.",
+  "reframes": [
+   "I may feel like a burden, but my partner has repeatedly told me that I am not. I want to believe them.",
+   "I struggle sometimes, but I am not a burden."
+  ],
+  "thinking_traps": [
+   "labeling"
+  ]
+ },
+ {
+  "id": 67,
+  "situation": "I failed in everything",
+  "thought": "I'll never be able to do anything",
+  "reframes": [
+   "Failure is a part of the process. I can learn and grow from this. I still have time to succeed.",
+   "Just because I've failed sometimes in the past doesn't make me a failure. I can learn from my mistakes and do better in the future."
+  ],
+  "thinking_traps": [
+   "disqualifying the positive",
+   "labeling"
+  ]
+ },
+ {
+  "id": 68,
+  "situation": "I failed to convince my son that he should go back to college",
+  "thought": "I am failing as a parent",
+  "reframes": [
+   "I did the best I could as a parent, and part of that was empowering my child to make their own choices.",
+   "I want my son to make his own choices for his life, and support him. I will see if he'd like to talk with me about what he wants from the future and what kind of support he would like from me."
+  ],
+  "thinking_traps": [
+   "labeling",
+   "personalizing",
+   "catastrophizing"
+  ]
+ },
+ {
+  "id": 69,
+  "situation": "I failed to do a work task appropriately in a side-gig.",
+  "thought": "I won't get paid",
+  "reframes": [
+   "I made a mistake this time because I am stretched too thin. Next time I will allocate more time to my side gig so it doesn't get messed up again.",
+   "Just because I made some mistakes doesn't mean I won't be able to fix them and still get paid. I need to check back in to see what can be done to fix this."
+  ],
+  "thinking_traps": [
+   "fortune telling",
+   "catastrophizing",
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 70,
+  "situation": "I failed to turn in my planned event calendar by the due date.",
+  "thought": "I forgot something important. Again. My boss is going to kill me.",
+  "reframes": [
+   "I made a mistake but I can learn from this. I will be more efficient with my time next time so to get my work in by the deadline.",
+   "My boss may talk with me about the tardiness of my work but I will get through it."
+  ],
+  "thinking_traps": [
+   "catastrophizing",
+   "fortune telling"
+  ]
+ },
+ {
+  "id": 71,
+  "situation": "I forgot to give my boss an important message when I was at work. The customer who left the message ended up being very angry because they had a problem that needed to be resolved My boss was pretty upset with me and the customer may take his business elsewhere",
+  "thought": "I feel like a failure",
+  "reframes": [
+   "i'm not a failure, i made a mistake. i hope my boss can forgive me",
+   "it makes sense that the customer and my boss were upset."
+  ],
+  "thinking_traps": [
+   "labeling"
+  ]
+ },
+ {
+  "id": 72,
+  "situation": "I found a job I thought was perfect for me in the field I used to work in and love very much. A few days after putting in a resume and lining up several references, I found out the job was filled and I didn't even get so much as an acknowledgment of my application much less an interview when I was extremely qualified.",
+  "thought": "why can't I ever get anything I want",
+  "reframes": [
+   "I get some things I want and some things do not work out, my life is a balance of the two.",
+   "There are many reasons why the position could have been filled including it was filled prior to my submission."
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking",
+   "overgeneralizing"
+  ]
+ },
+ {
+  "id": 73,
+  "situation": "I gained a little weight while trying to diet",
+  "thought": "I'm not succeeding",
+  "reframes": [
+   "I may not be succeeding, but I'm making an effort to diet",
+   "I'm going to succeessfully lose weight. A little weight shouldn't affect me"
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking"
+  ]
+ },
+ {
+  "id": 74,
+  "situation": "I gained weight",
+  "thought": "I feel like I need to die to be happy.",
+  "reframes": [
+   "There are some things I don't like about myself, but there are also some things I do like about myself. I can focus on those when I feel bad about myself.",
+   "My body does some amazing things. I don't always have to love the way it looks, but I can still be grateful for the things my body does for me."
+  ],
+  "thinking_traps": [
+   "disqualifying the positive"
+  ]
+ },
+ {
+  "id": 75,
+  "situation": "I get so annoyed and frustrated when my baby cries",
+  "thought": "i am a terrible mom",
+  "reframes": [
+   "Being a new mom can be stressful and overwhelming",
+   "I am exhausted from being a new parent but I’ll get thru this  stage"
+  ],
+  "thinking_traps": [
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 76,
+  "situation": "I got a parking ticket because my sister forgot to register for overnight parking in front of my house.",
+  "thought": "I am responsible for her mistakes.",
+  "reframes": [
+   "My sister's mistake is not my responsibility.",
+   "My sister made a mistake, but that doesn't mean I should be blamed."
+  ],
+  "thinking_traps": [
+   "blaming",
+   "personalizing"
+  ]
+ },
+ {
+  "id": 77,
+  "situation": "I got excessively angry at my friend for sending stupid pictures of me to a mutual friend. I felt betrayed and that was extreme",
+  "thought": "Why did I overact like this",
+  "reframes": [
+   "I was upset by this action and that is okay",
+   "I was upset by this and may have reacted rather than responded. I can learn from this for next time"
+  ],
+  "thinking_traps": [
+   "catastrophizing",
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 78,
+  "situation": "I got in a fight with my roommate over the bathroom",
+  "thought": "He's so damn inconsiderate",
+  "reframes": [
+   "My roommate may not have known that I needed to use the bathroom at the time. He probably would have given me the time to use the bathroom if I had known I needed to use it. Next time this happens, I should be transparent about my schedule.",
+   "My roommate was probably upset like I was. Maybe I was the one not being considerate in the moment. I should apologize to him."
+  ],
+  "thinking_traps": [
+   "labeling"
+  ]
+ },
+ {
+  "id": 79,
+  "situation": "I got into a minor car crash.",
+  "thought": "I messed up big time.",
+  "reframes": [
+   "I only scratched the bumper. I can get that fixed easily.",
+   "I will drive more carefully next time."
+  ],
+  "thinking_traps": [
+   "catastrophizing"
+  ]
+ },
+ {
+  "id": 80,
+  "situation": "I got upset at my boss for not putting me in a temporary promotion to act as supervisor of our team.",
+  "thought": "I wasn't valued as much as the other person.",
+  "reframes": [
+   "I should ask my boss why I was not selected for the promotion. Maybe the reason will be something other than my work ethic. Maybe my boss will reassure that I am still valuable to the company.",
+   "The promotion is temporary. Maybe my boss wants to promote me to a permanent position instead. I am still a good employee and maybe my promotion will come later."
+  ],
+  "thinking_traps": [
+   "personalizing"
+  ]
+ },
+ {
+  "id": 81,
+  "situation": "I got very upset last week when I realized that I had forgotten to fill out a required form and the date that the form was due had already passed.",
+  "thought": "they should have reminded me before I forgot",
+  "reframes": [
+   "I forgot the date, but now I know better for the future. I can complete forms right when I receive them, add the dates to my calendar, set reminders, or add them to my to-do list. Next time I will try these tactics.",
+   "I should have remembered the date, but now I know that marking dates on my calender can help with this."
+  ],
+  "thinking_traps": [
+   "should statements"
+  ]
+ },
+ {
+  "id": 82,
+  "situation": "I had a breakup",
+  "thought": "I am the cause of the breakup",
+  "reframes": [
+   "I may have been the cause of the breakup, but my partner was",
+   "I shouldn't blame only me for my breakup. We both were equal partners in our relationship"
+  ],
+  "thinking_traps": [
+   "personalizing"
+  ]
+ },
+ {
+  "id": 83,
+  "situation": "I had a complaint against my work which I felt unnecessary to bring to my attention as it was very minor.",
+  "thought": "There was no need to even say anything it was very minor.",
+  "reframes": [
+   "Complaints about my work do not mean that I'm a bad person or say anything about my character.",
+   "I want to look at some of the positive aspects of my work in addition to this minor complaint.  I know that I'm doing the best I can, which includes triumphs and mistakes."
+  ],
+  "thinking_traps": [
+   "magnification",
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 84,
+  "situation": "I had a disagreement about our finances with my partner at our home about a week ago that caused her to leave the apartment and not talk, call, or text me for hours.",
+  "thought": "I worried that she might break up with me and that I'd never see her again.",
+  "reframes": [
+   "Disagreements are a natural part of relationships and I cannot control how my partner reacts. We will work this out together and if we cannot, we will both be okay.",
+   "My partner is upset and needed space after an argument, it is okay that we process things in different ways. I trust that we will try to resolve this once we have both calmed down"
+  ],
+  "thinking_traps": [
+   "catastrophizing",
+   "overgeneralizing",
+   "fortune telling",
+   "negative feeling or emotion",
+   "all-or-nothing thinking",
+   "mind reading"
+  ]
+ },
+ {
+  "id": 85,
+  "situation": "I had a huge fight with my friend and I love her so much and I called her fat and ugly and I didn't mean to, is there a condition for something like this",
+  "thought": "I'm being mean to someone I love",
+  "reframes": [
+   "I made a mistake by calling my friend something mean, but that does not mean I'm a bad friend.",
+   "I was angry and said something hurtful to my friend. I need to apologize to her."
+  ],
+  "thinking_traps": [
+   "labeling",
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 86,
+  "situation": "I had an opportunity to get a large bonus at work but I did not do well on task so no bonus",
+  "thought": "I could have done so much better",
+  "reframes": [
+   "I feel disappointed about my performance. I tried my best and will find a way to do better in the future.",
+   "I feel disappointed that I didn't get a bonus but I'm proud I tried my best and am grateful to have an opportunity to try again in the future."
+  ],
+  "thinking_traps": [
+   "personalizing",
+   "all-or-nothing thinking",
+   "should statements"
+  ]
+ },
+ {
+  "id": 87,
+  "situation": "I had been working on a project at work for a very long time, but a higher up manager contacted my boss and asked about it, insinuating I wasn't delivering it fast enough.",
+  "thought": "I'm working on this as fast as I possibly can",
+  "reframes": [
+   "I am stressed by trying to compare how fast I am working on this to how fast I think other people complete their assignments. I know I am being efficient with my time and producing good work. I need to focus on that to get this task done.",
+   "The manager may have reached out because he is interested in the work I am doing but does not understand how much time it takes to complete the work."
+  ],
+  "thinking_traps": [
+   "comparing and despairing",
+   "disqualifying the positive"
+  ]
+ },
+ {
+  "id": 88,
+  "situation": "I had dinner plans cancelled by my parents because I my mom was feeling under the weather.",
+  "thought": "I never get to see her anymore.",
+  "reframes": [
+   "My parents love me and I value our relationship. I will continue to prioritize it in my calendar",
+   "I miss my mom and that is very sad. I will be diligent about rescheduling"
+  ],
+  "thinking_traps": [
+   "disqualifying the positive",
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 89,
+  "situation": "I had tentative plans to get together with friends last week, but they never got back to me.",
+  "thought": "they don't really like me",
+  "reframes": [
+   "My friends may have gotten busy and forgotten to solidify the plans. Next time, I should reach out to confirm the plans myself.",
+   "My friends may have gotten busy, but that doesn't mean they would not have made time for me. I am sure if I had double-checked, they would have made time. This does not mean that they don't like me."
+  ],
+  "thinking_traps": [
+   "mind reading",
+   "all-or-nothing thinking"
+  ]
+ },
+ {
+  "id": 90,
+  "situation": "I have a flight in the evening",
+  "thought": "Something will go wrong on my flight today",
+  "reframes": [
+   "Even if something goes wrong on the flight, it won't be catastrophic. Let's hope I arrive safely at my destination.",
+   "My flight will be exciting and adventourous. I'm looking forward to see what transpires"
+  ],
+  "thinking_traps": [
+   "fortune telling"
+  ]
+ },
+ {
+  "id": 91,
+  "situation": "I have anxiety, depression, disordered eating, and when I asked if I have ptsd my therapist said I have (whatever). The longest job I had was five months, and majority of my jobs have been part time seasonal work. about as long as worked anywhere else too. I get bored, and my mental illnesses make it hard too.",
+  "thought": "I’ll never be able to hold a job.",
+  "reframes": [
+   "My mental illnesses make some things harder for me, but I will be able to find a job that is a good fit for me.",
+   "I'm going through a hard time right now, but that does not mean I won't be able to hold a job eventually."
+  ],
+  "thinking_traps": [
+   "catastrophizing",
+   "fortune telling"
+  ]
+ },
+ {
+  "id": 92,
+  "situation": "I have been studying for months for the real estate exam. When I went to take it, I did not pass by two points.",
+  "thought": "I really have to pass, I need to work.",
+  "reframes": [
+   "I can retake the exam. I have prepared for it, and now I can be more prepared to take it in the future.",
+   "I will focus on preparing to retake this exam. Once I have passed it, I will be able to work."
+  ],
+  "thinking_traps": [
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 93,
+  "situation": "I have been trying to get a hold of a friend to help me with a project for over a week, but he won't return my calls or texts.",
+  "thought": "He is avoiding me",
+  "reframes": [
+   "I only asked him a week ago and I know he has a lot going on. I should check back in with him next week to see if he has the time to help me out right now.",
+   "My friend may be busy right now. I should try to ask another friend."
+  ],
+  "thinking_traps": [
+   "mind reading",
+   "overgeneralizing",
+   "catastrophizing"
+  ]
+ },
+ {
+  "id": 94,
+  "situation": "I have depression and anxiety. The past 3 weeks have been especially tough depression wise, due to some out of our control stressors. spent a lot of time in bed while my kids were in school, just doing the bare minimum.  Meanwhile, my very supportive husband has been picking up my slack. I feel as though I nearly contribute to the household chores as much as I should, though I thank him constantly for his work.  Any words of wisdom or encouragement?",
+  "thought": "I feel like a bad wife and mom",
+  "reframes": [
+   "I am doing my best given my current circumstances. That does not mean I'm a bad wife or mom.",
+   "I am going through a difficult time right now. It is ok that I am not doing as much for the family as much as I'd like to."
+  ],
+  "thinking_traps": [
+   "emotional reasoning",
+   "labeling"
+  ]
+ },
+ {
+  "id": 95,
+  "situation": "I hurt my families feelings by canceling the trip they had planned to come to see me.",
+  "thought": "I should have made time for them.",
+  "reframes": [
+   "I feel sad that I had to cancel this trip but I know my family loves me and will understand.",
+   "I cancelled that trip because I had to. It hurts to have done so but it was the right thing."
+  ],
+  "thinking_traps": [
+   "mind reading",
+   "should statements"
+  ]
+ },
+ {
+  "id": 96,
+  "situation": "I hurt my family members by telling them to postpone their long-planned trip to visit me because I was too busy",
+  "thought": "I am selfish",
+  "reframes": [
+   "I had to prioritize work this time but it doesn't mean I'm \"selfish\" as a whole",
+   "I may have come across as \"selfish\", but I didn't have a choice"
+  ],
+  "thinking_traps": [
+   "labeling"
+  ]
+ },
+ {
+  "id": 97,
+  "situation": "I invited a co-worker out and they turn me down",
+  "thought": "They will never want to go out with me",
+  "reframes": [
+   "Just because one person turns me down, doesn't mean everyone will. I will keep trying and I will find someone who wants to go out with me",
+   "One person turned me down but many others want to go out with me"
+  ],
+  "thinking_traps": [
+   "labeling"
+  ]
+ },
+ {
+  "id": 98,
+  "situation": "I invited a co-worker out and they turned me down",
+  "thought": "They will never want to go out with me",
+  "reframes": [
+   "I'm sure their response was not about me, this coworker must have other things going on.",
+   "The coworker must be busy, maybe they will accept my invitation next time."
+  ],
+  "thinking_traps": [
+   "catastrophizing",
+   "personalizing",
+   "fortune telling",
+   "overgeneralizing"
+  ]
+ },
+ {
+  "id": 99,
+  "situation": "I just don't care about myself",
+  "thought": "Everyone is more important than me",
+  "reframes": [
+   "Although I feel less important than others and dont care about myself I can name a few important and good qualities I do have",
+   "I feel depressed don’t care about myself and feel unimportant in life"
+  ],
+  "thinking_traps": [
+   "comparing and despairing",
+   "disqualifying the positive",
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 100,
+  "situation": "I just feel unmotivated",
+  "thought": "I just can't get moving",
+  "reframes": [
+   "I am depressed maybe 🤔 I’ll talked to my Dr about it",
+   "Just because I feel unmotivated right now and can’t get moving doesn’t mean I’ll always feel this way"
+  ],
+  "thinking_traps": [
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 101,
+  "situation": "I just got fired from working as a sales person because I didn't reach my quota. I had never had a job like this before this.",
+  "thought": "I'm a failure and can't keep a sales person job.",
+  "reframes": [
+   "I wonder if sales is the right job for me. I have a lot of skills to offer and will find the right job for me in the future.",
+   "I'm feeling hurt from losing that job. It's normal to doubt myself but I have had successes in the past and will again in the future."
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking",
+   "labeling"
+  ]
+ },
+ {
+  "id": 102,
+  "situation": "I keep pushing myself towards new things. I keep working, studying, socializing, exercising. I'm doing far more thab anyonr I know and I still go to sleep every night, hoping I won't wake up.",
+  "thought": "I'm everything I can and I still feel like shit",
+  "reframes": [
+   "Though I generally feel bad, there are times that I feel joy, like when I exercise or hang out with friends.",
+   "I am doing a lot of cool things and still feeling bad.  This is not normal, and I can reach out for help if I think that there's nothing else I can do."
+  ],
+  "thinking_traps": [
+   "disqualifying the positive",
+   "overgeneralizing"
+  ]
+ },
+ {
+  "id": 103,
+  "situation": "I know why I am so angry all of the time. like I have this little monster in my head. It just makes me want to abandon everything and hide from everyone so I lash out anymore. I just hate my brain.",
+  "thought": "I am crazy.",
+  "reframes": [
+   "I am not crazy, but I have anger issues that I need to work on.",
+   "I'm feeling really strong emotions. I'm not crazy, but maybe it's time to reach out for help."
+  ],
+  "thinking_traps": [
+   "labeling",
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 104,
+  "situation": "I left a toxic job that abused me for 12 years. I thought I found a new job that was better, but realized they lied to me about the job and now I hate working here. I feel like I made a huge mistake.",
+  "thought": "I can never get a break. Every time I try to make a positive change in my life, something happens to ruin it.",
+  "reframes": [
+   "Just because I have had two negative situations related to employment doesn't mean it happens every time.  There are other areas of my life where I have had made positive changes and it has worked out great.",
+   "I have received a number of breaks in life that greatly improved my current circumstances.  Using \"never\" is an extreme belief."
+  ],
+  "thinking_traps": [
+   "fortune telling",
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 105,
+  "situation": "I lost my best friend. I'm a male and she was the nicest girl I've ever met. But I fucked it. I started to take her for granted, started to overthink, to take everything too seriously, I was jealous, selfish and though only of my own interests and not of hers feelings",
+  "thought": "it's all my fault",
+  "reframes": [
+   "Though I messed up, I've learned a lot from myself and can improve this behavior.",
+   "I messed things up. I have some things I need to work on if I want to be in a relationship again."
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking",
+   "personalizing"
+  ]
+ },
+ {
+  "id": 106,
+  "situation": "I lost my house",
+  "thought": "I want to die",
+  "reframes": [
+   "I'm feeling sadness and despair right now. I think it would really be helpful to talk to someone who can help me get through this",
+   "Life is throwing challenges at me. But this will only help me grow"
+  ],
+  "thinking_traps": [
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 107,
+  "situation": "I love two people at the same time",
+  "thought": "That I'm going to fail",
+  "reframes": [
+   "It could all turn out much better than I expected.",
+   "I don't really know whether or not I will fail."
+  ],
+  "thinking_traps": [
+   "catastrophizing",
+   "fortune telling"
+  ]
+ },
+ {
+  "id": 108,
+  "situation": "I made a goal to quit smoking and failed",
+  "thought": "I keep failing at this",
+  "reframes": [
+   "I am putting effort into my health and it is okay that I slip up sometimes. I should not take that as a sign to stop trying, instead just a sign that this is a difficult thing to do!",
+   "Quitting smoking is incredibly difficult! It seems like the ways I am trying right now aren't working, where can I seek support around this?"
+  ],
+  "thinking_traps": [
+   "overgeneralizing",
+   "fortune telling",
+   "all-or-nothing thinking",
+   "negative feeling or emotion",
+   "labeling",
+   "should statements",
+   "catastrophizing",
+   "magnification"
+  ]
+ },
+ {
+  "id": 109,
+  "situation": "I made a joke that fell flat in front of someone I just met, and that person left the room.",
+  "thought": "People will never perceive me as acting naturally in social situations.",
+  "reframes": [
+   "This one experience does not define how people will perceive me in other social situations.",
+   "We may not have the same sense of humor, but that doesn't mean how I act in social situations is unnatural."
+  ],
+  "thinking_traps": [
+   "fortune telling",
+   "overgeneralizing"
+  ]
+ },
+ {
+  "id": 110,
+  "situation": "I made a mistake with an expensive reagent at work and ruined my experiment.",
+  "thought": "I'm mad at myself for being careless",
+  "reframes": [
+   "I made a mistake, and mistakes happen to everyone. That doesn't mean I am being careless.",
+   "This mistake doesn't define me or my behavior, I will be more careful next time."
+  ],
+  "thinking_traps": [
+   "emotional reasoning",
+   "labeling",
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 111,
+  "situation": "I made very good English presentation but I got nervous because of the amount of people and I forgot my text",
+  "thought": "I'm scared to present in front of other people and I panic",
+  "reframes": [
+   "Although I got nervous today and forgot part of my presentation, I actually made a very good presentation overall.  It is natural to be nervous when presenting in front of other people.  The more I do it the less anxious I will feel.",
+   "I am allowing one bad experience to cloud my judgement on my ability to present in front of other people.  Just because I panicked today doesn't mean I will have that reaction every time."
+  ],
+  "thinking_traps": [
+   "disqualifying the positive",
+   "negative feeling or emotion",
+   "emotional reasoning"
+  ]
+ },
+ {
+  "id": 112,
+  "situation": "I missed a personal deadline for a project a friend asked me to help with.",
+  "thought": "I made a deadline and missed it.",
+  "reframes": [
+   "how can i make it up to my friend?",
+   "it's disappointing when i miss deadlines. it has been a busy week. i am going to prioritize the project now."
+  ],
+  "thinking_traps": [
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 113,
+  "situation": "I mixed up the addresses on two packages and sent them to the wrong place",
+  "thought": "I screwed up again at work",
+  "reframes": [
+   "While I made a mistake here, I prepared the packages and completed the rest of the task well. I can attempt to fix this mistake.",
+   "I made a mistake, and it happens to everyone. I should not be too hard on myself."
+  ],
+  "thinking_traps": [
+   "negative feeling or emotion",
+   "all-or-nothing thinking",
+   "overgeneralizing"
+  ]
+ },
+ {
+  "id": 114,
+  "situation": "I posted a new piece of artwork online and people started comparing it with artwork created by others",
+  "thought": "I shouldn't have posted it",
+  "reframes": [
+   "I am proud to have posted my work",
+   "I can still be proud of my work. It is totally up to me whether I should post it or not"
+  ],
+  "thinking_traps": [
+   "personalizing"
+  ]
+ },
+ {
+  "id": 115,
+  "situation": "I put in a lot of time on an Mturk task and was rejected on an attention request. I suggested a better way of handling these errors (automatic ejection) to the researcher and their answer showed they didn't understand my point.",
+  "thought": "I didn't explain this right.",
+  "reframes": [
+   "Maybe the researcher doesnt understand Mturk that well. I should try to explain it differently.",
+   "Maybe I did explain it right, but the researcher isn't familiar with Mturk. I should try to explain it another way or show him as  I am explaining."
+  ],
+  "thinking_traps": [
+   "overgeneralizing",
+   "personalizing"
+  ]
+ },
+ {
+  "id": 116,
+  "situation": "I received a rejection email from a position I applied to.",
+  "thought": "I will never get a job.",
+  "reframes": [
+   "I haven't had other job interviews yet, so I do not know what will happen following them.",
+   "Just because I didn't receive an offer for this job doesn't mean I won't receive a job offer somewhere else in the future."
+  ],
+  "thinking_traps": [
+   "fortune telling",
+   "overgeneralizing"
+  ]
+ },
+ {
+  "id": 117,
+  "situation": "I received a subpar quiz score in a class.",
+  "thought": "I should have studied harder, or more efficiently.",
+  "reframes": [
+   "i will study harder and more efficiently next time",
+   "that was a hard test. i'll study more efficiently next time."
+  ],
+  "thinking_traps": [
+   "should statements",
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 118,
+  "situation": "I recently discovered a music artist that I very much enjoy. When I showed it to a close friend they had a very negative reaction and asked me how I could enjoy this type of music. I ended up getting quite angry with them and told them they had bad taste in music.",
+  "thought": "I felt that my personal self was under attack - and I needed to retaliate by denying their attack.",
+  "reframes": [
+   "I was offended by their comment because I like this artist so much. I let my anger get to me, and I said something mean in return. It is okay if we have different music tastes. I can ask him to be nicer to me next time.",
+   "I got offended by my friend's comment because I felt like they were attacking me. Just because my friend doesn't like the same music as me, doesn't mean that I should take it so personal. Next time, I will try to remember that the comment is not about me."
+  ],
+  "thinking_traps": [
+   "emotional reasoning",
+   "personalizing"
+  ]
+ },
+ {
+  "id": 119,
+  "situation": "I run a business with my close friend and we were taking work-related photos at their house. I took the memory card home but lost it while I was walking.",
+  "thought": "My friend is going to be angry with me",
+  "reframes": [
+   "I made a mistake, and I will try to find it before I assume what will happen.",
+   "I do not know how my friend will react, and I should not assume."
+  ],
+  "thinking_traps": [
+   "mind reading",
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 120,
+  "situation": "I saw a profile picture of a close friend on a dating app that I had feelings for.",
+  "thought": "I am not the kind of person that she would like to go out with.",
+  "reframes": [
+   "I don't know what she is looking for in a potential partner. I should like her on the app and see what happens.",
+   "I am assuming that there is nothing about me that would be attractive to her. There are many different parts of what make me who I am.  Everyone has strengths and weaknesses - I am not the only person with some faults."
+  ],
+  "thinking_traps": [
+   "mind reading",
+   "all-or-nothing thinking",
+   "comparing and despairing"
+  ]
+ },
+ {
+  "id": 121,
+  "situation": "I saw my best friend kissing with my long time crush",
+  "thought": "No one cares about me",
+  "reframes": [
+   "Seeing my best friend kiss my crush was very hard for me to forget.  There will be other crushes in my life and other people who care about me.  I know my family and other friends care about me.",
+   "There are a lot of people in my life who care about me.  My best friend may not be trustworthy but that doesn't mean he/she doesn't care about me."
+  ],
+  "thinking_traps": [
+   "negative feeling or emotion",
+   "overgeneralizing"
+  ]
+ },
+ {
+  "id": 122,
+  "situation": "I saw my friend comment on an Instagram post when he's been ignoring me.",
+  "thought": "My friend doesn't like me anymore.",
+  "reframes": [
+   "He probably is just not as active on social media right now.",
+   "He is probably just commenting on things on his feed and it is not about me specifically."
+  ],
+  "thinking_traps": [
+   "mind reading",
+   "personalizing"
+  ]
+ },
+ {
+  "id": 123,
+  "situation": "I sent a message to my friend and they did not reply",
+  "thought": "It must be my fault",
+  "reframes": [
+   "I did my part by sending the message. It is now up to them to reply. It would be their fault if they do not",
+   "I think I'm wrongly assuming that I'm responsible for my friend not replying. There could be many reasons they didn't reply that are unrelated to me"
+  ],
+  "thinking_traps": [
+   "personalizing"
+  ]
+ },
+ {
+  "id": 124,
+  "situation": "I showed a new game idea I have to some friends I have in a chat room we all have together, but only 2 of them responded.",
+  "thought": "My friends aren't interested in my game idea",
+  "reframes": [
+   "Maybe a group chat is not the best way to share something this important to me. I will try to connect to a couple of friends individually, buy them dinner, and ask for their feedback on my project.",
+   "Some of my friends have not responded to my idea, they must be busy or have other things going on. I will follow up with them after a couple days and share that their opinions are valuable to me."
+  ],
+  "thinking_traps": [
+   "mind reading",
+   "personalizing",
+   "negative feeling or emotion",
+   "fortune telling"
+  ]
+ },
+ {
+  "id": 125,
+  "situation": "I talk to a close friend online every day because we live in different states. We share a lot about our lives and our messages are usually pretty long. My friend asked me to stop messaging for a while because they felt overwhelmed and wouldn't be able to respond but wanted to at a later time",
+  "thought": "I'm annoying and oversharing",
+  "reframes": [
+   "my friend is feeling overwhelmed. i should respect their boundaries because that is what a good friend would do.",
+   "i appreciate my friend telling me what they need. I will respect their boundaries."
+  ],
+  "thinking_traps": [
+   "labeling",
+   "overgeneralizing",
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 126,
+  "situation": "I think that I am fatter that everyone else but i am not",
+  "thought": "I'm worthless",
+  "reframes": [
+   "My self-worth does not depend on having a particular body type.",
+   "I can accept myself regardless of how I look."
+  ],
+  "thinking_traps": [
+   "labeling"
+  ]
+ },
+ {
+  "id": 127,
+  "situation": "I thought that my sister had taken some money from my house when she'd come over to visit.",
+  "thought": "I cannot trust my sister anymore.",
+  "reframes": [
+   "I am not sure if my sister had taken money from me, I should not make any decisions before I know the truth. I will talk to my sister about this.",
+   "If my sister took some money, she probably had a good reason. I should talk to her before I come to a conclusion."
+  ],
+  "thinking_traps": [
+   "blaming",
+   "negative feeling or emotion",
+   "overgeneralizing"
+  ]
+ },
+ {
+  "id": 128,
+  "situation": "I took part in a writing competition and I lost",
+  "thought": "I will never become a successful writer",
+  "reframes": [
+   "I don't know what the future will bring. If I continue working hard and persevering, it will only increase my chances of being a successful writer",
+   "I may not become the most successful writer, but atleast I participated. Need to put in more work, I guess"
+  ],
+  "thinking_traps": [
+   "fortune telling"
+  ]
+ },
+ {
+  "id": 129,
+  "situation": "I tried a new hair style but no one commented on it",
+  "thought": "I shouldn't have changed my hair",
+  "reframes": [
+   "I changed my hair because I wanted and they look great",
+   "I could have kept the same hair, but I still wouldn't have drawn any attention"
+  ],
+  "thinking_traps": [
+   "should statements"
+  ]
+ },
+ {
+  "id": 130,
+  "situation": "I tried on my wedding dress in front of my family. My mother was excited and told me I was beautiful, but other members of my family made comments about my weight. I was told to not eat and exercise so I could be beautiful.",
+  "thought": "I'm a fat ugly troll.",
+  "reframes": [
+   "I'm feeling hurt after that interaction. I want to feel good in the dress that I chose and will find a way to do so.",
+   "The commend about my weight hurt and have me feeling self conscious. I'm glad my mother thinks I'm beautiful and know that my weight does not dictate my worth."
+  ],
+  "thinking_traps": [
+   "labeling",
+   "comparing and despairing",
+   "disqualifying the positive",
+   "magnification"
+  ]
+ },
+ {
+  "id": 131,
+  "situation": "I tried to advertise my business more but have gotten zero leads from it.",
+  "thought": "I am not good at what I do.",
+  "reframes": [
+   "I am doing my best in a field I am unfamiliar with. I will try to learn and get better as I go!",
+   "My advertising has not reached my ideal customers, I might need to try a different strategy. I wonder who could help me out with advertising?"
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking",
+   "labeling",
+   "overgeneralizing",
+   "negative feeling or emotion",
+   "mind reading",
+   "personalizing"
+  ]
+ },
+ {
+  "id": 132,
+  "situation": "I tried to make a business but I lose",
+  "thought": "I'll never be able to do anything",
+  "reframes": [
+   "Just because I failed with this experience of starting a business doesn't mean I will fail at everything in life.  I am smart and a hard worker.  I will accomplish many things in my life.",
+   "I can't predict the future.  I may not have been successful with the first business I tried, but that doesn't mean I'll never be successful at anything else."
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking",
+   "fortune telling"
+  ]
+ },
+ {
+  "id": 133,
+  "situation": "I tried to make friends with people but they kept ignoring me.",
+  "thought": "I am not interesting",
+  "reframes": [
+   "Other people may not be ignoring me because they don't find me interesting. They may just already be busy and have a lot of friends.",
+   "It takes time to meet new people and to integrate into a new social group where everyone knows each other. I just need to keep trying my best and finding more outlets to interact with people with similar interests to me."
+  ],
+  "thinking_traps": [
+   "labeling",
+   "negative feeling or emotion",
+   "all-or-nothing thinking",
+   "personalizing"
+  ]
+ },
+ {
+  "id": 134,
+  "situation": "I try to talk to a stranger at a party and they seem disinterested and walk away from me",
+  "thought": "I'm boring",
+  "reframes": [
+   "I may be boring, but that's who I am",
+   "One disinterested stranger does not necessarily make me \"boring\" as a person"
+  ],
+  "thinking_traps": [
+   "fortune telling"
+  ]
+ },
+ {
+  "id": 135,
+  "situation": "I want to shoot myself",
+  "thought": "I have lost all hope",
+  "reframes": [
+   "I feel overwhelmed by negative emotions. It's okay to feel these emotions and to reach out for support",
+   "I'm experiencing a painful emotion and that's okay. Things are going to be alright"
+  ],
+  "thinking_traps": [
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 136,
+  "situation": "I was addicted to heroin.",
+  "thought": "I don't deserve to get better.",
+  "reframes": [
+   "I'm proud of myself for overcoming a heroin addiction. If I can do that, I can make other positive changes like finding a job.",
+   "It's natural to feel discouraged about not having a job right now. But I can be proud of recovering from my heroin addiction."
+  ],
+  "thinking_traps": [
+   "disqualifying the positive"
+  ]
+ },
+ {
+  "id": 137,
+  "situation": "I was at my Moms house today and we were talking about my job. She was shocked that I had been there for 15 years. She felt that it wasn't a good enough job. We were talking in the living room. She gasped as if that was insane.",
+  "thought": "My job is worthless",
+  "reframes": [
+   "My mom wouldn't want the job I have but it is not all bad.",
+   "My mom and I have different opinions about the pros and cons of this job."
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking",
+   "disqualifying the positive"
+  ]
+ },
+ {
+  "id": 138,
+  "situation": "I was at work and sent info for an ad to our local newspaper. They called me later and said my boss had over-ridden everything and sent them new info.",
+  "thought": "He shouldn't assign me a task if he doesn't trust my work.",
+  "reframes": [
+   "My boss's actions don't reflect what they think of my work. My boss made a decision based on different information.",
+   "My boss wanted to provide different information, I did not know that beforehand. This is not a reflection of my work."
+  ],
+  "thinking_traps": [
+   "negative feeling or emotion",
+   "should statements"
+  ]
+ },
+ {
+  "id": 139,
+  "situation": "I was called into a meeting with my boss where I was told that I wasn't meeting the standards at work.",
+  "thought": "I am not doing well enough to warrant working at this job.",
+  "reframes": [
+   "While it doesn't feel great to hear that I'm not meeting standards at work, this does not mean I don't deserve this job. I will work to meet my work's standards.",
+   "I need to work harder to meet the standards but my boss was willing to talk with me about this because he is committed to my improvement"
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking",
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 140,
+  "situation": "I was driving home with my mother and we were talking about something. I said something stupid that didn't make sense and she called me out on it.",
+  "thought": "My opinions aren't valuable.",
+  "reframes": [
+   "My opinions have value, and this experience doesn't take away from that.",
+   "While I shared my opinion, others are allowed to share theirs as well. This experience doesn't mean I should stop sharing my opinions."
+  ],
+  "thinking_traps": [
+   "disqualifying the positive",
+   "all-or-nothing thinking",
+   "negative feeling or emotion",
+   "labeling"
+  ]
+ },
+ {
+  "id": 141,
+  "situation": "I was given a solo for the church play.  At practice when it came time for me to sing, my voice cracked and I lost the solo.",
+  "thought": "I can't sing.",
+  "reframes": [
+   "I have been singing a lot and was not taking enough time to rest and prepare, and as a result, I faced some consequences. In the future, I will try to take better care of my voice so I can do the things I love!",
+   "I made a mistake at a crucial moment and faced some consequences. I know I'm a good singer, otherwise I wouldn't have gotten the solo at all. I will keep practicing and see if I can get some feedback from the director about how to improve for the next play."
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking",
+   "negative feeling or emotion",
+   "fortune telling",
+   "overgeneralizing",
+   "labeling"
+  ]
+ },
+ {
+  "id": 142,
+  "situation": "I was given a wrong dosage of medication by my Doctor.  I couldn't figure out why I felt so bad until I went back to see him.",
+  "thought": "Medication can be dangerous.",
+  "reframes": [
+   "Medications have side effects and that is why doctor has follow up appointments so I can have them adjusted to meet my needs",
+   "It is okay to be scared of side effects and medications are helpful to me"
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking",
+   "emotional reasoning"
+  ]
+ },
+ {
+  "id": 143,
+  "situation": "I was greatly irritated, almost angry,  when a close friend reached out to me for assistance on taxes.  I usually do them, but I did not want to be bothered this year and felt almost used.",
+  "thought": "I feel my friend used me.",
+  "reframes": [
+   "My friend may not know how busy I am and did not mean to make me feel used. I should just tell my friend that I cannot help with their taxes this year.",
+   "Maybe my friend has been going through something or is busy and that is why they haven't reached out. I cant expect them to reach out to me if I am not doing the same."
+  ],
+  "thinking_traps": [
+   "mind reading",
+   "personalizing"
+  ]
+ },
+ {
+  "id": 144,
+  "situation": "I was in my grandma's house and I knocked the vase on the floor",
+  "thought": "Grandma will be so angry at me",
+  "reframes": [
+   "I am just making predictions. I have no way of telling what will happen or how my grandma will react. It is just a vase and she may not be bothered",
+   "My grandma loves me and she will never be angry with me."
+  ],
+  "thinking_traps": [
+   "fortune telling"
+  ]
+ },
+ {
+  "id": 145,
+  "situation": "I was looking forward to relaxing but my partner asked me to make dinner instead.",
+  "thought": "My partner thinks I am lazy.",
+  "reframes": [
+   "My partner asked me to make dinner, that does not mean I am lazy.",
+   "I know my partner doesn't think I am lazy, there is probably another reason they asked me to do this."
+  ],
+  "thinking_traps": [
+   "mind reading",
+   "personalizing"
+  ]
+ },
+ {
+  "id": 146,
+  "situation": "I was not paying attention and scratched someone's car while driving",
+  "thought": "I am will have to pay for this",
+  "reframes": [
+   "I might have overestimated my turn and must've accidentally scratched their car.",
+   "I might have to pay some of the damages, but I have car insurance and the car insurance will help pay for some of the damages."
+  ],
+  "thinking_traps": [
+   "catastrophizing",
+   "fortune telling"
+  ]
+ },
+ {
+  "id": 147,
+  "situation": "I was on a coffee break and my boss reminded me of work that needs to get done.",
+  "thought": "I could get fired.",
+  "reframes": [
+   "My boss might be feeling anxious about this work. I can help out my boss and our organization by taking on this task.",
+   "I'm feeling anxious after my boss mentioned the work I needed to get done. I will work to calm myself and then apply myself to this work so that I can be confident in what I contribute to this job."
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking",
+   "catastrophizing"
+  ]
+ },
+ {
+  "id": 148,
+  "situation": "I was on a coffee break and my boss reminded me of work that needs to get done.",
+  "thought": "My boss must think I'm lazy.",
+  "reframes": [
+   "I wonder what my boss thinks of me. I want to do my best at this job so they are satisfied.",
+   "Having my boss mention that work made me feel anxious and guilty. Those feeling may not necessarily be warranted and I will do my best at this job and to make them proud of my work."
+  ],
+  "thinking_traps": [
+   "mind reading",
+   "personalizing"
+  ]
+ },
+ {
+  "id": 149,
+  "situation": "I was on a date and started to cough badly as the food was too hot",
+  "thought": "I should have ordered a milder dish",
+  "reframes": [
+   "Coughing happens, I ordered the food I wanted and it tasts really nice",
+   "I could have ordered something milder, but that might have resulted in a cough as well"
+  ],
+  "thinking_traps": [
+   "should statements"
+  ]
+ },
+ {
+  "id": 150,
+  "situation": "I was on the phone with my boyfriend and he got a call on the other line. I assumed it was another girl calling him.",
+  "thought": "I am not good enough.",
+  "reframes": [
+   "I am worthy of connection and conversation.",
+   "The person on the phone is probably just a friend or someone from his family."
+  ],
+  "thinking_traps": [
+   "labeling"
+  ]
+ },
+ {
+  "id": 151,
+  "situation": "I was passed over for a new job with a larger company.",
+  "thought": "I had the qualifications and the experience for this job, yet I was passed over for someone else who had less experience than I.",
+  "reframes": [
+   "I am proud of myself for getting an interview in the first place. Maybe the other person has better interview skills or had experience that aligns more closely with the role. I should see if I can get feedback from the company so I can try to improve for next time.",
+   "The other person may have been more qualified than me, even if they have less experience. Maybe I can improve my interview skills for next time."
+  ],
+  "thinking_traps": [
+   "personalizing"
+  ]
+ },
+ {
+  "id": 152,
+  "situation": "I was passed over for a small promotion at my place of work. The person who got the promotion was younger and less experienced than me, but a favorite of the boss.",
+  "thought": "I was angry because I was the better person for the job.",
+  "reframes": [
+   "My emotional reactions to not getting something I want are valid and I can decide how to respond next from a rational place",
+   "There may be many factors at play in a hiring situation that I am not privy to"
+  ],
+  "thinking_traps": [
+   "personalizing",
+   "should statements"
+  ]
+ },
+ {
+  "id": 153,
+  "situation": "I was planning a bachelor party for a friend and some of the people invited were not satisfied with what I was trying to plan.",
+  "thought": "Why can't they cooperate on this?",
+  "reframes": [
+   "It sounds like there is no way to create a perfect plan for this party, I will continue to try my best to be a good leader.",
+   "My plan is not meeting the needs of everyone involved, I should try collaborating with others or get their input on what plan would be best for everyone."
+  ],
+  "thinking_traps": [
+   "personalizing",
+   "all-or-nothing thinking",
+   "negative feeling or emotion",
+   "overgeneralizing",
+   "blaming"
+  ]
+ },
+ {
+  "id": 154,
+  "situation": "I was reprimanded at work for standing up to a coworker who was bullying another co-worker.",
+  "thought": "It was unfair that I was the one to get in trouble for defending a weaker person.",
+  "reframes": [
+   "The situation that occurred is complex with a lot of people involved - it's not just a matter of who is in the right and who is in the wrong.",
+   "I can own some responsibility for this conflict that occurred at work."
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking",
+   "blaming"
+  ]
+ },
+ {
+  "id": 155,
+  "situation": "I was talking to a friend who got me angry.",
+  "thought": "He's insulting me.",
+  "reframes": [
+   "I should have a conversation with my friend to clarify what is going on if I am having such a strong reaction to what they said. If this is the first time this has happened, I will assume that they were not intentionally insulting me.",
+   "Sometimes people will say things that make me angry and that's okay. If this is a friend I can trust, we should be able to work this out together with a conversation. If not, this may be a sign to distance myself from this friend."
+  ],
+  "thinking_traps": [
+   "mind reading",
+   "labeling",
+   "negative feeling or emotion",
+   "all-or-nothing thinking",
+   "personalizing"
+  ]
+ },
+ {
+  "id": 156,
+  "situation": "I was talking to my husband about something that happened to me that day.  He kept interrupting and talking over me.  I got up and left the room.",
+  "thought": "My husband was being a jerk and not listening to me.",
+  "reframes": [
+   "I didn't appreciate my husband's behavior. I should talk with him so he knows how I feel when he interrupts or talks over me.",
+   "While it was not kind of my husband to interrupt me, he may have had something else on his mind and not have been aware that he was interrupting."
+  ],
+  "thinking_traps": [
+   "personalizing"
+  ]
+ },
+ {
+  "id": 157,
+  "situation": "I was talking with my boyfriend on my lunch break and he started to clean his computer with canned air which made a very loud noise.",
+  "thought": "Does he not care what I am saying?",
+  "reframes": [
+   "I can't assume why he started to clean his computer, but I can tell him that it's loud and ask him to do it later.",
+   "It's okay that I feel annoyed that he's not paying attention in our conversation. I can ask him if he can clean his computer after we have lunch together."
+  ],
+  "thinking_traps": [
+   "overgeneralizing",
+   "personalizing",
+   "blaming"
+  ]
+ },
+ {
+  "id": 158,
+  "situation": "I was told that I don't look as attractive as I used to by my significant other. She told me that she does not like the way that I have been dressing lately and that I should go back to my old style of dressing. I can recall feeling embarrassed and let down with myself. I felt very tiny and as though my relationship was falling apart because she was starting to become very superficial.",
+  "thought": "What am I doing to deserve this?",
+  "reframes": [
+   "I can decide to take or leave their feedback because how I dress is my own expression and may not be for her all the time",
+   "My SO's  opinions of me do not define me"
+  ],
+  "thinking_traps": [
+   "emotional reasoning",
+   "labeling"
+  ]
+ },
+ {
+  "id": 159,
+  "situation": "I was unable to visit my Mother in the hospital in another state.",
+  "thought": "I am the worst daughter in the world.",
+  "reframes": [
+   "flights are so expensive, so i could not afford to visit my mother. i am still a good daughter",
+   "i will give my mother a call. i'll try to figure out a way to be connected with her"
+  ],
+  "thinking_traps": [
+   "labeling",
+   "all-or-nothing thinking",
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 160,
+  "situation": "I was up for a promotion at work and did not receive it.",
+  "thought": "I will be stuck in middle-management for the remainder of my career.",
+  "reframes": [
+   "I did not receive this promotion, but I do good work and hopefully, I will be promoted in the future.",
+   "I did not receive this promotion, but this doesn't mean I won't receive one in the future."
+  ],
+  "thinking_traps": [
+   "catastrophizing",
+   "overgeneralizing",
+   "negative feeling or emotion",
+   "fortune telling"
+  ]
+ },
+ {
+  "id": 161,
+  "situation": "I was walking in a poorly lit downtown area when a man approached me and asked for money. I told him I had none, and he started cussing me out and following me. I eventually started running and he finally stopped following.",
+  "thought": "He is going to hurt me",
+  "reframes": [
+   "The man may not have hurt me. I probably am thinking of the worst case scenario. It is good to try to get out of that situation just in case something happens, but I am probably making myself more scared by catastrophizing the situation to be worse than it actually may be.",
+   "I have no indication that the man is going to hurt me. Maybe he has some other mental health issues or is going to the same direction to ask other people for money. I don't know if he is going to hurt me, and I should focus on dealing with the situation as it comes."
+  ],
+  "thinking_traps": [
+   "catastrophizing",
+   "fortune telling"
+  ]
+ },
+ {
+  "id": 162,
+  "situation": "I was with friends and misinterpreted a comment and was upset for the wrong reasons. Turns out I misheard what was said and made a big deal out of nothing.",
+  "thought": "Why are my friends treating me so harshly?",
+  "reframes": [
+   "It may feel a little harsh with how they are responding, but I was the one that made the mistake. I need to apologize and communicate to them my wish to make things better if I can.",
+   "My friends are just frustrated with me for what I said. I should just take a step back to calm down, and then I can reach back out and apologize."
+  ],
+  "thinking_traps": [
+   "negative feeling or emotion",
+   "blaming",
+   "personalizing"
+  ]
+ },
+ {
+  "id": 163,
+  "situation": "I wave to an acquaintance and get no response.",
+  "thought": "I don't make a memorable impression on people.",
+  "reframes": [
+   "I feel hurt that this person didn't notice me but I know there are plenty of people I feel connected to.",
+   "There are many reasons they might not have waved back. I'm feeling anxious about it, but this was a very small interaction."
+  ],
+  "thinking_traps": [
+   "labeling",
+   "mind reading"
+  ]
+ },
+ {
+  "id": 164,
+  "situation": "I went on a trip and heard a commercial for a kitchen appliance",
+  "thought": "I feel so anxious maybe I left something turned on in the kitchen",
+  "reframes": [
+   "I'm assuming that just because I feel the fear it must mean that something scary is happening. My feelings are real, but this doesn't mean the threat is real",
+   "I'm being overly concerned. Everything is going to be alright"
+  ],
+  "thinking_traps": [
+   "should statements"
+  ]
+ },
+ {
+  "id": 165,
+  "situation": "I worried about being late and I almost crashed the car",
+  "thought": "I worry too much",
+  "reframes": [
+   "Even though I am running late, I can still focus while driving Better getting there safely than not at all",
+   "My anxiety and worry issues are a problem I am having problems with staying focused while driving"
+  ],
+  "thinking_traps": [
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 166,
+  "situation": "I yelled at my child for being too fidgety during stories at bedtime.",
+  "thought": "The kids will never settle down.",
+  "reframes": [
+   "I overreacted by yelling. Kids will be kids and they will settle down eventually.",
+   "It is normal for kids to be fidgety at bedtime. There will be nights where they settle down easily and nights where they don't settle down easily like tonight."
+  ],
+  "thinking_traps": [
+   "fortune telling",
+   "overgeneralizing"
+  ]
+ },
+ {
+  "id": 167,
+  "situation": "I yelled at my sister for not doing something correctly",
+  "thought": "There will never be enough time to get everything done",
+  "reframes": [
+   "I am feeling stressed right now, but when things settle down I should be able to manage what I need to do better.",
+   "It is not my sister's job to get everything done. I need to take ownership of things I want to accomplish too."
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking",
+   "catastrophizing",
+   "blaming"
+  ]
+ },
+ {
+  "id": 168,
+  "situation": "I'm afraid of pregnancy and I think i'm not mentally or emotionally prepared",
+  "thought": "I can't be a mother",
+  "reframes": [
+   "I am afraid to become pregnant but I can do things to prepare myself both emotionally and mentally.  I can be a mother in the future if I choose.",
+   "No one really knows what the future holds and most mothers feel anxious about their ability to be a good mother.  I won't really know unless I try.  I will work on resolving my fear and anxiety."
+  ],
+  "thinking_traps": [
+   "emotional reasoning",
+   "fortune telling"
+  ]
+ },
+ {
+  "id": 169,
+  "situation": "I'm facing an issue, that I love you girlfriend and she loves me back. But I hurt her because I'm manipulative, without really realizing what I'm doing. I make her feel guilty of things that she shouldn't feel so, and if I don't get things my way, I manipulate it so it sounds like it's her fault or she is wrong. I don't do it voluntarily, but I do it too often and it hurts her and me.",
+  "thought": "I am manipulative",
+  "reframes": [
+   "I don't mean to hurt my girlfriend when I act manipulative, but I need to work on this or she will leave me.",
+   "I love my girlfriend and she loves me. I need to work on my communication skills with her so she can see that I'm making an effort to not be manipulative."
+  ],
+  "thinking_traps": [
+   "labeling",
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 170,
+  "situation": "I'm failing school",
+  "thought": "I'm worthless",
+  "reframes": [
+   "Plan B comes in now so I won’t fail: spend extra time on my school work, or get a tutor, or brainstorm other options Retaking a class I fail is not the end of the world I am not giving up on me !!!",
+   "Maybe some tutoring sessions can help me raise my grades"
+  ],
+  "thinking_traps": [
+   "comparing and despairing"
+  ]
+ },
+ {
+  "id": 171,
+  "situation": "I'm feeling suicidal",
+  "thought": "I can't stop cutting myself",
+  "reframes": [
+   "I'm experiencing an unpleasant emotion and that's normal. I can also seek professional help to get me through this",
+   "It's natural to deal with strong negative emotions. I'm hoping to find less destructive ways of coping with these emotions in the future"
+  ],
+  "thinking_traps": [
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 172,
+  "situation": "I'm hanging out with a friend chit chatting, but realizing he's not putting much effort, like usual, into having good conversation.  He just repeats the same thing ad nauseam.",
+  "thought": "He's a nice guy, but I don't want to be friends with him any more as he's putting no effort into not being completely boring.",
+  "reframes": [
+   "He is a quieter person but I wonder if it takes him longer to open up.",
+   "He is not very chatty conversationally at times but he is a nice person and that means something."
+  ],
+  "thinking_traps": [
+   "labeling",
+   "disqualifying the positive"
+  ]
+ },
+ {
+  "id": 173,
+  "situation": "I'm late for the meeting",
+  "thought": "I never do anything right",
+  "reframes": [
+   "Forget that! It is okay to be late to a meeting. Let's not blow this out of proportion.",
+   "I do some things right and some wrong, just like everyone else. I fouled up on my meeting, but let's not blow this out of proportion"
+  ],
+  "thinking_traps": [
+   "overgeneralizing"
+  ]
+ },
+ {
+  "id": 174,
+  "situation": "I'm late for the meeting",
+  "thought": "This shows what a jerk I am",
+  "reframes": [
+   "Come on, now, I'm not \"a jerk.\" I am generally punctual and enthusiastic about meetings",
+   "I may have come across as \"a jerk\", but I'll try to be on time for the next meeting"
+  ],
+  "thinking_traps": [
+   "labeling"
+  ]
+ },
+ {
+  "id": 175,
+  "situation": "I'm waiting everyday for the weekend and the holidays. I'm not getting anything productive done.",
+  "thought": "I can't bring myself to be motivated.",
+  "reframes": [
+   "I'm still getting some work done, even if it's not as much as I want. I'm clearly finding some motivation even though it may not feel like it.",
+   "If I'm waiting everyday for the weekend and the holidays, that may not be my fault. My job may be unsatisfying/unfulfilling."
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking",
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 176,
+  "situation": "I've been a massive bummer in my personal life and am making people feel bad",
+  "thought": "I'm worthless",
+  "reframes": [
+   "I am not worthless.",
+   "I may have shortcomings in my personal life but my professional life is thriving and I am well thought of at work.  Therefore, I am not completely worthless."
+  ],
+  "thinking_traps": [
+   "labeling",
+   "all-or-nothing thinking",
+   "magnification"
+  ]
+ },
+ {
+  "id": 177,
+  "situation": "I've been applying for jobs and just got a call that someone else filled a position I applied for.",
+  "thought": "I might never get hired.",
+  "reframes": [
+   "I feel anxious about finding a new job but know that eventually things will work out.",
+   "I'm frustrated that I got rejected but will stay committed to finding the right job for me."
+  ],
+  "thinking_traps": [
+   "catastrophizing",
+   "overgeneralizing"
+  ]
+ },
+ {
+  "id": 178,
+  "situation": "I've been sitting at my desk for a long time and I haven't been able to get anything done.",
+  "thought": "I will lose my job eventually.",
+  "reframes": [
+   "It will be hard to keep this job if I'm not able to be more productive. I am struggling now but I can and will find a way to do better.",
+   "This is hard and I'm feeling anxious about my performance. I will try my best, be kind to myself, and find ways to improve."
+  ],
+  "thinking_traps": [
+   "catastrophizing",
+   "fortune telling"
+  ]
+ },
+ {
+  "id": 179,
+  "situation": "I've been sitting at my desk for a long time and I haven't been able to get anything done.",
+  "thought": "Other people are probably doing it better than me.",
+  "reframes": [
+   "I'm doing my best. I'm struggling right now but I know I can do this.",
+   "I'm having difficulty concentrating and being productive. This makes me feel anxious but I will do my best to ground myself, get things done, and work to be proud of what I accomplish."
+  ],
+  "thinking_traps": [
+   "comparing and despairing"
+  ]
+ },
+ {
+  "id": 180,
+  "situation": "I've mentioned being sad and no one seems to think its anything serious",
+  "thought": "No one cares about me",
+  "reframes": [
+   "Nobody takes me serious when I share my sad feelings",
+   "No one cares about my sadness"
+  ],
+  "thinking_traps": [
+   "overgeneralizing",
+   "personalizing",
+   "blaming"
+  ]
+ },
+ {
+  "id": 181,
+  "situation": "In class I feel like others hear my thoughts and judge me. When some things really don't work(for example I have some things for school for tommorow and I can't find how to do that thing after searching hours on internet I get angry and sometimes results to self harm(punching). I sometimes feel like everybody is here just to watch me and see how I react to things(sounds insane).",
+  "thought": "Am I insane?",
+  "reframes": [
+   "It's ok to feel self-conscious and feel frustrated when I can't figure something, but I may need to get help for the self-harming because that doesn't seem healthy.",
+   "These behaviors don't make me insane, but they're still concerning and I should probably reach out for help"
+  ],
+  "thinking_traps": [
+   "labeling"
+  ]
+ },
+ {
+  "id": 182,
+  "situation": "It's so hard to study effectively and it takes all the time and energy I have. And then I still don't feel prepared.",
+  "thought": "I'm so behind and i'm so afraid of the terrible grades I will recieve. I can't do anything right",
+  "reframes": [
+   "I need to start studying in smaller bites weeks before the exam over and over Practice makes perfect",
+   "If I prepare myself ahead of time for the test I won’t feel like such a failure and will get a good grade"
+  ],
+  "thinking_traps": [
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 183,
+  "situation": "I’m a drug addict",
+  "thought": "I feel like I will never be loved in a romantic way because I am not very pretty",
+  "reframes": [
+   "I feel a lot of shame and anxiety about having an addiction, but that doesn't mean I'm going to go crazy. I know I can get the help I need.",
+   "Addiction is challening to overcome, but many people successfully recover. I can focus on what I can control, like getting the help I need."
+  ],
+  "thinking_traps": [
+   "emotional reasoning",
+   "fortune telling"
+  ]
+ },
+ {
+  "id": 184,
+  "situation": "Last week I found out that my mother had experienced sudden back pain that lasted for a few days  and I somehow worked myself into a very concerned state where I kind of felt like she was going to become completely incapacitated and have to live in a nursing home.",
+  "thought": "I'm afraid she's going to die soon.",
+  "reframes": [
+   "My mother may have experienced sudden back pain because she was gardening for several hours the day before. The back pain is likely a result of the time spent leaning forward and is nothing to worry about.",
+   "I have worked myself into a very concerned state over my mother's back pain. I should try calling my mom to check in and ask how her pain is doing. Maybe she will tell me she is feeling slightly better and my worries can be at ease."
+  ],
+  "thinking_traps": [
+   "catastrophizing",
+   "emotional reasoning"
+  ]
+ },
+ {
+  "id": 185,
+  "situation": "Last week I made a special dinner at my house for my family to enjoy but I overcooked the food.",
+  "thought": "after 30 years since I first started learning how to cook I am still ruining meals.",
+  "reframes": [
+   "I prepared a meal for my family, and while I might have overcooked it, it was probably an enjoyable experience for us to spend time together having that meal.",
+   "I made a mistake of overcooking the food, it happens to everyone. It is difficult to prepare meals perfectly, every time."
+  ],
+  "thinking_traps": [
+   "disqualifying the positive",
+   "negative feeling or emotion",
+   "magnification",
+   "overgeneralizing"
+  ]
+ },
+ {
+  "id": 186,
+  "situation": "Last week I talked to a girl at a bar but was rejected by her",
+  "thought": "I am undesirable",
+  "reframes": [
+   "While I was rejected now, I know I am not undesirable. I have many desirable qualities.",
+   "While I was rejected, that doesn't make me undesirable. This situation does not define me."
+  ],
+  "thinking_traps": [
+   "labeling",
+   "negative feeling or emotion",
+   "all-or-nothing thinking",
+   "overgeneralizing"
+  ]
+ },
+ {
+  "id": 187,
+  "situation": "Last week my sister and I facetime. I didnt show much interest. Later that day, my cousin told me that my sister was sad because of my behavior.",
+  "thought": "I made my sister sad",
+  "reframes": [
+   "I may have not paid as much attention to my sister as I normally do and it sounds like this made her feel bad. I made a mistake and my sister and I trust each other enough to resolve this",
+   "My sister would tell me directly if something was bothering her, we can talk through this next time we have a conversation. Sometimes people may feel sad by what I say, and that is mostly out of my control."
+  ],
+  "thinking_traps": [
+   "mind reading",
+   "personalizing",
+   "overgeneralizing"
+  ]
+ },
+ {
+  "id": 188,
+  "situation": "Last week, my co-worker was invited to participate in a workshop and I was not.",
+  "thought": "My co-worker is better than me.",
+  "reframes": [
+   "There are many reasons why I was not invited to participate in a workshop, one of which may be that my company does not feel I need training on this topic.",
+   "This one event does not reflect my value as an employee"
+  ],
+  "thinking_traps": [
+   "comparing and despairing",
+   "personalizing",
+   "labeling"
+  ]
+ },
+ {
+  "id": 189,
+  "situation": "Lost best friend murdered this time of year in 2017.",
+  "thought": "My parents are judging me",
+  "reframes": [
+   "It's normal to feel intense emotion after experiencing something traumatic like this. I can give myself time and space to heal.",
+   "This was a horrible thing to go through, but I'll get through this. I've made it this far and I will keep going."
+  ],
+  "thinking_traps": [
+   "emotional reasoning",
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 190,
+  "situation": "Meeting an old friend, that I hadn't seen in 21 years for lunch.",
+  "thought": "what if i have nothing to say, what if we don't click anymore, what if this goes badly.",
+  "reframes": [
+   "it could go badly. it could also go well. who knows",
+   "maybe i'll have fun. we were friends in the past for a reason."
+  ],
+  "thinking_traps": [
+   "fortune telling",
+   "catastrophizing"
+  ]
+ },
+ {
+  "id": 191,
+  "situation": "My Dentist told me I'd need a root canal procedure.",
+  "thought": "I'm going to have to endure some physical and financial pain.",
+  "reframes": [
+   "The root canal will help improve my oral health in the long run, and maybe eating won't hurt so bad!",
+   "My dentist may have some numbing medication so I may not feel the procedure. My insurance is likely to cover at least part of the payment."
+  ],
+  "thinking_traps": [
+   "catastrophizing",
+   "fortune telling"
+  ]
+ },
+ {
+  "id": 192,
+  "situation": "My boss interrupted my break to tell me to work",
+  "thought": "I feel guilty",
+  "reframes": [
+   "I'm feeling guilty, but I don't think I did anything wrong",
+   "I'm feeling guilty, but this may simply be a feeling and I may not have done anything wrong"
+  ],
+  "thinking_traps": [
+   "emotional reasoning"
+  ]
+ },
+ {
+  "id": 193,
+  "situation": "My boss on the construction site was very mean and aggressive with me.",
+  "thought": "I must not have been doing a good job",
+  "reframes": [
+   "My boss may be angry about something else, I know I have been doing a good job.",
+   "My boss is in a bad mood, that doesn't mean I am responsible."
+  ],
+  "thinking_traps": [
+   "negative feeling or emotion",
+   "personalizing"
+  ]
+ },
+ {
+  "id": 194,
+  "situation": "My boss pointed out an unintentional error in my work",
+  "thought": "This work is a failure",
+  "reframes": [
+   "The presence or absence of an error doesn't make a work a success or a failure. I can fix it and improve",
+   "This work is going great and a small error shouldn't be of concern. I'll fix it and things will improve."
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking"
+  ]
+ },
+ {
+  "id": 195,
+  "situation": "My boss pointed out an unintentional error in my work.",
+  "thought": "I am incapable of doing anything right.",
+  "reframes": [
+   "It's okay for me to make mistakes. I'm only human.",
+   "Making mistakes does not mean that I'm a bad worker, incompetent, or incapable of success."
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking",
+   "labeling",
+   "overgeneralizing",
+   "personalizing"
+  ]
+ },
+ {
+  "id": 196,
+  "situation": "My boss yelled at me",
+  "thought": "I'm feeling sad",
+  "reframes": [
+   "It's okay to feel sad when being yelled at. I will get through this",
+   "Not a great situation to get yelled at, but everyone does it sometimes"
+  ],
+  "thinking_traps": [
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 197,
+  "situation": "My boyfriend and I were supposed to go out last night and I got very aggravated at the change of plans and that he pushed back the time.",
+  "thought": "he didn't respect our initial commitment",
+  "reframes": [
+   "it makes sense that i was aggravated because of the changes. it doesnt mean he doesnt respect our initial commitment. something might have come up",
+   "my boyfriend respects our commitment. something probably came up"
+  ],
+  "thinking_traps": [
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 198,
+  "situation": "My boyfriend didn't reply back to me instantly.",
+  "thought": "If I text my boyfriend too much, he will get bored of me.",
+  "reframes": [
+   "My boyfriend didn't reply back to my text right away, therefore he must be busy and will likely text back when he is able.",
+   "I know my boyfriend typically texts me back right away and has told me he enjoys receiving my texts. However, since he didn't text me back immediately, I will give him time to respond and if he doesn't text back in 1 hr then I will try to reach out again."
+  ],
+  "thinking_traps": [
+   "fortune telling",
+   "mind reading"
+  ]
+ },
+ {
+  "id": 199,
+  "situation": "My boyfriend made fun of me for losing a game. I got upset and we had an argument.",
+  "thought": "I'm really bad at everything I do.",
+  "reframes": [
+   "There are things in my life that I do well, and I feel confident and proud of those things.",
+   "It's okay for me to lose a game. I can be good at some things and not as good at other things."
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking",
+   "labeling",
+   "overgeneralizing"
+  ]
+ },
+ {
+  "id": 200,
+  "situation": "My boyfriend told me that I shouldn't clean the bathroom and to go and deal with the kids.",
+  "thought": "He doesn't think that I'm capable of watching the kids and cleaning the kitchen at the same time.",
+  "reframes": [
+   "i can do both at the same time.",
+   "my boyfriend should deal with the kids right now. i'm busy."
+  ],
+  "thinking_traps": []
+ },
+ {
+  "id": 201,
+  "situation": "My boyfriend went to visit his son and wound up spending the entire day with his son and his son's mother while ignoring my phone calls.",
+  "thought": "I thought he was cheating on me",
+  "reframes": [
+   "It is good my boyfriend is spending time with his son. He will probably call me when he has some free time.",
+   "My boyfriend spending time with his son is important to him. Seeing his son and his ex does not mean he is cheating on me, it is a part of co-parenting and my boyfriend still loves me."
+  ],
+  "thinking_traps": [
+   "mind reading"
+  ]
+ },
+ {
+  "id": 202,
+  "situation": "My brother and I have been really getting into a lot of fights. This past weekend he blew up again because he thought I was talking over him, but he does it all the time to me. I was upset because of his temper tantrums again, it has been happening too much over the past few or more years. He is supposed to act like an adult now and he isn't. I can't really talk to him anymore because I fear that he will explode, although he does t anyways.",
+  "thought": "I am so angry that he is such a hypocrite. He doesn't realize he is guilty of the same things he explodes about.",
+  "reframes": [
+   "When my brother isn't have a tantrum, I want to give him feedback about how his behavior makes me feel, and try to repair our relationship.",
+   "I'm upset with my brother's behavior and it's difficult to have a relationship with him. I can set boundaries with how often I talk with him or engage with him."
+  ],
+  "thinking_traps": [
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 203,
+  "situation": "My crush doesn't like me back",
+  "thought": "Never finding love",
+  "reframes": [
+   "This person I liked didn't like me back.  I am worthy of being loved and it will happen when the time is right.  There are plenty of people that I haven't even met yet who could love me.",
+   "Just because the person I like doesn't like me back doesn't mean I won't ever find love again.  I know that I will eventually find someone I love and who loves me back.   I just need to be patient."
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking",
+   "overgeneralizing"
+  ]
+ },
+ {
+  "id": 204,
+  "situation": "My dad is in the next room in his hospice bed and im afraid of not doing everything right.",
+  "thought": "Am I doing enough",
+  "reframes": [
+   "I care about my dad a lot and and I want to do what's best for him. I might not be perfect all the time, but I know I'm doing the best I can.",
+   "When I worry whether or not I'm doing enough, I am going to ask my dad to help me make a list of what he regularly needs during the day and things I can do that would make him feel comfortable."
+  ],
+  "thinking_traps": [
+   "negative feeling or emotion",
+   "magnification",
+   "personalizing"
+  ]
+ },
+ {
+  "id": 205,
+  "situation": "My daughter lied to me about a photo on her phone because she was embarrassed",
+  "thought": "she doesnt want to share things with me",
+  "reframes": [
+   "My daughter may not be ready to share this with me right now. She is embarrassed and may come to me when she is ready.",
+   "My daughter is embarrassed. That is why she does not want to share this with me. There are likely other things she wants to share with me, but she will not want to share everything with me right away. That is part of growing up, and that is OK."
+  ],
+  "thinking_traps": [
+   "overgeneralizing",
+   "personalizing"
+  ]
+ },
+ {
+  "id": 206,
+  "situation": "My daughter refused to do anything I instructed her to and embarrassed me greatly before guests I was hosting.",
+  "thought": "If I cannot control her now, I have lost her perhaps forever",
+  "reframes": [
+   "I am not a bad parent just because of this experience. I'm trying my best and that's ok.",
+   "I am not going to lose my daughter because of this behavior. This is standard child behavior."
+  ],
+  "thinking_traps": [
+   "overgeneralizing",
+   "catastrophizing"
+  ]
+ },
+ {
+  "id": 207,
+  "situation": "My daughter spilled a drink on my desk.",
+  "thought": "She ruined my project",
+  "reframes": [
+   "I should have been watching my daughter more closely if I knew she had her drink close to my desk and I knew I had an important project there. I should not be upset with her, mistakes happen and I know better for next time.",
+   "I should not have had my daughter have her drink so close to my project. She should have been more careful, but  I could have prevented this in the first place."
+  ],
+  "thinking_traps": [
+   "blaming"
+  ]
+ },
+ {
+  "id": 208,
+  "situation": "My daughter's illness",
+  "thought": "worry about a disabled family member",
+  "reframes": [
+   "I’d like to empower my daughter to help her advocate for her own healthcare issues Meanwhile I can research her illness to better understand what she is going thru",
+   "I worry about my daughter and her illness and I need to sit down with her to see how I can support her"
+  ],
+  "thinking_traps": [
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 209,
+  "situation": "My diet is not working",
+  "thought": "I feel like a failure",
+  "reframes": [
+   "Feelings may not be a representation of what is actually happening. I think I am thinking that because I feel like a failure I must be a failure, which may not be true",
+   "I'm feeling like a failure, but I may well be on the road to success in reality"
+  ],
+  "thinking_traps": [
+   "emotional reasoning"
+  ]
+ },
+ {
+  "id": 210,
+  "situation": "My father was being abusive to me",
+  "thought": "I can't do anything right. I am a disappointment.",
+  "reframes": [
+   "These negative emotions are there to protect me, but I can also learn to open myself up to positive experiences in the future.",
+   "It's natural to want to protect myself after experiencing abuse. Not everyone is like my father. I can get the help I need to be open to healthy relationships."
+  ],
+  "thinking_traps": [
+   "fortune telling",
+   "overgeneralizing"
+  ]
+ },
+ {
+  "id": 211,
+  "situation": "My financial situation is going out of hand",
+  "thought": "I'm worried about my future",
+  "reframes": [
+   "I have been in difficult financial situations before and turned them around.  I have learned from those experiences and I have something to learn from my current situation that could change my future circumstances.",
+   "I have made positive changes in other areas of my financial picture.  Opting for payroll deductions into the company's pension plan will help to alleviate my concerns about the future."
+  ],
+  "thinking_traps": [
+   "fortune telling",
+   "disqualifying the positive"
+  ]
+ },
+ {
+  "id": 212,
+  "situation": "My first boyfriend and I broke up a few years ago",
+  "thought": "My partner will leave me if my depression doesn't go away soon.",
+  "reframes": [
+   "Did boyfriend 6 yrs ago leave due to the  your depression too?",
+   "He needs to be more support of you with your depression"
+  ],
+  "thinking_traps": [
+   "fortune telling",
+   "mind reading"
+  ]
+ },
+ {
+  "id": 213,
+  "situation": "My friend and I had made plans months ago to go to a basketball game. The day before the game he calls me and says he cant go because he forgot he made plans with his wife. I started yelling at him and told him these tickets were expensive and you promised me. I was really angry for cancelling last minute because he has done this in the past",
+  "thought": "I get upset when people cant keep there promises. The plans he made were not that critical. Why put me in a tough bind",
+  "reframes": [
+   "I am a person that values keeping commitments but not everyone has the lifestyle or ability to skillfully do that.",
+   "I am hurt that my friend canceled our plans.  But, I am mainly distressed that it put me in a tough financial bind. Maybe I should reach out to him to see if he would still be willing to pay for his ticket since he backed out without giving me enough time to sell it to someone else."
+  ],
+  "thinking_traps": [
+   "blaming",
+   "personalizing",
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 214,
+  "situation": "My friend and I were looking at apartments. His first choice for apartments was one that was too small for my life goals, as I could not set up an office in it. He wanted the better room in the apartment.",
+  "thought": "He only cares about himself.",
+  "reframes": [
+   "I want to live with this friend because he has many good qualities and finding house is just very stressful",
+   "We both wanted the better room in the apartment for our own reasons which may just mean this is not  a good apartment for us"
+  ],
+  "thinking_traps": [
+   "disqualifying the positive",
+   "overgeneralizing"
+  ]
+ },
+ {
+  "id": 215,
+  "situation": "My friend asked for advice, but I was unable to provide it",
+  "thought": "I'm completely self-centered and thoughtless",
+  "reframes": [
+   "I may have come across as self-centered and thoughtless. But I'm happy that my friend still sought my advice",
+   "I'm quite thoughtful. I was just not able to provide advice this time, but I'm generally good"
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking"
+  ]
+ },
+ {
+  "id": 216,
+  "situation": "My friend asked for help and I denied",
+  "thought": "I'm self-centered",
+  "reframes": [
+   "I may be \"self-centered\" but I did the right thing",
+   "Just because I refused to help a friend, doesn't mean I'm \"self-centered\""
+  ],
+  "thinking_traps": [
+   "labeling"
+  ]
+ },
+ {
+  "id": 217,
+  "situation": "My friends invited me to go bowling this Saturday",
+  "thought": "I bet all my friends will be amazing at bowling apart from me",
+  "reframes": [
+   "I'm going to beat all my friends tomorrow. Let me start practicing now",
+   "I'm predicting that my friends will all do better, but I will only know it on Saturday"
+  ],
+  "thinking_traps": [
+   "mind reading"
+  ]
+ },
+ {
+  "id": 218,
+  "situation": "My girlfriend came home later than usual after work and didn't bother to call and let me know or answer the phone when I called to check on her. She acted like it was not big deal after she came home.",
+  "thought": "My girlfriend is hiding something from me.",
+  "reframes": [
+   "I am feeling hurt by her actions and can discuss that with her rather than try to analyze her behavior",
+   "My girlfriend may have been very busy at work today and I can talk with her about how this made me feel"
+  ],
+  "thinking_traps": [
+   "emotional reasoning",
+   "overgeneralizing",
+   "catastrophizing"
+  ]
+ },
+ {
+  "id": 219,
+  "situation": "My girlfriend is getting a new job in a distant city.",
+  "thought": "This is going to cause us to break up.",
+  "reframes": [
+   "I'm anxious that my partner's relocation could damage our relationship.",
+   "My girlfriend cares about me and we will figure this out together"
+  ],
+  "thinking_traps": [
+   "catastrophizing"
+  ]
+ },
+ {
+  "id": 220,
+  "situation": "My girlfriend said I was a taker when I said she did not emotionally support me before going to a movie last Saturday.",
+  "thought": "My girlfriend will leave me.",
+  "reframes": [
+   "she will not leave me. this is something that can make our relationship stronger.",
+   "This is one argument. We can talk more about this when I get home,"
+  ],
+  "thinking_traps": [
+   "fortune telling",
+   "catastrophizing",
+   "mind reading",
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 221,
+  "situation": "My girlfriend was distracted by other men at the gym.",
+  "thought": "I'm not attractive enough.",
+  "reframes": [
+   "My partner is attracted to me otherwise she would not be in a relationship with me",
+   "People are attracted to other people without taking action on it or thinking less of their monogamous partners"
+  ],
+  "thinking_traps": [
+   "mind reading",
+   "personalizing",
+   "overgeneralizing"
+  ]
+ },
+ {
+  "id": 222,
+  "situation": "My girlfriend was ignoring me for a while.",
+  "thought": "She didn't like me anymore.",
+  "reframes": [
+   "If my girlfriend doesn't like me anymore, I trust that she will tell me that and not just ignore me. Guessing at what others are thinking is not fair to either one of us.",
+   "My girlfriend has not responded, but I should be patient and not jump to conclusions about what this means until I talk to her"
+  ],
+  "thinking_traps": [
+   "mind reading",
+   "negative feeling or emotion",
+   "all-or-nothing thinking",
+   "overgeneralizing",
+   "labeling",
+   "fortune telling",
+   "personalizing"
+  ]
+ },
+ {
+  "id": 223,
+  "situation": "My girlfriend was sad that I wanted to go out with my friends, and started a fight.",
+  "thought": "Why can't I have fun? Why must I stay home all the time?",
+  "reframes": [
+   "I wonder if there's something I'm missing in our dynamic. It's important to talk about how she feels when I go out, and is there something else that's not working in our relationship.",
+   "My girlfriend is telling me that she's feeling sad that I'm going out, I wonder if she's feeling left out or lonely. We should talk about how she's feeling."
+  ],
+  "thinking_traps": [
+   "overgeneralizing",
+   "personalizing"
+  ]
+ },
+ {
+  "id": 224,
+  "situation": "My girlfriend wasnt texting anyone, and did not get me anniversary present",
+  "thought": "I am scared my girlfriend is going to break up with me because I dont do much for her.",
+  "reframes": [
+   "My girlfriend isn’t texting me back as quickly as she usually does She must be breaking up w/ me or just very busy",
+   "… or even she could’ve been kidnapped too!???"
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking",
+   "catastrophizing",
+   "magnification"
+  ]
+ },
+ {
+  "id": 225,
+  "situation": "My grandfather died one year ago",
+  "thought": "I am scared something bad will happen to the people I love",
+  "reframes": [
+   "When someone I love dies I worry something bad will happen to the ones I love",
+   "Just because my grandpa died now other bad thing I worry will happen to my loved ones now"
+  ],
+  "thinking_traps": [
+   "catastrophizing",
+   "fortune telling"
+  ]
+ },
+ {
+  "id": 226,
+  "situation": "My grandma died a few years ago and my aunt recently had major surgery.",
+  "thought": "I'm scared of losing loved ones",
+  "reframes": [
+   "I am afraid of losing any more loved ones.  My aunt had major surgery but she will recover.  It's not realistic to think something bad is going to happen just because my grandmother died.",
+   "I don't want to lose any more loved ones.  I may feel afraid right now but I won't always be afraid."
+  ],
+  "thinking_traps": [
+   "catastrophizing",
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 227,
+  "situation": "My guitar teacher told me I needed to correct my posture",
+  "thought": "I've been practicing but I'm not making any progress",
+  "reframes": [
+   "I feel self conscious that my teacher is pointing out places to improve but that is this person's job!",
+   "I'm glad my teacher is helping me find ways to improve."
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking",
+   "disqualifying the positive",
+   "overgeneralizing"
+  ]
+ },
+ {
+  "id": 228,
+  "situation": "My husband and his friends are always speaking Spanish in front of me and I cannot understand anything",
+  "thought": "they are saying things in front of me that they don't want me to know or understand",
+  "reframes": [
+   "My husband is trustworthy and would not be deceitful towards me",
+   "There are many reasons why native Spanish speakers may want to speak Spanish to each other that are not about me."
+  ],
+  "thinking_traps": [
+   "negative feeling or emotion",
+   "overgeneralizing",
+   "personalizing"
+  ]
+ },
+ {
+  "id": 229,
+  "situation": "My husband asked me to make sure I cleaned the cutting board better.",
+  "thought": "I do so much around here and you are harping about the cutting board?",
+  "reframes": [
+   "It is possible I did not clean the cutting board well because I have many other responsibilities and that is okay",
+   "My husband can both appreciate what I do and ask for a need to be met"
+  ],
+  "thinking_traps": [
+   "blaming",
+   "disqualifying the positive"
+  ]
+ },
+ {
+  "id": 230,
+  "situation": "My husband cancelled our wedding anniversary dinner.",
+  "thought": "The thought that he does not care about me anymore.",
+  "reframes": [
+   "My husband canceling our plans doesn't necessarily mean he doesn't care about me anymore. We have a lot going on right now. I need to talk with him about how we can find ways to spend more time together.",
+   "I am disappointed he canceled our plans but I should talk with him to understand why he canceled and what alternative plans we may be able to make together."
+  ],
+  "thinking_traps": [
+   "mind reading",
+   "overgeneralizing",
+   "catastrophizing"
+  ]
+ },
+ {
+  "id": 231,
+  "situation": "My husband did something for me\" even if it's clear I didn't want it.\"",
+  "thought": "I don't know why I keep trying. I should just give up. Surrender. Sleep forever.",
+  "reframes": [
+   "Atleast you have a husband trying to do things for you",
+   "Giving up here it sounds like she is suicidal “sleep forever “ not good thinking in my eyes"
+  ],
+  "thinking_traps": [
+   "catastrophizing"
+  ]
+ },
+ {
+  "id": 232,
+  "situation": "My husband got two tickets to a Bruins game the other day and rather than asking me if I wanted to go with him he invited a friend.",
+  "thought": "My husband doesn't want to spend time with me.",
+  "reframes": [
+   "I can express feeling left out to my husband, and that I would like us to have time to connect later this week. I can have a conversation with him instead of making assumptions about what he's thinking.",
+   "I spend a lot of time with my partner and maybe he wants some connecting time with a friend. I have a healthy relationship with my partner."
+  ],
+  "thinking_traps": [
+   "mind reading",
+   "overgeneralizing",
+   "personalizing"
+  ]
+ },
+ {
+  "id": 233,
+  "situation": "My husband wants a divorce, I've self isolated for years, my brother died",
+  "thought": "Worthlessness, abandonment, grief",
+  "reframes": [
+   "There is no connection between my brother dying and my husband wanting a divorce.",
+   "My husband's reasons for wanting a divorce do not mean I am worthless."
+  ],
+  "thinking_traps": [
+   "negative feeling or emotion",
+   "labeling"
+  ]
+ },
+ {
+  "id": 234,
+  "situation": "My inabilities cost me my job.",
+  "thought": "I would not find a job",
+  "reframes": [
+   "I feel anxious about my work performance. I know that if I improve and try my hardest I will find something I am good at and have success.",
+   "There are things I could have done better to keep that job. I will work to grow and try to do better next time."
+  ],
+  "thinking_traps": [
+   "disqualifying the positive",
+   "overgeneralizing"
+  ]
+ },
+ {
+  "id": 235,
+  "situation": "My love is leaving, and there's no turning back.",
+  "thought": "What if I never see her again?",
+  "reframes": [
+   "I'm feeling sad and lonely that my love has left. I hope we can reunite in the future or that I have the chance to fall in love again.",
+   "It hurts to watch my love leave. I wonder what the future holds for me romantically but I will remember the positive parts of this relationship fondly."
+  ],
+  "thinking_traps": [
+   "catastrophizing",
+   "fortune telling"
+  ]
+ },
+ {
+  "id": 236,
+  "situation": "My manager is giving more responsibilities to another co-worker.",
+  "thought": "I deserve more than the other co-worker to get more responsibilities.",
+  "reframes": [
+   "Another coworker's responsibilities are not my concern",
+   "What my manager decides to give my coworker has nothing to do with me"
+  ],
+  "thinking_traps": [
+   "personalizing"
+  ]
+ },
+ {
+  "id": 237,
+  "situation": "My mom cooked me breakfast and the eggs which she knows i like over medium were over cooked. I became very upset.",
+  "thought": "frustration",
+  "reframes": [
+   "I also overcook my food sometimes, people make mistakes",
+   "It was very nice of my mother to make me food and sometimes eggs get overcooked."
+  ],
+  "thinking_traps": [
+   "disqualifying the positive",
+   "magnification"
+  ]
+ },
+ {
+  "id": 238,
+  "situation": "My next door neighbors filed a complaint against us last week blaming our dogs for excessive barking",
+  "thought": "They are so wrong and I'm so pissed but I know I can't prove it and they will probably win because they won't ever admit it and I have to do something right NOW! or I might lose my dogs.",
+  "reframes": [
+   "Maybe we can talk to the neighbor to figure out what happened.",
+   "i'm not going to lose my dogs. I can bring them indoors next time."
+  ],
+  "thinking_traps": [
+   "catastrophizing",
+   "overgeneralizing"
+  ]
+ },
+ {
+  "id": 239,
+  "situation": "My partner broke up with me and slept with someone else",
+  "thought": "No one cares about me",
+  "reframes": [
+   "My partner doesn't care about me and broke up with me, but many other people care about me.",
+   "My partner and I are not together anymore but that does not mean he doesn't still care about me in some way.  I will have other relationships with people who do care deeply about me but it may not happen right away."
+  ],
+  "thinking_traps": [
+   "overgeneralizing",
+   "mind reading"
+  ]
+ },
+ {
+  "id": 240,
+  "situation": "My partner left me.",
+  "thought": "I did something wrong",
+  "reframes": [
+   "I'm feeling sad, anxious, and lonely as my partner leaves. I'm thankful for the positive parts of our relationship and will mourn this loss, but I know I will eventually find the person who is right for me.",
+   "I'm feeling hurt that my partner left and I need to process how we got to this point."
+  ],
+  "thinking_traps": [
+   "mind reading",
+   "personalizing",
+   "overgeneralizing"
+  ]
+ },
+ {
+  "id": 241,
+  "situation": "My partner was visiting her daughter, who was having surgery.  I got annoyed with her on the phone because she was being distracted.",
+  "thought": "I wanted her to pay attention and not interrupt me.",
+  "reframes": [
+   "My partner should be there for her daughter. I can call her later to check in on how she is feeling, rather than making myself the priority.",
+   "My partner was probably distracted because her daughter is having surgery. Her daughter should be her priority right now and I shouldn't take it so personally."
+  ],
+  "thinking_traps": [
+   "personalizing"
+  ]
+ },
+ {
+  "id": 242,
+  "situation": "My relationship ended out of nowhere, constantly stressed about my job, i ever feel like be worth it to another person or to my friends unless they need something.",
+  "thought": "I don’t feel like I’m worth it.",
+  "reframes": [
+   "There are times in the past where I have been worth, so I will be worth it in the future.",
+   "Given the strong negative feelings I'm having, I should figure some things out. I should ask my partner why they ended things, talk to my boss about my work stress, and communicate to my friends that I'm feeling used by them."
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking",
+   "magnification"
+  ]
+ },
+ {
+  "id": 243,
+  "situation": "My sister asked my mother about me taking care of her cats instead of asking me directly.",
+  "thought": "I don't matter.",
+  "reframes": [
+   "If my sister knew that this would hurt me, she would not have talked to me behind my back. I should tell her that I was hurt by this.",
+   "My sister should have spoken to me about this and I am uncomfortable that people were talking behind my back. I should talk to my sister about this."
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking",
+   "labeling",
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 244,
+  "situation": "My sister in law won't speak to me",
+  "thought": "My sister in law thinks I am worthless",
+  "reframes": [
+   "Just because my sister in law doesn’t talk with me right now things can change for future",
+   "I will not base my worth on other peoples feelings of me"
+  ],
+  "thinking_traps": [
+   "mind reading",
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 245,
+  "situation": "My sister looking amazing and me looking heinous, people at school being toxic",
+  "thought": "I hate myself and im a fat pig",
+  "reframes": [
+   "It's okay to feel jealous of my sister. But I can also learn to see the beauty in myself.",
+   "I may not always like the way I look, but there are other things I love about myself."
+  ],
+  "thinking_traps": [
+   "comparing and despairing",
+   "disqualifying the positive"
+  ]
+ },
+ {
+  "id": 246,
+  "situation": "My sister put pictures of everyone but me on her holiday card",
+  "thought": "No one cares about me",
+  "reframes": [
+   "This year she handed out Christmas Cards to everyone but me … I am not close to her  so it does not matter to me that she does care for my other siblings more than me.",
+   "Maybe it was an oversight and it does not necessarily mean she does not care"
+  ],
+  "thinking_traps": [
+   "negative feeling or emotion",
+   "overgeneralizing"
+  ]
+ },
+ {
+  "id": 247,
+  "situation": "My sister tried to commit suicide whilst at middle school",
+  "thought": "I was not a good enough sister",
+  "reframes": [
+   "My sister has been having a really hard time but I have worked as hard as I can to support her.",
+   "My sister's suicide attempt is reflective of the pain and difficulties she has been experiencing and is not a reflection on me."
+  ],
+  "thinking_traps": [
+   "labeling",
+   "overgeneralizing",
+   "personalizing"
+  ]
+ },
+ {
+  "id": 248,
+  "situation": "My son threw a tantrum at an indoor playground and I had to carry him out kicking and screaming",
+  "thought": "I'm a bad mom",
+  "reframes": [
+   "i'm a great mom. my son was just having a bad day.",
+   "all kids throw tantrums sometimes. this is normal."
+  ],
+  "thinking_traps": [
+   "labeling",
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 249,
+  "situation": "My spouse became verbally abusive with me.",
+  "thought": "He might hit me",
+  "reframes": [
+   "I am allowed to leave and call for help.",
+   "If I feel unsafe, I can leave the situation."
+  ],
+  "thinking_traps": []
+ },
+ {
+  "id": 250,
+  "situation": "My spouse got a new gaming console and spends most of his free time playing video games.",
+  "thought": "I am not good enough for him.",
+  "reframes": [
+   "My spouse found a new hobby, I'm happy for him! With this new free time I have, I should find a new hobby as well, maybe there is a game I want to play too.",
+   "My spouse is doing something he really enjoys, I'm glad he is having fun! I will ask him if we can schedule a date later this week to get some quality time together."
+  ],
+  "thinking_traps": [
+   "labeling",
+   "all-or-nothing thinking",
+   "negative feeling or emotion",
+   "overgeneralizing",
+   "mind reading",
+   "personalizing",
+   "catastrophizing"
+  ]
+ },
+ {
+  "id": 251,
+  "situation": "My teenage child wanted to go out with friends and I said no",
+  "thought": "I feel horrible about it, I must be a bad parent",
+  "reframes": [
+   "I'm feeling horrible for saying no, but that doesn't necessarily mean I'm a bad parent. I may need to be harsh at times, but there are also times when I'm gentle and kind",
+   "I'm feeling horrible, but a good parent is harsh when they need to be"
+  ],
+  "thinking_traps": [
+   "emotional reasoning"
+  ]
+ },
+ {
+  "id": 252,
+  "situation": "My uncle was in a serious accident and ignorant members of my family did not contact me and let me know.",
+  "thought": "The anger I felt because some members of the family do not like me so they refused to let me know about my beloved uncle.",
+  "reframes": [
+   "My family members may have had to rush to the hospital and maybe they didn't have time to call me.",
+   "This should be about my uncle and I should not make the situation about me."
+  ],
+  "thinking_traps": [
+   "mind reading",
+   "personalizing"
+  ]
+ },
+ {
+  "id": 253,
+  "situation": "My wife accused me of cheating.",
+  "thought": "She doesn't trust me.",
+  "reframes": [
+   "I'm assuming that she doesn't trust me. I just need to ask her what's going on.",
+   "It hurts to think that she doesn't trust me, but I need to ask her why she accused me of cheating."
+  ],
+  "thinking_traps": [
+   "mind reading"
+  ]
+ },
+ {
+  "id": 254,
+  "situation": "My wife didn't look up from her phone or answer me when I came to talk to her.",
+  "thought": "Am I not worth her time?",
+  "reframes": [
+   "Maybe my wife is busy at the moment and I should come back in a few minutes. I'm sure she will give me her time if I wait until after she isn't busy.",
+   "I am worth my wife's time, but not 24/7. Just because she is busy does not mean she doesn't love me."
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking",
+   "labeling"
+  ]
+ },
+ {
+  "id": 255,
+  "situation": "My wife has left me.",
+  "thought": "I'm going to be alone",
+  "reframes": [
+   "Being left by my wife hurts, but it doesn't necessarily means I will be alone forever.",
+   "The end of my relationship is hard, and maybe it was the right thing and I can now live a life that is worth living for me."
+  ],
+  "thinking_traps": [
+   "catastrophizing",
+   "disqualifying the positive"
+  ]
+ },
+ {
+  "id": 256,
+  "situation": "My wife sat me down and said she needed me to make more money because she is tired of paying rent by herself",
+  "thought": "i was letting her down and she felt pressured by my actions",
+  "reframes": [
+   "I am glad my wife felt comfortable enough to communicate her concerns with me so we can work together to find a solution.",
+   "Our financial stressors as a couple are high right now. There are other parts of our relationship that are going well. I know my wife values how hard I work at taking care of our children and keeping our house organized."
+  ],
+  "thinking_traps": [
+   "mind reading",
+   "overgeneralizing"
+  ]
+ },
+ {
+  "id": 257,
+  "situation": "My wife, asked me very kindly, to finally clean the bathroom shower in our bathroom, and I got upset by this.",
+  "thought": "I'm busy doing something else, it's not like I haven't tried to get to that chore!",
+  "reframes": [
+   "I am feeling overwhelmed with everything I need to do. I have neglected cleaning the shower for a couple of weeks. I should budget the time to complete that tomorrow and get it finished.",
+   "She is not necessarily telling me that I am not working hard enough on other tasks and demands in our lives. She is communicating her need for support with one specific task. I will work on fulfilling my commitments when I commit to doing so."
+  ],
+  "thinking_traps": [
+   "negative feeling or emotion",
+   "emotional reasoning",
+   "blaming"
+  ]
+ },
+ {
+  "id": 258,
+  "situation": "No trust",
+  "thought": "I am scared something bad will happen to the people I love",
+  "reframes": [
+   "How are they doing in this moment?  Come back to this moment … It is only your anxiety and worry talking …",
+   "Try focusing  on something else when those thoughts happen"
+  ],
+  "thinking_traps": [
+   "catastrophizing",
+   "fortune telling",
+   "magnification",
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 259,
+  "situation": "Nobody finds me attractive other then my boyfriend",
+  "thought": "I am ugly",
+  "reframes": [
+   "You have many good qualities about you",
+   "You are not ugly you were born with beautiful curly hair"
+  ],
+  "thinking_traps": [
+   "labeling",
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 260,
+  "situation": "Once I was unemployed because I had many faults at work",
+  "thought": "Having done things wrong",
+  "reframes": [
+   "it's true that i have done a lot of wrong things. i have gotten better and will continue to improve",
+   "That was in the past. i have grown a lot and don't have as many faults now."
+  ],
+  "thinking_traps": [
+   "personalizing",
+   "negative feeling or emotion",
+   "all-or-nothing thinking"
+  ]
+ },
+ {
+  "id": 261,
+  "situation": "Our forest inventory data is due in less than three days and I still have over 100 plots to do.  The date cannot be missed and my superiors expect it completed.",
+  "thought": "I have at least four normal days of plot work needing done in three days",
+  "reframes": [
+   "I have a lot of work to do and this deadline is important to me. I should discuss this with my supervisors to see if I can get any help with this project.",
+   "I will do my best to get the work done, and I trust that my supervisor will be reasonable if I cannot meet the deadline."
+  ],
+  "thinking_traps": [
+   "negative feeling or emotion",
+   "comparing and despairing",
+   "all-or-nothing thinking"
+  ]
+ },
+ {
+  "id": 262,
+  "situation": "Recent panic attack",
+  "thought": "I'm not going to live up to my expectations for my future",
+  "reframes": [
+   "I had a panic attack recently but that doesn't mean I have to give up on my future.  I may never have another panic attack, but if I do I can learn how to manage the reaction I have.  They are more common than people realize and it doesn't mean I don't have a future.",
+   "panic attacks are very scary but they don't have to limit my future expectations.  Many people have panic attacks and become very successful.  I can try medication or exposure therapy to increase the chances of being successful."
+  ],
+  "thinking_traps": [
+   "catastrophizing",
+   "fortune telling"
+  ]
+ },
+ {
+  "id": 263,
+  "situation": "Recent rape, prior trauma, isolation, boredom, loneliness, feeling abandoned and so alone",
+  "thought": "I can't get through this",
+  "reframes": [
+   "I am being victimized and traumatized but I can do something about this",
+   "Listing my feelings helps some"
+  ],
+  "thinking_traps": [
+   "emotional reasoning",
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 264,
+  "situation": "Recently I found out that one of my coworkers with who I work closely, organized a party and I wasn't invited to the party.",
+  "thought": "I felt left out and singled out in the office and wondered if the person had a personal grudge against me.",
+  "reframes": [
+   "There may be many reasons this person did not invite me to their party.",
+   "It does not feel good to be left out but that does not mean it was personal"
+  ],
+  "thinking_traps": [
+   "mind reading",
+   "personalizing"
+  ]
+ },
+ {
+  "id": 265,
+  "situation": "Rejected from my dream company",
+  "thought": "I never get what I want",
+  "reframes": [
+   "Most times I do not get I want. I think I will have to settle for a less desirable company",
+   "Never? Think about the instances when I was able to achieve what I wanted"
+  ],
+  "thinking_traps": [
+   "overgeneralizing"
+  ]
+ },
+ {
+  "id": 266,
+  "situation": "Someone criticized the way I dealt with a patient saying that I was too short tempered with them.",
+  "thought": "I felt the criticism was unfair because they didn't take into account the entire situation, especially considering how the patient was behaving towards me.",
+  "reframes": [
+   "I know the details of this situation and was the person involved so my response style is for me to decide",
+   "People can give me feedback and I can take or leave it."
+  ],
+  "thinking_traps": [
+   "personalizing"
+  ]
+ },
+ {
+  "id": 267,
+  "situation": "Someone pushed me and made me bleed",
+  "thought": "I feel like people out there try to take advantage of me and also betray me .",
+  "reframes": [
+   "I don't know why they pushed me. Maybe it had nothing to do with me.",
+   "One person mistreated me, but there are other people who care about me."
+  ],
+  "thinking_traps": [
+   "mind reading",
+   "overgeneralizing"
+  ]
+ },
+ {
+  "id": 268,
+  "situation": "Someone started a rumor that I'd been banned from an online community when in fact I hadn't. Many people chose to attack my character and one person called me a bully. When I dispelled the rumor and defended myself I was denied an opportunity to defend myself and insulted further.",
+  "thought": "I am a bad person.",
+  "reframes": [
+   "I cannot control what people think about me, I know I am a good person.",
+   "This was a misunderstanding, and it was hurtful, but that doesn't make me a bad person."
+  ],
+  "thinking_traps": [
+   "labeling",
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 269,
+  "situation": "Stomach ache every day",
+  "thought": "I might be having a serious illness",
+  "reframes": [
+   "A stomach ache could be due to stress or worry and may not cause serious illness.   I have a tendency to think the worst instead being practical.  If I reduce my stress I may find my stomach no longer hurts.",
+   "A stomach ache is not necessarily indicative of serious illness.  I won't know what it means unless I go to a doctor."
+  ],
+  "thinking_traps": [
+   "catastrophizing",
+   "fortune telling"
+  ]
+ },
+ {
+  "id": 270,
+  "situation": "That's what my mom tells me growing up",
+  "thought": "I'm worthless",
+  "reframes": [
+   "No one is completely worthless.  I can always find good things about other people and one day I will be able to see that I have value.",
+   "Just because my mom told me that all my life doesn't make it true.  I know I have value because I have demonstrated good qualities to my friends and co-workers."
+  ],
+  "thinking_traps": [
+   "overgeneralizing",
+   "emotional reasoning"
+  ]
+ },
+ {
+  "id": 271,
+  "situation": "The guy I'm dating went home early one night and I got upset because I thought it meant he didn't want to see me anymore, but I was wrong.",
+  "thought": "I guess he doesn't like me anymore",
+  "reframes": [
+   "I will reach out to him to discuss how he's been feeling, I cannot know what he is thinking or feeling.",
+   "I didn't know why he did that, and what I thought wasn't correct, but that doesn't mean he doesn't like me anymore."
+  ],
+  "thinking_traps": [
+   "mind reading",
+   "negative feeling or emotion",
+   "overgeneralizing"
+  ]
+ },
+ {
+  "id": 272,
+  "situation": "The host of a party is giving me one-word responses when I try to talk to them",
+  "thought": "I feel like an outcast",
+  "reframes": [
+   "I'm feeling like an outcast and I'm unable to talk to people. But let's see if there are other fun things to do at the party",
+   "I'm feeling like an outcast, but so do many others"
+  ],
+  "thinking_traps": [
+   "emotional reasoning"
+  ]
+ },
+ {
+  "id": 273,
+  "situation": "The team captain on my gaming team approached me to try to remove me as the vice captain on the team citing that they didn't think I was doing enough to assist them.",
+  "thought": "You hardly communicate what you need at all. How am I supposed to help?",
+  "reframes": [
+   "This seems like a miscommunication. I am going to reach out to them to better understand the expectations they have for the specific time and tasks required for this role.  Then I can clarify if I can fulfill that moving forward.",
+   "I need to take a step back and be less defensive about this decision they made. I have been busier lately and maybe there is someone that would have more time to commit to this position."
+  ],
+  "thinking_traps": [
+   "personalizing",
+   "blaming",
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 274,
+  "situation": "They are racist",
+  "thought": "I hate Republicans",
+  "reframes": [
+   "It's okay to feel angry at people who do hurtful things.",
+   "Some Republicans are racist. That doesn't mean I hate all of them"
+  ],
+  "thinking_traps": [
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 275,
+  "situation": "They did not convert me as permanent at work",
+  "thought": "I'm a failure",
+  "reframes": [
+   "There may be a good reason why they didn't keep me on permanently at work.  I know I have a lot to learn and I am willing to do better.  That does not make me a failure.  I have excelled at many things in life and work is only part of who I am.",
+   "I am not a failure.  There are lots of reasons why they may not have kept me on as permanent at work.  I am worthy of employment and one day will find a place that appreciates me."
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking",
+   "labeling"
+  ]
+ },
+ {
+  "id": 276,
+  "situation": "Three days have passed since my job interview and I didn't receive any updates",
+  "thought": "I didn't get the job",
+  "reframes": [
+   "I don't know yet whether I got the job. I will only know it when I hear back from the recruiter",
+   "I may not get the job, but I can apply again. I'll have to put more effort, but let's see what the future holds."
+  ],
+  "thinking_traps": [
+   "fortune telling"
+  ]
+ },
+ {
+  "id": 277,
+  "situation": "Threw a conniption when unable to complete an Amigurumi project for my niece.",
+  "thought": "I am unable to do this simply damned thing.",
+  "reframes": [
+   "I am upset with myself because I hold high expectations of myself and my actions. I am allowed to be upset and I can ask for help if I need it.",
+   "I didn't finish the project yet and that is okay! I have been busy and if this is important to me, I will get it done."
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking",
+   "negative feeling or emotion",
+   "labeling"
+  ]
+ },
+ {
+  "id": 278,
+  "situation": "Time is running short on the workday, my boss asks me if I can finish a task that will require me to stay for a few extra hours.",
+  "thought": "Why would you wait until the last minute to ask me this.",
+  "reframes": [
+   "This task is a particularly challenging one - neither of us estimated it would take this long to finish it.",
+   "He is asking me to stay late today but this is a one-off and he doesn't ask me to do that often."
+  ],
+  "thinking_traps": [
+   "blaming",
+   "disqualifying the positive"
+  ]
+ },
+ {
+  "id": 279,
+  "situation": "We had bad storms in our community and some tornadoes came through and destroyed some of the area. No one in our extended family from out of town checked on me.",
+  "thought": "I feel unloved and unwanted by my mother and siblings",
+  "reframes": [
+   "My family may not know about the tornadoes. I am sure if they did, they would reach out because I know they care about me. Just because they don't check in this one time, does not mean I am not loved by them.",
+   "It is possible nobody in my extended family heard about the tornadoes. I am sure if they did, they would reach out."
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking",
+   "emotional reasoning"
+  ]
+ },
+ {
+  "id": 280,
+  "situation": "When I told my friend about my job, he said it has little real-world significance",
+  "thought": "My job is worthless",
+  "reframes": [
+   "I have a job, even though it has little worth",
+   "My friend is pessimistic anyways. I truly believe my job has some value"
+  ],
+  "thinking_traps": [
+   "overgeneralizing"
+  ]
+ },
+ {
+  "id": 281,
+  "situation": "When doing some piecework online, I was told that my work was not good.",
+  "thought": "I worked hard on these jobs, and was sure I had done well.",
+  "reframes": [
+   "My style of work may not fit the company that hired me. I want to be open and ask for specific feedback on their expectations.",
+   "It's okay if people don't like my work. It doesn't mean that I don't work hard, or that others may also like my work."
+  ],
+  "thinking_traps": [
+   "negative feeling or emotion",
+   "overgeneralizing"
+  ]
+ },
+ {
+  "id": 282,
+  "situation": "While I was at work, my supervisor questioned my decision in a negative tone infront of my peers.",
+  "thought": "She needs to stop discussing this.",
+  "reframes": [
+   "I was embarrassed and I should give my boss feedback that I was feeling defensive. Hopefully we can resolve this in the future.",
+   "My supervisor was being unfair to me by discussing this in front of people and I was hurt. I should talk to her in private about this and how I would like to receive feedback in the future."
+  ],
+  "thinking_traps": [
+   "negative feeling or emotion",
+   "blaming",
+   "mind reading"
+  ]
+ },
+ {
+  "id": 283,
+  "situation": "While in a group voice chat, everyone left me without saying goodbye.",
+  "thought": "Does nobody want to talk to me?",
+  "reframes": [
+   "maybe i didnt hear them say goodbye",
+   "my phone might have accidentally dropped the call"
+  ],
+  "thinking_traps": [
+   "mind reading",
+   "personalizing"
+  ]
+ },
+ {
+  "id": 284,
+  "situation": "Working on a project with Python and have not gotten it to successfully run.",
+  "thought": "Why is it still messed up?",
+  "reframes": [
+   "The code gets better every time I run it.",
+   "Python is tricky. I am trying my best."
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking",
+   "disqualifying the positive"
+  ]
+ },
+ {
+  "id": 285,
+  "situation": "Would my death have an impact on people? Like is there anyone on here that's had someone close to them commit suicide and knows what it's like?",
+  "thought": "Would anyone care if I died?",
+  "reframes": [
+   "A lot of people would care if I died, like my friends and family.",
+   "Yes, at least one person would care if I died."
+  ],
+  "thinking_traps": [
+   "overgeneralizing"
+  ]
+ },
+ {
+  "id": 286,
+  "situation": "a girl i really liked would not go out on a date with me",
+  "thought": "im not very attractive",
+  "reframes": [
+   "This girl and I did not work out but there are other people who may be a better fit for me",
+   "This girl could have said no for many reasons that may have nothing to do with my attractiveness."
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking",
+   "labeling"
+  ]
+ },
+ {
+  "id": 287,
+  "situation": "everyone ignores. not their fault I know. Honestly my best friends have been treating me like dirt and idk what to do. I feel so pointless taken all my mental and emotional energy to even send this.",
+  "thought": "No one cares about me",
+  "reframes": [
+   "If my friends are treating me poorly or ignoring, then maybe they aren't friends that I need to have in my life.",
+   "My friends are treating me poorly, but that doesn't mean they don't care about me. They might be struggling and lashing out because of that."
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking"
+  ]
+ },
+ {
+  "id": 288,
+  "situation": "going through toys that reminded me of the time period that id been abused for",
+  "thought": "I will go crazy if I don't control my racing thoughts",
+  "reframes": [
+   "Abuse is never the victim's fault. I can take steps to protect myself in the future without blaming myself for what happened in the past.",
+   "Victims of abuse often feel shame and blame themselves. I can move past the abuse by learning to accept myself."
+  ],
+  "thinking_traps": [
+   "blaming"
+  ]
+ },
+ {
+  "id": 289,
+  "situation": "hearing loss caused by listening to music too loudly when younger",
+  "thought": "I am a failure",
+  "reframes": [
+   "I should never have listened to loud music",
+   "Hearing loss is not caused by you listening to loud music It can be heredity or in your family and not your fault It just is"
+  ],
+  "thinking_traps": [
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 290,
+  "situation": "high school flashbacks of bullying from when I was conducting placement practice hours",
+  "thought": "I'm never going to be useful to society and it isn't worth living in because humans are extremely hard to understand",
+  "reframes": [
+   "I feel I will never accomplish anything in life  so I give up or maybe 🤔 a trauma counselor can help me get thru this",
+   "I give up on life because I am having difficulty with flashbacks of highschool"
+  ],
+  "thinking_traps": [
+   "overgeneralizing",
+   "fortune telling",
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 291,
+  "situation": "i and my brother were working in the same office were i am his senior and when he does careless mistakes my boss warned me as i am his senior who is responsible for his work",
+  "thought": "my brother is very careless as he has the feeling that there is no one to ask him as his sister is the one who is senior",
+  "reframes": [
+   "I want to support my brother, and it feels challenging to navigate our different roles and power dynamics.",
+   "Maybe my brother needs some support with the work that he's doing, and my boss, brother and I should all sit down together and talk."
+  ],
+  "thinking_traps": [
+   "overgeneralizing"
+  ]
+ },
+ {
+  "id": 292,
+  "situation": "i ate too much and too fast to temporarily please myself but not because i felt hunger",
+  "thought": "i am not able to control my eating habits",
+  "reframes": [
+   "I ate too fast even though I wasn't hungry and now I feel as though I can't control my eating habits.  I have been able to control my eating in the past and I will do so again.",
+   "I was feeling bad about something that happened today and I consoled myself with food.  I don't do that on a regular basis so saying that I'm not able to control my eating habits is not true.  I will find better ways to deal with stress at work."
+  ],
+  "thinking_traps": [
+   "negative feeling or emotion",
+   "overgeneralizing"
+  ]
+ },
+ {
+  "id": 293,
+  "situation": "i celebrated a past holiday by myself",
+  "thought": "why don't i have friends? why am i not social? SIGH!",
+  "reframes": [
+   "I didnt reach out to anybody to see if they wanted to get together for the holiday. I am sure if I had reached out, people would have been available. Next time, I should plan ahead.",
+   "Just because I spent the holiday alone, doesn't mean that I do not have friends. My friends probably had other plans with their family, and I am sure if I had asked around, I would have found something to do. One event spent alone does not mean I do not have friends."
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking",
+   "overgeneralizing"
+  ]
+ },
+ {
+  "id": 294,
+  "situation": "i dont wanna continue with this life",
+  "thought": "im ready to die",
+  "reframes": [
+   "I want to live",
+   "I'm not ready to die"
+  ],
+  "thinking_traps": [
+   "emotional reasoning",
+   "disqualifying the positive",
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 295,
+  "situation": "i still can't speak or understand korean, even after 6 months here",
+  "thought": "i'm not good enough",
+  "reframes": [
+   "I am good enough just the way I am.  It may take me longer to learn a new language, but I am doing the best that I can and I know that I will improve.",
+   "Although other people have learned Korean quicker and have lived here the same amount of time that I have, that does not mean I am not good enough.  My self worth is not defined by how quickly I learn a new langlkuage."
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking",
+   "overgeneralizing"
+  ]
+ },
+ {
+  "id": 296,
+  "situation": "im scared of the human mind",
+  "thought": "i cant trust people",
+  "reframes": [
+   "Although I am scared and I feel that I can't trust people right now, there are things I can do to change that.  I can go to therapy and I can practice learning to trust people in a safe environment.",
+   "To say I can't trust people is trying to predict the future.  I am focusing only on my fear and ignoring the facts.  It is possible that there are many people I can trust.  I can definitely improve the odds by seeing a counselor to help me deal with my fears."
+  ],
+  "thinking_traps": [
+   "emotional reasoning",
+   "fortune telling"
+  ]
+ },
+ {
+  "id": 297,
+  "situation": "it's so hard to do school work, get out of bed, care for myself, and eat",
+  "thought": "I'm so exhausted",
+  "reframes": [
+   "I have a lot going on right now. It makes sense that I am tired.",
+   "I'm feeling exhausted because of everything life is throwing at me. Maybe this is a sign to take a break."
+  ],
+  "thinking_traps": [
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 298,
+  "situation": "last week i went in for a job interview that i thought went very well but then i didnt get the job",
+  "thought": "ill never be able to find a good job",
+  "reframes": [
+   "There are many reasons why I may not have gotten this job and this experience does not dictate my future",
+   "This job may not have worked out but I got interview practice for my next one."
+  ],
+  "thinking_traps": [
+   "fortune telling",
+   "catastrophizing"
+  ]
+ },
+ {
+  "id": 299,
+  "situation": "my neighbors downstairs were having a party, and would not be quiet so i had to call the police and not get any sleep before work",
+  "thought": "I am being disrespected",
+  "reframes": [
+   "My neighbors were loud and I had a difficult decision. I'm sure they weren't trying to keep me awake.",
+   "My neighbors did not realize the volume of their party."
+  ],
+  "thinking_traps": [
+   "labeling",
+   "disqualifying the positive",
+   "negative feeling or emotion"
+  ]
+ },
+ {
+  "id": 300,
+  "situation": "one of my friend posted a video of a spider getting inside a car, and she so happened to have had her car broken into. So i asked her if the police found whoever broke into her car, and she totally ignored me",
+  "thought": "maybe she doesn't like me anymore.",
+  "reframes": [
+   "My friend is probably feeling pretty low after having her car broken into. She is probably not responding because she is not feeling great. I should try to reach back out later to see if I can do something to cheer her up.",
+   "My friend is probably really busy dealing with her car getting broken into, she will probably respond to me later."
+  ],
+  "thinking_traps": [
+   "mind reading",
+   "personalizing"
+  ]
+ }
+]

@@ -16,7 +16,7 @@ create table public.participants (
 );
 
 -- ---------------------------------------------------------------------------
--- Curated video segments (filled from data/segments.json by scripts/seed_segments.mjs)
+-- Curated video segments (filled from data/segments.json by scripts/seed.mjs)
 -- ---------------------------------------------------------------------------
 create table public.segments (
   id                 text primary key,
@@ -42,6 +42,22 @@ create index segments_embedding_idx on public.segments
   using hnsw (embedding extensions.vector_cosine_ops);
 
 -- ---------------------------------------------------------------------------
+-- Expert reframing examples (Sharma et al., ACL 2023 dataset; from data/reframing_examples.json)
+-- The most similar ones are given to the LLM as reference reframes.
+-- ---------------------------------------------------------------------------
+create table public.reframing_examples (
+  id              int primary key,
+  situation       text not null,
+  thought         text not null,
+  reframes        text[] not null,
+  thinking_traps  text[] not null default '{}',
+  embedding       extensions.vector(384)
+);
+
+create index reframing_examples_embedding_idx on public.reframing_examples
+  using hnsw (embedding extensions.vector_cosine_ops);
+
+-- ---------------------------------------------------------------------------
 -- Entries: one row per submitted thought (written by the `reframe` edge function)
 -- ---------------------------------------------------------------------------
 create table public.entries (
@@ -51,8 +67,12 @@ create table public.entries (
   round            smallint,        -- 1 = Version A, 2 = Version B, in the participant's session
   situation        text not null,
   thought          text not null,
+  emotion          text,            -- participant's own word, e.g. "anxious"
+  belief_before    smallint check (belief_before between 1 and 10),   -- belief in the thought before
+  emotion_before   smallint check (emotion_before between 1 and 10),  -- emotion intensity before
   analysis         jsonb,           -- themes, thinking traps, summary from the LLM
   reframe          text,
+  examples_used    int[],           -- reframing_examples ids given to the LLM as references
   segments_shown   jsonb,           -- [{id, similarity, why}]
   crisis_flagged   boolean not null default false,
   model            text,
@@ -72,7 +92,9 @@ create table public.feedback (
   helpfulness     int check (helpfulness between 1 and 7),
   trust           int check (trust between 1 and 7),
   ease            int check (ease between 1 and 7),
-  comment         text check (char_length(comment) <= 4000),
+  belief_after    smallint check (belief_after between 1 and 10),   -- compare with entries.belief_before
+  emotion_after   smallint check (emotion_after between 1 and 10),  -- compare with entries.emotion_before
+  comment        text check (char_length(comment) <= 4000),
   created_at      timestamptz not null default now()
 );
 
@@ -108,13 +130,14 @@ alter table public.entries      enable row level security;
 alter table public.feedback     enable row level security;
 alter table public.events       enable row level security;
 alter table public.study_responses enable row level security;
+alter table public.reframing_examples enable row level security;
 
 -- Browser (anon) may only insert into these four; no reads.
 create policy "anon insert participants" on public.participants for insert to anon with check (true);
 create policy "anon insert feedback"     on public.feedback     for insert to anon with check (true);
 create policy "anon insert events"       on public.events       for insert to anon with check (true);
 create policy "anon insert responses"    on public.study_responses for insert to anon with check (true);
--- entries and segments: no anon policies → only the edge functions (service role) touch them.
+-- entries, segments, reframing_examples: no anon policies → only the edge functions (service role) touch them.
 
 -- ---------------------------------------------------------------------------
 -- Vector search used by the reframe function
@@ -144,3 +167,21 @@ as $$
 $$;
 
 revoke execute on function public.match_segments from public, anon, authenticated;
+
+create or replace function public.match_reframing_examples(
+  query_embedding extensions.vector(384),
+  match_count int default 3
+)
+returns table (id int, situation text, thought text, reframes text[], thinking_traps text[], similarity float)
+language sql stable
+set search_path = public, extensions
+as $$
+  select e.id, e.situation, e.thought, e.reframes, e.thinking_traps,
+         1 - (e.embedding <=> query_embedding) as similarity
+  from public.reframing_examples e
+  where e.embedding is not null
+  order by e.embedding <=> query_embedding
+  limit match_count;
+$$;
+
+revoke execute on function public.match_reframing_examples from public, anon, authenticated;

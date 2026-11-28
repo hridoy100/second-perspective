@@ -20,6 +20,7 @@ export default function Result() {
   if (!p) return <Navigate to="/" replace />;
   if (!stored) return <Navigate to="/write" replace />;
   const { situation, thought, round, result } = stored;
+  const before = stored.before ?? { emotion: "" };
   const segments = result.segments ?? [];
   const isVideo = result.condition === "video";
 
@@ -89,6 +90,24 @@ export default function Result() {
               <p>Thanks, your ratings were saved.</p>
             ) : (
               <>
+                <RatingScale
+                  label="Now, how strongly do you believe your original thought?"
+                  hint={before.belief_before ? `Before the response you said ${before.belief_before} out of 10.` : undefined}
+                  low="Not at all" high="Completely"
+                  max={10}
+                  value={ratings.belief_after}
+                  onChange={(v) => setRatings({ ...ratings, belief_after: v })}
+                />
+                {before.emotion && (
+                  <RatingScale
+                    label={`How strong is the feeling (${before.emotion}) now?`}
+                    hint={before.emotion_before ? `Before: ${before.emotion_before} out of 10.` : undefined}
+                    low="Very mild" high="Overwhelming"
+                    max={10}
+                    value={ratings.emotion_after}
+                    onChange={(v) => setRatings({ ...ratings, emotion_after: v })}
+                  />
+                )}
                 <RatingScale
                   label="How relevant was this response to your situation?"
                   low="Not at all" high="Very"

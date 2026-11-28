@@ -15,6 +15,9 @@ export async function requestReframe(args: {
   round: 1 | 2;
   situation: string;
   thought: string;
+  emotion?: string;
+  belief_before?: number;
+  emotion_before?: number;
 }): Promise<ReframeResult> {
   if (!isConfigured || !supabase) return mockReframe(args);
   const { data, error } = await supabase.functions.invoke("reframe", { body: args });

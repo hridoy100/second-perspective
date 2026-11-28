@@ -35,4 +35,15 @@ export type ReframeResult = {
   segments?: Segment[];
 };
 
-export type Ratings = { relevance?: number; helpfulness?: number; trust?: number; ease?: number; comment?: string };
+export type Ratings = {
+  relevance?: number;
+  helpfulness?: number;
+  trust?: number;
+  ease?: number;
+  belief_after?: number; // 1-10, compare with belief_before
+  emotion_after?: number; // 1-10, compare with emotion_before
+  comment?: string;
+};
+
+/** What the participant reported before seeing a response. */
+export type Before = { emotion: string; belief_before?: number; emotion_before?: number };

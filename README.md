@@ -13,9 +13,10 @@ GitHub Pages (static React site)
    │  supabase-js (public anon key)
    ▼
 Supabase
-   ├─ Postgres: participants, entries, feedback, events, segments (+ pgvector)
+   ├─ Postgres: participants, entries, feedback, events, study_responses, segments, reframing_examples (+ pgvector)
    └─ Edge Functions
-        ├─ reframe         → safety check → LLM reframe → gte-small embedding → match_segments → LLM "why this story"
+        ├─ reframe         → safety check → gte-small embedding → similar expert reframes → LLM reframe
+        │                    → (video) match_segments → LLM "why this story"
         └─ index-segments  → embeds curated clips (researchers only)
    │  OpenAI-compatible HTTPS
    ▼
@@ -33,14 +34,15 @@ web/                      React + Vite + TypeScript site (deployed to GitHub Pag
 supabase/
   migrations/             database schema + RLS + vector search function
   functions/reframe/      main pipeline
-  functions/index-segments/  embeds curated clips
+  functions/index-segments/  embeds curated clips and expert examples (batched)
   functions/_shared/      LLM client, prompts, safety screen, embeddings, CORS
 data/
   segments.json           the curated clip collection (source of truth)
+  reframing_examples.json 300 situations/thoughts with 600 expert reframes (Sharma et al., ACL 2023)
   README.md               curation rules and workflow
 scripts/
   fetch_transcript.py     find and excerpt clips from YouTube transcripts
-  seed_segments.mjs       upload segments.json to Supabase + compute embeddings
+  seed.mjs                upload clips (default) or expert examples (--examples) + compute embeddings
 study/
   interview_protocol.md   M2 formative interview guide
 .github/workflows/deploy.yml   builds web/ and publishes to GitHub Pages
@@ -86,10 +88,18 @@ Without Supabase settings, the site runs in **preview mode** with mocked respons
 
 For local dev against the real backend, copy `web/.env.example` to `web/.env.local` and fill in the same two values.
 
-### 3. Load video clips
-Curate clips in `data/segments.json` (rules in `data/README.md`), then:
+### 3. Load data
+Set these in your terminal first (never commit them):
 ```bash
-SUPABASE_URL=https://<ref>.supabase.co SUPABASE_SERVICE_ROLE_KEY=<key> ADMIN_TOKEN=<token> node scripts/seed_segments.mjs
+export SUPABASE_URL=https://<ref>.supabase.co SUPABASE_SERVICE_ROLE_KEY=<key> ADMIN_TOKEN=<token>
+```
+Expert reframing examples (once, after `db push`):
+```bash
+node scripts/seed.mjs --examples
+```
+Video clips. Curate them in `data/segments.json` (rules in `data/README.md`), then re-run after each change:
+```bash
+node scripts/seed.mjs
 ```
 
 ## Running a formative study session
@@ -107,9 +117,9 @@ Data lives in Supabase → Table editor → export CSV:
 | table | one row per |
 |---|---|
 | `participants` | participant (name, condition order) |
-| `entries` | submitted thought (condition, round, reframe, clips shown) |
-| `feedback` | ratings after a result |
-| `events` | interaction (clip played / skipped / not relevant, example picked) |
+| `entries` | submitted thought (condition, round, emotion, belief/emotion *before*, reframe, expert examples used, clips shown) |
+| `feedback` | ratings after a result, incl. belief/emotion *after* (compare with `entries`) |
+| `events` | interaction (clip played / skipped / not relevant / I relate / reported, example picked) |
 | `study_responses` | end-of-session answers (`section` = `comparison` or `video_diary`, `answers` JSON) |
 
 Join on `participant_id` / `entry_id`.
@@ -119,3 +129,9 @@ Join on `participant_id` / `entry_id`.
 - Only `verified` clips are ever shown. Every clip shows its source, content note, and skip control.
 - The browser can only *insert* rows; it can't read anyone's entries. The public key could still be used to insert junk rows.
   That's acceptable for a short course study, but take the site down (disable Pages) after the study.
+
+## Credits
+- Expert reframes and thinking-trap labels: Sharma et al., "Cognitive Reframing of Negative Thoughts through
+  Human-Language Model Interaction," ACL 2023. Cite this when you use `data/reframing_examples.json`.
+- Thinking-trap explainer, before/after belief ratings, "I relate"/report controls, reflection tips, and the
+  navy/teal look come from our earlier Cognitive-Reframing prototype.

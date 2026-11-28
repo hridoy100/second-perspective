@@ -1,7 +1,7 @@
 # Curating video segments
 
 `segments.json` is the source of truth for the clip collection. Edit it here, then push it to Supabase with
-`node scripts/seed_segments.mjs`. Only rows with `"verified": true` are ever shown to participants.
+`node scripts/seed.mjs`. Only rows with `"verified": true` are ever shown to participants.
 
 ## Inclusion rules
 - The speaker describes a **personal, everyday challenge** and **how they dealt with it or how their view changed**.
@@ -33,4 +33,4 @@ blaming · negative feeling or emotion
 2. `python3 scripts/fetch_transcript.py <video_id> --start 412 --end 498` prints the excerpt.
 3. Add the entry to `segments.json` and fill in all fields.
 4. Second teammate watches it and flips `verified` to `true`.
-5. `node scripts/seed_segments.mjs` uploads the clips and computes their embeddings.
+5. `node scripts/seed.mjs` uploads the clips and computes their embeddings.

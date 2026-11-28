@@ -41,6 +41,13 @@ export default function Welcome() {
         describe an everyday situation and the thought it brought up, and the prototype will suggest another way of
         looking at it.
       </p>
+      <div className="callout">
+        <p className="callout-title">What is reframing?</p>
+        <p className="small">
+          Reframing means finding a more balanced, realistic way to see a situation, without pretending everything is
+          fine. It's a common technique from cognitive behavioural therapy that anyone can practise.
+        </p>
+      </div>
       <p>
         You'll try <strong>two versions</strong> of the prototype (A and B), then answer a few questions comparing
         them and give your opinion on one future idea.

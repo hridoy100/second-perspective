@@ -1,15 +1,22 @@
 import { useState, type FormEvent } from "react";
+import RatingScale from "../components/RatingScale";
+import LoadingTips from "../components/LoadingTips";
 import { Navigate, useNavigate } from "react-router-dom";
 import { logEvent, requestReframe } from "../lib/api";
 import { getParticipant, setLastResult } from "../lib/session";
 import { SCENARIOS } from "../scenarios";
 import { conditionFor, versionLabel } from "../types";
 
+const EMOTIONS = ["anxious", "sad", "ashamed", "embarrassed", "frustrated", "discouraged", "lonely", "angry", "hopeless", "stressed"];
+
 export default function Write() {
   const nav = useNavigate();
   const p = getParticipant();
   const [situation, setSituation] = useState("");
   const [thought, setThought] = useState("");
+  const [emotion, setEmotion] = useState("");
+  const [beliefBefore, setBeliefBefore] = useState<number>();
+  const [emotionBefore, setEmotionBefore] = useState<number>();
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
 
@@ -17,7 +24,7 @@ export default function Write() {
 
   async function submit(e: FormEvent) {
     e.preventDefault();
-    if (!situation.trim() || !thought.trim() || !p) return;
+    if (!situation.trim() || !thought.trim() || !beliefBefore || !p) return;
     setBusy(true);
     setErr("");
     try {
@@ -27,8 +34,12 @@ export default function Write() {
         round: p.round,
         situation: situation.trim(),
         thought: thought.trim(),
+        emotion: emotion.trim() || undefined,
+        belief_before: beliefBefore,
+        emotion_before: emotion.trim() ? emotionBefore : undefined,
       });
-      setLastResult({ situation: situation.trim(), thought: thought.trim(), round: p.round, result });
+      const before = { emotion: emotion.trim(), belief_before: beliefBefore, emotion_before: emotionBefore };
+      setLastResult({ situation: situation.trim(), thought: thought.trim(), round: p.round, before, result });
       nav("/result");
     } catch (e) {
       setErr(e instanceof Error ? e.message : "Something went wrong.");
@@ -89,11 +100,44 @@ export default function Write() {
         />
       </label>
 
+      <RatingScale
+        label="How strongly do you believe this thought right now?"
+        hint="Required"
+        low="Not at all" high="Completely"
+        max={10}
+        value={beliefBefore}
+        onChange={setBeliefBefore}
+      />
+
+      <label className="field">
+        <span>What emotion does this thought bring up? <span className="muted small">(optional)</span></span>
+        <input
+          value={emotion}
+          maxLength={60}
+          onChange={(e) => setEmotion(e.target.value)}
+          placeholder="e.g. anxious, ashamed, discouraged"
+          list="emotion-options"
+          autoComplete="off"
+        />
+        <datalist id="emotion-options">
+          {EMOTIONS.map((e) => <option key={e} value={e} />)}
+        </datalist>
+      </label>
+      {emotion.trim() && (
+        <RatingScale
+          label={`How strong is that feeling (${emotion.trim()})?`}
+          low="Very mild" high="Overwhelming"
+          max={10}
+          value={emotionBefore}
+          onChange={setEmotionBefore}
+        />
+      )}
+
       {err && <p className="error">{err}</p>}
-      <button type="submit" disabled={busy || !situation.trim() || !thought.trim()}>
+      <button type="submit" disabled={busy || !situation.trim() || !thought.trim() || !beliefBefore}>
         {busy ? "Thinking it through…" : "Help me see it differently"}
       </button>
-      {busy && <p className="muted small">This can take 5–20 seconds.</p>}
+      {busy && <LoadingTips />}
     </form>
   );
 }
