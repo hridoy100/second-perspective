@@ -1,25 +1,135 @@
-import type { ReactNode } from "react";
-import { isConfigured } from "../lib/supabase";
+import { useEffect, useState, type ReactNode } from "react";
+import { Navigate, useLocation, useNavigate, useSearchParams } from "react-router-dom";
+import { localPreview } from "../lib/api";
+import { getAccess } from "../lib/studyAccess";
+import ModelControls from "./ModelSettings";
+import { getParticipant, getResearcherMode, resetSession, setResearcherMode } from "../lib/session";
 import Progress from "./Progress";
+import ResearcherDrawer from "./ResearcherDrawer";
 
 export default function Layout({ children }: { children: ReactNode }) {
+  const [params] = useSearchParams();
+  const { pathname } = useLocation();
+  const nav = useNavigate();
+  const [researcherOpen, setResearcherOpen] = useState<boolean>(() => {
+    return params.get("researcher") === "1" || getResearcherMode();
+  });
+  const [confirmRestart, setConfirmRestart] = useState(false);
+
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const access = getAccess();
+  const participant = getParticipant();
+  const hasSession = !!participant && (localPreview || access?.id === participant.id);
+
+  useEffect(() => {
+    if (!access || pathname === "/") return;
+    const timer = window.setTimeout(() => nav("/", { replace: true }), Math.max(0, access.expiresAt - Date.now()));
+    return () => window.clearTimeout(timer);
+  }, [access?.expiresAt, pathname, nav]);
+
+  useEffect(() => {
+    setConfirmRestart(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (params.get("researcher") === "1") {
+      setResearcherMode(true);
+      setResearcherOpen(true);
+    }
+  }, [params]);
+
+  function toggleResearcher() {
+    const next = !researcherOpen;
+    setResearcherOpen(next);
+    setResearcherMode(next);
+  }
+
+  function handleRestart() {
+    resetSession();
+    setSettingsOpen(false);
+    setConfirmRestart(false);
+    nav("/");
+  }
+
   return (
     <div className="app">
       <header className="site-header">
-        <span className="brand">🌱 Second Perspective</span>
-        <span className="tag">Research prototype</span>
+        <div className="header-inner">
+          <div className="header-left">
+            <span className="brand-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 22c4-4 6-8 6-13a6 6 0 0 0-12 0c0 5 2 9 6 13Z" />
+                <path d="M12 10v12" />
+              </svg>
+            </span>
+            <div>
+              <span className="brand">Second Perspective</span>
+              <span className="brand-sub">HCI Research Study</span>
+            </div>
+          </div>
+          <div className="header-actions">
+            {hasSession && access && (
+              <button type="button" className={settingsOpen ? "header-btn active" : "header-btn"}
+                aria-expanded={settingsOpen} aria-controls="model-settings" onClick={() => setSettingsOpen(!settingsOpen)}>
+                Settings
+              </button>
+            )}
+            {hasSession && (
+              <button
+                type="button"
+                className={confirmRestart ? "header-btn active" : "header-btn"}
+                onClick={() => setConfirmRestart((c) => !c)}
+                aria-expanded={confirmRestart}
+              >
+                Restart session
+              </button>
+            )}
+            {hasSession && <button
+              type="button"
+              className={researcherOpen ? "header-btn active" : "header-btn"}
+              onClick={toggleResearcher}
+              aria-expanded={researcherOpen}
+              title="Toggle researcher interview probes, telemetry, and notes"
+            >
+              Researcher panel
+            </button>}
+          </div>
+        </div>
       </header>
-      {!isConfigured && (
-        <div className="banner">Preview mode: Supabase isn't configured, so responses are mocked and nothing is saved.</div>
+
+      {settingsOpen && hasSession && access && <ModelControls key={access.id} access={access} />}
+
+      {hasSession && confirmRestart && (
+        <div className="restart-bar" role="alert">
+          <div className="restart-bar-inner">
+            <span>Restart this session and return to the start page? Unsaved progress in this tab will be cleared.</span>
+            <div className="row" style={{ gap: 8 }}>
+              <button type="button" className="danger btn-sm" onClick={handleRestart}>
+                Yes, restart
+              </button>
+              <button type="button" className="secondary btn-sm" onClick={() => setConfirmRestart(false)}>
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
       )}
-      <main className="container">
-        <Progress />
-        {children}
-      </main>
-      <footer className="site-footer">
-        This is a university research prototype for reflection. It is not therapy and cannot help in an emergency.
-        If you are in crisis, call or text <strong>988</strong> (US) or your local emergency number.
-      </footer>
+
+      {localPreview && (
+        <div className="banner">
+          <strong>Preview mode:</strong> Supabase is not configured — responses are simulated locally and not saved to a remote database.
+        </div>
+      )}
+
+      {hasSession && <ResearcherDrawer open={researcherOpen} onClose={toggleResearcher} />}
+
+      <div className="workspace">
+        <aside className="sidebar" aria-label="Study navigation and information">
+          <Progress />
+        </aside>
+
+        <main className="main-content">{pathname !== "/" && !hasSession ? <Navigate to="/" replace /> : children}</main>
+      </div>
     </div>
   );
 }

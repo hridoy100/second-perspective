@@ -1,45 +1,186 @@
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, type KeyboardEvent } from "react";
 import RatingScale from "../components/RatingScale";
 import LoadingTips from "../components/LoadingTips";
 import { Navigate, useNavigate } from "react-router-dom";
 import { logEvent, requestReframe } from "../lib/api";
-import { getParticipant, setLastResult } from "../lib/session";
-import { SCENARIOS } from "../scenarios";
-import { conditionFor, versionLabel } from "../types";
+import { getParticipant, markScenarioUsed, recordRoundEntry, setLastResult } from "../lib/session";
+import { OWN_SCENARIO, SCENARIOS, scenarioById } from "../scenarios";
+import { conditionFor, versionLabel, type EmotionRating } from "../types";
 
-const EMOTIONS = ["anxious", "sad", "ashamed", "embarrassed", "frustrated", "discouraged", "lonely", "angry", "hopeless", "stressed"];
+// Ordered by how often the feeling comes up in the collected video transcripts (data/transcripts), so the chips
+// match what the stories talk about: self-doubt, fear, worry and uncertainty about what's next lead by far.
+const EMOTIONS = [
+  "insecure", // "not good enough", self-doubt, imposter feelings
+  "afraid",
+  "anxious",
+  "uncertain", // not knowing what comes next
+  "lonely",
+  "stressed",
+  "discouraged",
+  "shocked", // blindsided, didn't see it coming
+  "hopeless",
+  "sad",
+  "rejected",
+  "jealous", // comparing yourself with others
+  "ashamed",
+  "embarrassed",
+  "frustrated",
+  "angry",
+];
 
 export default function Write() {
-  const nav = useNavigate();
   const p = getParticipant();
-  const [situation, setSituation] = useState("");
-  const [thought, setThought] = useState("");
-  const [emotion, setEmotion] = useState("");
-  const [beliefBefore, setBeliefBefore] = useState<number>();
-  const [emotionBefore, setEmotionBefore] = useState<number>();
-  const [busy, setBusy] = useState(false);
-  const [err, setErr] = useState("");
+  // Step 1: pick a situation. Step 2: write the thought.
+  const [scenario, setScenario] = useState<string | null>(null);
 
   if (!p) return <Navigate to="/" replace />;
 
+  return scenario ? (
+    <WriteThought key={scenario} scenario={scenario} onBack={() => setScenario(null)} />
+  ) : (
+    <PickScenario
+      used={p.used ?? []}
+      onPick={(id) => {
+        setScenario(id);
+        logEvent(p.id, null, "scenario_pick", { scenario: id, round: p.round });
+      }}
+    />
+  );
+}
+
+function PickScenario({ used, onPick }: { used: string[]; onPick: (id: string) => void }) {
+  const p = getParticipant()!;
+  return (
+    <section className="card">
+      <div className="step-bar">
+        <p className="step">Part {p.round} of 2 · {versionLabel(p.round)}</p>
+      </div>
+      <h1>{p.round === 1 ? `Hi ${p.name.split(" ")[0]}, pick a situation` : "Pick a situation for Version B"}</h1>
+
+      <div className="scenario-grid">
+        {SCENARIOS.map((s) => {
+          const done = used.includes(s.id);
+          return (
+            // A situation can be used again in Version B (e.g. to compare both versions on the same moment); the tag
+            // only shows it was picked before.
+            <button type="button" key={s.id} className="scenario-card" onClick={() => onPick(s.id)}>
+              <div className="scenario-top">
+                <span className="scenario-cat">{s.category}</span>
+                {done && <span className="scenario-used">Used in Version A</span>}
+              </div>
+              <span className="scenario-label">{s.label}</span>
+              <span className="scenario-teaser">{s.teaser}</span>
+            </button>
+          );
+        })}
+        <button type="button" className="scenario-card own" onClick={() => onPick(OWN_SCENARIO)}>
+          <div className="scenario-top">
+            <span className="scenario-cat">Your own experience</span>
+          </div>
+          <span className="scenario-label">Something from my own life</span>
+          <span className="scenario-teaser">
+            Describe a real, everyday moment instead.
+          </span>
+        </button>
+      </div>
+    </section>
+  );
+}
+
+function WriteThought({ scenario, onBack }: { scenario: string; onBack: () => void }) {
+  const nav = useNavigate();
+  const p = getParticipant()!;
+  const preset = scenarioById(scenario);
+  const imagined = !!preset; // wording changes from "do you" to "would you"
+  const cond = conditionFor(p);
+  const [situation, setSituation] = useState(preset?.vignette ?? "");
+  const [thought, setThought] = useState("");
+  const [selectedEmotions, setSelectedEmotions] = useState<string[]>([]);
+  const [customEmotion, setCustomEmotion] = useState("");
+  const [emotionSeverities, setEmotionSeverities] = useState<Record<string, number>>({});
+  const [beliefBefore, setBeliefBefore] = useState<number>();
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+
+  function toggleEmotion(item: string) {
+    setSelectedEmotions((cur) => (cur.includes(item) ? cur.filter((x) => x !== item) : [...cur, item]));
+  }
+
+  function addCustomEmotion() {
+    const clean = customEmotion.trim().toLowerCase();
+    if (!clean) return;
+    if (!selectedEmotions.includes(clean)) {
+      setSelectedEmotions((cur) => [...cur, clean]);
+    }
+    setCustomEmotion("");
+  }
+
+  function handleCustomKeyDown(e: KeyboardEvent<HTMLInputElement>) {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      addCustomEmotion();
+    }
+  }
+
+  function setSeverity(em: string, val: number) {
+    setEmotionSeverities((cur) => ({ ...cur, [em]: val }));
+  }
+
+  const customList = selectedEmotions.filter((em) => !EMOTIONS.includes(em));
+
   async function submit(e: FormEvent) {
     e.preventDefault();
-    if (!situation.trim() || !thought.trim() || !beliefBefore || !p) return;
+    if (!situation.trim() || !thought.trim() || !beliefBefore) return;
     setBusy(true);
     setErr("");
+
+    const pendingCustom = customEmotion.trim().toLowerCase();
+    const finalEmotions = pendingCustom && !selectedEmotions.includes(pendingCustom)
+      ? [...selectedEmotions, pendingCustom]
+      : selectedEmotions;
+
+    const emotions: EmotionRating[] = finalEmotions.map((em) => ({
+      emotion: em,
+      intensity: emotionSeverities[em],
+    }));
+
+    const emotionSummary = emotions.map((e) => e.emotion).join(", ");
+    const intensities = emotions.map((e) => e.intensity).filter((v): v is number => v !== undefined);
+    const maxIntensity = intensities.length > 0 ? Math.max(...intensities) : undefined;
+
     try {
       const result = await requestReframe({
         participant_id: p.id,
-        condition: conditionFor(p),
+        condition: cond,
         round: p.round,
+        scenario,
         situation: situation.trim(),
         thought: thought.trim(),
-        emotion: emotion.trim() || undefined,
+        emotion: emotionSummary || undefined,
+        emotions: emotions.length > 0 ? emotions : undefined,
         belief_before: beliefBefore,
-        emotion_before: emotion.trim() ? emotionBefore : undefined,
+        emotion_before: maxIntensity,
       });
-      const before = { emotion: emotion.trim(), belief_before: beliefBefore, emotion_before: emotionBefore };
-      setLastResult({ situation: situation.trim(), thought: thought.trim(), round: p.round, before, result });
+      if (preset) markScenarioUsed(scenario);
+      const before = {
+        emotion: emotionSummary,
+        emotions: emotions.length > 0 ? emotions : undefined,
+        belief_before: beliefBefore,
+        emotion_before: maxIntensity,
+      };
+      recordRoundEntry({
+        round: p.round,
+        condition: cond,
+        scenario,
+        situation: situation.trim(),
+        thought: thought.trim(),
+        before,
+        reframe: result.reframe,
+        suggestedTraps: result.analysis?.thinking_traps,
+        segmentsShown: result.segments?.map((s) => ({ id: s.id, title: s.title, why: s.why })),
+        createdAt: new Date().toISOString(),
+      });
+      setLastResult({ scenario, situation: situation.trim(), thought: thought.trim(), round: p.round, before, result });
       nav("/result");
     } catch (e) {
       setErr(e instanceof Error ? e.message : "Something went wrong.");
@@ -49,95 +190,151 @@ export default function Write() {
   }
 
   return (
-    <form className="card" onSubmit={submit}>
-      <p className="step">Part {p.round} of 2 · <strong>{versionLabel(p.round)}</strong></p>
-      <h1>{p.round === 1 ? `Hi ${p.name.split(" ")[0]}, what happened?` : "Now try the other version"}</h1>
-      {p.round === 2 && (
-        <p className="muted">You can use the same situation as before or a different one.</p>
-      )}
+    <form onSubmit={submit} className="write-split">
+      <section className="card write-situation">
+        <div className="step-bar">
+          <p className="step">Part {p.round} of 2 · {versionLabel(p.round)}</p>
+        </div>
+        <button type="button" className="link back" onClick={onBack} disabled={busy}>
+          ← Choose a different situation
+        </button>
 
-      <div className="examples">
-        <span className="muted small">Use an example situation if you prefer:</span>
-        <div className="chips">
-          {SCENARIOS.map((s) => (
+        {preset ? (
+          <>
+            <h1>{preset.label}</h1>
+            <p className="muted">Imagine this happening to you:</p>
+            <blockquote className="vignette">{preset.vignette}</blockquote>
+          </>
+        ) : (
+          <>
+            <h1>Describe what happened</h1>
+            <label className="field" style={{ marginBottom: 0 }}>
+              <span>The situation</span>
+              <textarea
+                rows={3}
+                maxLength={2000}
+                value={situation}
+                onChange={(e) => setSituation(e.target.value)}
+                placeholder="e.g. I applied for an internship I really wanted and got a rejection email today."
+                required
+              />
+            </label>
+          </>
+        )}
+      </section>
+
+      <section className="card write-thought">
+        <h2>Your thought &amp; feelings</h2>
+        <label className="field">
+          <span>
+            {imagined ? "If this happened to you, what thought would go through your mind?" : "What thought went through your mind?"}
+          </span>
+          <span className="muted small hint-line">
+            Unfiltered is fine, even if it feels harsh.
+          </span>
+          <textarea
+            rows={3}
+            maxLength={1000}
+            value={thought}
+            onChange={(e) => setThought(e.target.value)}
+            placeholder={`e.g. ${preset?.exampleThought ?? "One rejection means I will never succeed."}`}
+            required
+          />
+        </label>
+
+        <RatingScale
+          label={imagined ? "How strongly would you believe this thought right now?" : "How strongly do you believe this thought right now?"}
+          low="1 · Not at all"
+          high="10 · Completely"
+          max={10}
+          value={beliefBefore}
+          onChange={setBeliefBefore}
+        />
+
+        <div className="field">
+          <label htmlFor="emotion-input" style={{ display: "block", fontWeight: 600, marginBottom: 4 }}>
+            {imagined ? "What emotion would this thought bring up?" : "What emotion does this thought bring up?"}{" "}
+            <span className="muted small" style={{ fontWeight: 400 }}>(optional)</span>
+          </label>
+          <div className="emotion-chips" role="group" aria-label="Common emotions (multi-select)">
+            {EMOTIONS.map((item) => {
+              const active = selectedEmotions.includes(item);
+              return (
+                <button
+                  key={item}
+                  type="button"
+                  className={active ? "emotion-chip selected" : "emotion-chip"}
+                  aria-pressed={active}
+                  onClick={() => toggleEmotion(item)}
+                >
+                  {active ? `✓ ${item}` : item}
+                </button>
+              );
+            })}
+            {customList.map((item) => (
+              <button
+                key={item}
+                type="button"
+                className="emotion-chip selected"
+                aria-pressed={true}
+                onClick={() => toggleEmotion(item)}
+                title="Click to remove"
+              >
+                ✓ {item} ×
+              </button>
+            ))}
+          </div>
+
+          <div className="custom-emotion-row">
+            <input
+              id="emotion-input"
+              value={customEmotion}
+              maxLength={40}
+              onChange={(e) => setCustomEmotion(e.target.value)}
+              onKeyDown={handleCustomKeyDown}
+              placeholder="Add another emotion word (e.g. overwhelmed)…"
+              autoComplete="off"
+            />
             <button
               type="button"
-              key={s.label}
-              className="chip-btn"
-              onClick={() => {
-                setSituation(s.situation);
-                setThought(s.thought);
-                logEvent(p.id, null, "scenario_pick", { label: s.label });
-              }}
+              className="secondary btn-sm"
+              disabled={!customEmotion.trim()}
+              onClick={addCustomEmotion}
             >
-              {s.label}
+              + Add
             </button>
-          ))}
+          </div>
         </div>
-      </div>
 
-      <label className="field">
-        <span>Describe the situation</span>
-        <textarea
-          rows={4}
-          maxLength={2000}
-          value={situation}
-          onChange={(e) => setSituation(e.target.value)}
-          placeholder="e.g. I applied for an internship I really wanted and got a rejection email today."
-          required
-        />
-      </label>
+        {selectedEmotions.length > 0 && (
+          <div className="emotion-severity-list">
+            {selectedEmotions.map((em) => (
+              <div key={em} className="emotion-severity-item">
+                <RatingScale
+                  label={
+                    imagined
+                      ? `How strong would “${em}” feel?`
+                      : `How strong is “${em}” right now?`
+                  }
+                  low="1 · Very mild"
+                  high="10 · Overwhelming"
+                  max={10}
+                  value={emotionSeverities[em]}
+                  onChange={(v) => setSeverity(em, v)}
+                />
+              </div>
+            ))}
+          </div>
+        )}
 
-      <label className="field">
-        <span>What thought went through your mind?</span>
-        <textarea
-          rows={2}
-          maxLength={1000}
-          value={thought}
-          onChange={(e) => setThought(e.target.value)}
-          placeholder="e.g. One rejection means I will never succeed."
-          required
-        />
-      </label>
-
-      <RatingScale
-        label="How strongly do you believe this thought right now?"
-        hint="Required"
-        low="Not at all" high="Completely"
-        max={10}
-        value={beliefBefore}
-        onChange={setBeliefBefore}
-      />
-
-      <label className="field">
-        <span>What emotion does this thought bring up? <span className="muted small">(optional)</span></span>
-        <input
-          value={emotion}
-          maxLength={60}
-          onChange={(e) => setEmotion(e.target.value)}
-          placeholder="e.g. anxious, ashamed, discouraged"
-          list="emotion-options"
-          autoComplete="off"
-        />
-        <datalist id="emotion-options">
-          {EMOTIONS.map((e) => <option key={e} value={e} />)}
-        </datalist>
-      </label>
-      {emotion.trim() && (
-        <RatingScale
-          label={`How strong is that feeling (${emotion.trim()})?`}
-          low="Very mild" high="Overwhelming"
-          max={10}
-          value={emotionBefore}
-          onChange={setEmotionBefore}
-        />
-      )}
-
-      {err && <p className="error">{err}</p>}
-      <button type="submit" disabled={busy || !situation.trim() || !thought.trim() || !beliefBefore}>
-        {busy ? "Thinking it through…" : "Help me see it differently"}
-      </button>
-      {busy && <LoadingTips />}
+        {err && <p className="error">{err}</p>}
+        <div className="row end" style={{ marginTop: 16 }}>
+          <button type="submit" disabled={busy || !situation.trim() || !thought.trim() || !beliefBefore}>
+            {busy ? "Thinking it through…" : "See another perspective →"}
+          </button>
+        </div>
+        {busy && <LoadingTips isVideo={cond === "video"} />}
+      </section>
     </form>
   );
 }

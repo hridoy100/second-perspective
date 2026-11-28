@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:local": "npm exec --yes --package=supabase@3.4.0 -- sh ../scripts/dev-local.sh",
     "build": "tsc -b && vite build",
     "preview": "vite preview"
   },

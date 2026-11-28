@@ -6,6 +6,7 @@ import Result from "./pages/Result";
 import Compare from "./pages/Compare";
 import Diary from "./pages/Diary";
 import Done from "./pages/Done";
+import { SHOW_DIARY } from "./lib/features";
 
 // HashRouter: GitHub Pages has no server-side routing, so URLs look like /#/write.
 export default function App() {
@@ -17,7 +18,7 @@ export default function App() {
           <Route path="/write" element={<Write />} />
           <Route path="/result" element={<Result />} />
           <Route path="/compare" element={<Compare />} />
-          <Route path="/diary" element={<Diary />} />
+          {SHOW_DIARY && <Route path="/diary" element={<Diary />} />}
           <Route path="/done" element={<Done />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

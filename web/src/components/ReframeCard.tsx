@@ -4,7 +4,10 @@ export default function ReframeCard({ reframe, traps }: { reframe: string; traps
   const known = (traps ?? []).map((t) => TRAP_INFO[t.toLowerCase()]).filter(Boolean);
   return (
     <section className="card reframe">
-      <h2>Another way to look at it</h2>
+      <div className="reframe-head">
+        <h2>Another way to look at it</h2>
+        <span className="reframe-tag">AI Reframe</span>
+      </div>
       <p className="reframe-text">{reframe}</p>
       {known.length > 0 && (
         <details className="callout traps">
