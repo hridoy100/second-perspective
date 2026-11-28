@@ -13,3 +13,5 @@ data/transcripts/
 .DS_Store
 .claude/
 *.tsbuildinfo
+
+data/finevideo/

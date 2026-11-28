@@ -1,0 +1,2623 @@
+{
+ "Xv_7qUD-lFM:225": {
+  "fits": true,
+  "scenario": "layoff",
+  "start": 235,
+  "end": 282,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Mark Cuban recalling being fired",
+  "challenge": "Got fired from his job after about nine months",
+  "how_they_coped": "Started his own company, Micro Solutions, working from his apartment and grew it through sales and referrals",
+  "summary": "Cuban explains that he was fired from a business software role after nine months, then launched Micro Solutions from his apartment, focusing on learning technology and sales to grow the business. He emphasizes a work\u2011hard, play\u2011hard attitude and constantly asking what's next.",
+  "themes": [
+   "career uncertainty / job loss",
+   "failure/setbacks",
+   "starting over"
+  ],
+  "thinking_traps": [],
+  "reason": "First\u2011person account of being fired and how he responded by creating his own business, matching the layoff card."
+ },
+ "Xv_7qUD-lFM:150": {
+  "fits": true,
+  "scenario": "layoff",
+  "start": 235,
+  "end": 258,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Mark Cuban recalling being fired",
+  "challenge": "He was fired from his job after about nine months",
+  "how_they_coped": "He launched his own company, Micro Solutions, working from his apartment",
+  "summary": "Mark explains that after being let go from a business software company, he started his own venture called Micro Solutions, learning quickly and growing the business by investing time in learning technology and sales.",
+  "themes": [
+   "career uncertainty / job loss",
+   "failure/setbacks",
+   "starting over"
+  ],
+  "thinking_traps": [],
+  "reason": "The speaker describes his own layoff and how he responded by creating a new business, fitting the layoff scenario."
+ },
+ "Xv_7qUD-lFM:0": {
+  "fits": false,
+  "reason": "The transcript contains general advice and personal anecdotes about education choices, but no first\u2011person story of being laid off or fired."
+ },
+ "Xv_7qUD-lFM:75": {
+  "fits": false,
+  "reason": "The transcript does not contain a first\u2011person story about being laid off or fired; it focuses on education choices and personal learning habits."
+ },
+ "Xv_7qUD-lFM:300": {
+  "fits": false,
+  "reason": "The transcript does not contain a first\u2011person story about being laid off or losing a job; it is general advice about business processes."
+ },
+ "Xv_7qUD-lFM:450": {
+  "fits": false,
+  "reason": "The speaker is discussing accounting concepts and advice, not describing a personal layoff experience."
+ },
+ "V6mZJRb9MZY:3555": {
+  "fits": false,
+  "reason": "The excerpt contains no first\u2011person account of losing a job or being laid off; it discusses general failure and values without a specific layoff story.",
+  "similarity": 0.863,
+  "found_by": "losing my job made me question my worth"
+ },
+ "5rOHOGA4oME:1545": {
+  "fits": false,
+  "reason": "The speaker talks about general school anxiety and not fitting in, but does not describe a personal exam failure or academic setback.",
+  "similarity": 0.857,
+  "found_by": "I dropped out because I was failing my classes"
+ },
+ "SUot-AQ2cp8:465": {
+  "fits": false,
+  "reason": "The speaker describes feelings of emptiness, loneliness, and personal struggles with alcohol and purpose, but does not recount a layoff or job loss.",
+  "similarity": 0.856,
+  "found_by": "losing my job made me question my worth"
+ },
+ "SUot-AQ2cp8:255": {
+  "fits": false,
+  "reason": "The speaker describes losing a passport and personal addiction issues, not a layoff or job loss scenario.",
+  "similarity": 0.855,
+  "found_by": "losing my job made me question my worth"
+ },
+ "SUot-AQ2cp8:15": {
+  "fits": false,
+  "reason": "The speaker mentions losing a home, country, and family, but does not describe a personal job layoff or job loss scenario.",
+  "similarity": 0.852,
+  "found_by": "losing my job made me question my worth"
+ },
+ "WA-QdS_ncXM:4545": {
+  "fits": false,
+  "reason": "The transcript contains no first\u2011person account of the speaker failing exams or academic setbacks; it only mentions others' experiences and general advice.",
+  "similarity": 0.846,
+  "found_by": "I dropped out because I was failing my classes"
+ },
+ "V6mZJRb9MZY:675": {
+  "fits": false,
+  "reason": "The excerpt contains general reflections and motivational statements but no first\u2011person account of being cut from a team or squad.",
+  "similarity": 0.846,
+  "found_by": "I got cut from the squad and felt like a failure"
+ },
+ "WA-QdS_ncXM:2715": {
+  "fits": false,
+  "reason": "The excerpt does not contain a first\u2011person account of an exam setback or failure; it mainly discusses relationships and vague references to assignments without describing a personal negative outcome or coping.",
+  "similarity": 0.845,
+  "found_by": "I dropped out because I was failing my classes"
+ },
+ "V6mZJRb9MZY:2775": {
+  "fits": false,
+  "reason": "The speaker describes a back injury and leaving the military, not a layoff or job loss scenario.",
+  "similarity": 0.845,
+  "found_by": "losing my job made me question my worth"
+ },
+ "WA-QdS_ncXM:1065": {
+  "fits": false,
+  "reason": "The speaker describes study habits and general advice about exam preparation, not a personal experience of failing an exam or feeling inadequate.",
+  "similarity": 0.844,
+  "found_by": "I failed my exams and felt stupid"
+ },
+ "V6mZJRb9MZY:855": {
+  "fits": false,
+  "reason": "The speaker recounts being selected as a linesman, not being cut from a team, so it does not match the 'team' cut scenario.",
+  "similarity": 0.842,
+  "found_by": "I got cut from the squad and felt like a failure"
+ },
+ "WA-QdS_ncXM:765": {
+  "fits": false,
+  "reason": "The excerpt does not contain a first\u2011person story of being cut from a team or similar setback; it is general advice and reflection without a specific personal team rejection.",
+  "similarity": 0.831,
+  "found_by": "I got cut from the squad and felt like a failure"
+ },
+ "WA-QdS_ncXM:2505": {
+  "fits": false,
+  "reason": "The excerpt contains no first\u2011person account of being cut from a team or similar setback; it discusses relationships and university life generally.",
+  "similarity": 0.824,
+  "found_by": "I didn't make the team and was devastated"
+ },
+ "pyCX5Y9wia0:1185": {
+  "fits": false,
+  "reason": "The speaker describes military, pregnancy, divorce, and personal growth, but no story of being cut from a team or squad.",
+  "similarity": 0.842,
+  "found_by": "I got cut from the squad and felt like a failure"
+ },
+ "5rOHOGA4oME:1305": {
+  "fits": false,
+  "reason": "The excerpt is about feeling out of place and personal habits, not a first\u2011person story of being cut from a team or not selected.",
+  "similarity": 0.84,
+  "found_by": "I didn't make the team and was devastated"
+ },
+ "V6mZJRb9MZY:855:j2": {
+  "fits": true,
+  "scenario": "team",
+  "start": 902,
+  "end": 922,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Bear Grylls",
+  "challenge": "He was excited to be selected for his school football team but only as a linesman, feeling embarrassed and overlooked",
+  "how_they_coped": "He embraced the small role, used it as a step to build resilience and kept giving his best",
+  "summary": "Grylls recalls being picked as a linesman for the fourth\u2011eleven football team, feeling embarrassed that he wasn\u2019t a player. He frames the experience as a tiny step that helped him develop a resilience muscle by persisting despite not being noticed.",
+  "themes": [
+   "rejection",
+   "failure/setbacks",
+   "comparison / imposter feelings"
+  ],
+  "thinking_traps": [
+   "labeling",
+   "personalizing"
+  ],
+  "reason": "First\u2011person account of a lesser role on a team that fits the 'team' card and shows coping through resilience",
+  "similarity": 0.842,
+  "found_by": "I got cut from the squad and felt like a failure"
+ },
+ "WA-QdS_ncXM:765:j2": {
+  "fits": false,
+  "reason": "The transcript contains general advice and reflections, but no first-person story of being excluded or cut from a team.",
+  "similarity": 0.831,
+  "found_by": "I got cut from the squad and felt like a failure"
+ },
+ "V6mZJRb9MZY:675:j2": {
+  "fits": false,
+  "reason": "The speaker discusses general resilience and selection processes but does not describe a personal experience of being cut from a team or given a lesser role, which is required for the 'team' scenario.",
+  "similarity": 0.846,
+  "found_by": "I got cut from the squad and felt like a failure"
+ },
+ "WA-QdS_ncXM:2505:j2": {
+  "fits": false,
+  "reason": "The excerpt contains general advice about relationships and university life, not a first\u2011person account of a personal setback related to a team situation.",
+  "similarity": 0.824,
+  "found_by": "I didn't make the team and was devastated"
+ },
+ "tKIFHQShPnA:3285:j2": {
+  "fits": false,
+  "reason": "The speaker discusses imposter syndrome and performance anxiety, not a setback involving team selection or role.",
+  "similarity": 0.844,
+  "found_by": "I got cut from the squad and felt like a failure"
+ },
+ "pyCX5Y9wia0:1185:j2": {
+  "fits": false,
+  "reason": "The speaker describes being discharged from the army due to pregnancy and personal life events, which does not match the 'team' scenario of not being selected or given a lesser role.",
+  "similarity": 0.842,
+  "found_by": "I got cut from the squad and felt like a failure"
+ },
+ "481aTyNjJwM:405:j2": {
+  "fits": true,
+  "scenario": "layoff",
+  "start": 466,
+  "end": 548,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Tech professional reflecting after layoff",
+  "challenge": "Was laid off after 18 years in tech, facing financial anxiety and uncertainty about next steps",
+  "how_they_coped": "Paused the immediate job search to reflect on interests and explore new possibilities beyond tech",
+  "summary": "After being laid off, the speaker feels anxious about household expenses and fears repeating the same cycle at a new company. Instead of rushing into another job, they take time to consider other interests like history and volunteering, opening up new possibilities for their future.",
+  "themes": [
+   "career uncertainty / job loss",
+   "failure/setbacks",
+   "rejection"
+  ],
+  "thinking_traps": [
+   "catastrophizing",
+   "fortune telling"
+  ],
+  "reason": "The speaker describes a personal layoff, its emotional impact, and how they are coping by pausing and exploring new interests, matching the layoff card.",
+  "similarity": 0.902,
+  "found_by": "I was laid off and didn't know what to do next"
+ },
+ "481aTyNjJwM:0:j2": {
+  "fits": true,
+  "scenario": "layoff",
+  "start": 1,
+  "end": 147,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Tech professional reflecting on his layoff after 18 years",
+  "challenge": "He was laid off from his tech job after 18 years of experience",
+  "how_they_coped": "He felt a calm acceptance, made a mental note of next steps, and packed his belongings",
+  "summary": "After 18 years in tech, he was laid off due to restructuring and felt a surprising sense of relief. He describes the calm, business-like termination process and notes he is already thinking about what comes next.",
+  "themes": [
+   "career uncertainty / job loss",
+   "rejection",
+   "failure/setbacks"
+  ],
+  "thinking_traps": [
+   "emotional reasoning",
+   "fortune telling"
+  ],
+  "reason": "First\u2011person account of being laid off with emotional reaction and coping plan, matching the layoff card",
+  "similarity": 0.892,
+  "found_by": "I was laid off and didn't know what to do next"
+ },
+ "Xv_7qUD-lFM:135:j2": {
+  "fits": true,
+  "scenario": "layoff",
+  "start": 235,
+  "end": 282,
+  "score": 5,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Mark Cuban recounting his experience",
+  "challenge": "He was fired from his job at a business software company after about nine months",
+  "how_they_coped": "He started his own company, Micro Solutions, and built it from his apartment",
+  "summary": "Cuban explains that after being fired from a business software role, he leveraged his knowledge of tech and sales to launch Micro Solutions, working from his apartment and growing the business through learning and referrals.",
+  "themes": [
+   "career uncertainty / job loss",
+   "rejection",
+   "failure/setbacks"
+  ],
+  "thinking_traps": [
+   "overgeneralizing",
+   "catastrophizing"
+  ],
+  "reason": "First-person account of being fired and then creating his own company, directly matching the layoff scenario",
+  "similarity": 0.867,
+  "found_by": "I got fired from my job and felt like a failure"
+ },
+ "V6mZJRb9MZY:3555:j2": {
+  "fits": false,
+  "reason": "The excerpt contains no personal story of losing a job or being laid off; it discusses general failure and values without a layoff scenario.",
+  "similarity": 0.863,
+  "found_by": "losing my job made me question my worth"
+ },
+ "SUot-AQ2cp8:465:j2": {
+  "fits": false,
+  "reason": "The speaker describes feelings of emptiness, imposter syndrome, and alcohol recovery, but no personal job loss or layoff scenario.",
+  "similarity": 0.856,
+  "found_by": "losing my job made me question my worth"
+ },
+ "SUot-AQ2cp8:255:j2": {
+  "fits": false,
+  "reason": "The speaker describes losing a passport and personal addiction issues, not a job loss or layoff scenario.",
+  "similarity": 0.855,
+  "found_by": "losing my job made me question my worth"
+ },
+ "SUot-AQ2cp8:0:j2": {
+  "fits": true,
+  "scenario": "peers",
+  "start": 0,
+  "end": 149,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Speaker reflecting on his career and personal insecurities",
+  "challenge": "He feels chronic imposter syndrome and a sense of not being good enough, leading to self\u2011critical thoughts",
+  "how_they_coped": "He learned to acknowledge the feeling, practice self\u2011compassion, and use therapy and work to manage it",
+  "summary": "The speaker describes how imposter syndrome has driven his perfectionism and self\u2011criticism, causing him to constantly question his work. He notes a turning point where he began to let go of the need for constant improvement and sought help through therapy and work, feeling more at peace now.",
+  "themes": [
+   "comparison / imposter feelings",
+   "career uncertainty / job loss",
+   "failure/setbacks"
+  ],
+  "thinking_traps": [
+   "overgeneralizing",
+   "personalizing"
+  ],
+  "reason": "First\u2011person account of imposter feelings and self\u2011comparison that matches the peers scenario.",
+  "similarity": 0.882,
+  "found_by": "I felt like an imposter who didn't belong there"
+ },
+ "6lXopPeqiBM:0:j2": {
+  "fits": false,
+  "reason": "The excerpt is general advice about imposter syndrome and does not include a first\u2011person account of a personal setback.",
+  "similarity": 0.859,
+  "found_by": "I felt like an imposter who didn't belong there"
+ },
+ "6lXopPeqiBM:135:j2": {
+  "fits": true,
+  "scenario": "peers",
+  "start": 175,
+  "end": 210,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Jordan Peterson speaking on imposter syndrome",
+  "challenge": "He feels like an imposter, doubting his worth despite achievements",
+  "how_they_coped": "He frames it as a normal adaptation process and reminds himself that asking questions shows competence",
+  "summary": "Peterson notes that many people, including himself, experience imposter syndrome, feeling unworthy of their achievements. He describes \"imposter adaptation\" as a tendency to keep doubting oneself even after evidence of competence, and suggests recognizing this pattern can help reduce its impact.",
+  "themes": [
+   "comparison / imposter feelings",
+   "career uncertainty / job loss",
+   "failure/setbacks"
+  ],
+  "thinking_traps": [
+   "labeling",
+   "catastrophizing"
+  ],
+  "reason": "First\u2011person account of imposter feelings and comparison to others, matching the peers scenario.",
+  "similarity": 0.859,
+  "found_by": "I felt like an imposter who didn't belong there"
+ },
+ "vuuZIn_RXbM:135:j2": {
+  "fits": false,
+  "reason": "The speaker discusses imposter syndrome and general concepts without describing a personal setback involving peers or feeling behind others.",
+  "similarity": 0.837,
+  "found_by": "I compared myself to others and felt like a fraud"
+ },
+ "V6mZJRb9MZY:435:j2": {
+  "fits": true,
+  "scenario": "peers",
+  "start": 480,
+  "end": 582,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Bear Grylls discussing his feelings of imposter syndrome",
+  "challenge": "He feels like an imposter compared to more skilled peers despite external success",
+  "how_they_coped": "He reframes the goal to doing his best rather than being the best",
+  "summary": "Bear acknowledges feeling imposter syndrome when surrounded by more talented climbers and adventurers, noting a gap between his public image and internal confidence. He shifts his focus to doing his best rather than trying to be the best, emphasizing teamwork and personal growth.",
+  "themes": [
+   "comparison / imposter feelings",
+   "career uncertainty / job loss",
+   "failure/setbacks"
+  ],
+  "thinking_traps": [
+   "comparing and despairing",
+   "personalizing"
+  ],
+  "reason": "He describes personal feelings of inadequacy among high\u2011performing peers and how he reframes his mindset, fitting the peers card.",
+  "similarity": 0.872,
+  "found_by": "I felt like an imposter who didn't belong there"
+ },
+ "5rOHOGA4oME:855:j2": {
+  "fits": true,
+  "scenario": "peers",
+  "start": 856,
+  "end": 1004,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Male model reflecting on his career and insecurities",
+  "challenge": "He feels like an imposter, constantly comparing himself to smarter, more awarded people and worries he\u2019ll be found out",
+  "how_they_coped": "He acknowledges his inner critic, chooses to keep pushing, and focuses on encouraging others rather than dwelling on self\u2011doubt",
+  "summary": "He talks about learning more from failure, the fear of being exposed as a fraud, and how he beats himself up by comparing himself to others. He notes that many try to bring him down, but he decides to ignore the negative voice and support others instead.",
+  "themes": [
+   "comparison / imposter feelings",
+   "failure/setbacks",
+   "career uncertainty / job loss"
+  ],
+  "thinking_traps": [
+   "overgeneralizing",
+   "personalizing"
+  ],
+  "reason": "First\u2011person description of imposter feelings and comparison to peers, matching the 'peers' card.",
+  "similarity": 0.857,
+  "found_by": "I felt like an imposter who didn't belong there"
+ },
+ "thwpE6xN0dE:225:j2": {
+  "fits": false,
+  "reason": "The speaker discusses accent and language learning, not a presentation setback.",
+  "similarity": 0.857,
+  "found_by": "I was terrified of public speaking and messed it up"
+ },
+ "tKIFHQShPnA:3945:j2": {
+  "fits": true,
+  "scenario": "presentation",
+  "start": 3990,
+  "end": 4068,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "James Bay discussing his experience on stage",
+  "challenge": "He felt overwhelmed by negative inner voices and self\u2011criticism while performing on stage",
+  "how_they_coped": "He uses therapy to recognize the voices and learns they won\u2019t disappear completely, practicing presence and perspective",
+  "summary": "James describes feeling like he was drowning in negative thoughts during a performance, noticing a stark contrast between the on\u2011stage confidence and the post\u2011show self\u2011criticism. He explains that therapy has helped him understand these inner voices and accept that they may persist, but he can manage them through awareness and perspective.",
+  "themes": [
+   "failure/setbacks",
+   "career uncertainty / job loss",
+   "comparison / imposter feelings"
+  ],
+  "thinking_traps": [
+   "emotional reasoning",
+   "catastrophizing"
+  ],
+  "reason": "The speaker recounts a personal performance anxiety episode, fitting the presentation scenario and showing coping via therapy.",
+  "similarity": 0.863,
+  "found_by": "I froze on stage and was so embarrassed"
+ },
+ "thwpE6xN0dE:15:j2": {
+  "fits": false,
+  "reason": "The transcript describes childhood language barrier and social isolation, not a presentation setback.",
+  "similarity": 0.871,
+  "found_by": "I was terrified of public speaking and messed it up"
+ },
+ "5rOHOGA4oME:1725:j2": {
+  "fits": true,
+  "scenario": "presentation",
+  "start": 1777,
+  "end": 1873,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Model discussing his confidence and anxiety about public appearances",
+  "challenge": "He feels anxiety and lack of confidence when asked to appear on camera or red carpet, fearing he isn't naturally good at presenting himself",
+  "how_they_coped": "He pushes his limitations by taking opportunities like acting and attending events to build confidence",
+  "summary": "He talks about his anxiety and perceived lack of confidence when facing public speaking or camera work, noting that despite feeling scared he has taken on acting roles and attended events like the GQ awards, using these experiences to push his limits and grow more confident.",
+  "themes": [
+   "failure/setbacks",
+   "career uncertainty / job loss",
+   "comparison / imposter feelings"
+  ],
+  "thinking_traps": [
+   "emotional reasoning",
+   "should statements"
+  ],
+  "reason": "He describes personal anxiety about presenting himself publicly and how he confronts it, matching the presentation scenario.",
+  "similarity": 0.863,
+  "found_by": "I was terrified of public speaking and messed it up"
+ },
+ "tKIFHQShPnA:3315:j2": {
+  "fits": false,
+  "reason": "The speaker discusses imposter syndrome and anxiety about large performances, but does not describe a specific presentation mistake or freezing while speaking, so it does not fit the 'presentation' scenario.",
+  "similarity": 0.842,
+  "found_by": "I froze on stage and was so embarrassed"
+ },
+ "V6mZJRb9MZY:4005:j2": {
+  "fits": false,
+  "reason": "The excerpt contains general commentary on vulnerability and writing, not a first\u2011person account of a presentation setback.",
+  "similarity": 0.84,
+  "found_by": "I was terrified of public speaking and messed it up"
+ },
+ "NjUoVemlY6A:45:j2": {
+  "fits": true,
+  "scenario": "internship",
+  "start": 89,
+  "end": 120,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Speaker recalling his early job search after B.Sc",
+  "challenge": "He failed in almost 50 interviews because employers demanded experience he didn't have",
+  "how_they_coped": "He decided to later start his own company and hire freshers, turning the rejection into motivation to create opportunities",
+  "summary": "After graduating with a B.Sc, he expected many job offers but was rejected in about 50 interviews due to lack of experience. Frustrated, he resolved to later run his own business and only hire freshers, proving his point by employing thousands.",
+  "themes": [
+   "rejection",
+   "career uncertainty / job loss",
+   "starting over"
+  ],
+  "thinking_traps": [
+   "fortune telling",
+   "catastrophizing"
+  ],
+  "reason": "First\u2011person account of repeated interview rejections (internship/job) and how he reframed the setback",
+  "similarity": 0.85,
+  "found_by": "I got rejected from a job I really wanted"
+ },
+ "0TujxhKppMM:285:j2": {
+  "fits": false,
+  "reason": "The excerpt contains no first\u2011person account of an internship setback; it is a discussion about loneliness and social behavior.",
+  "similarity": 0.834,
+  "found_by": "after the rejection I thought I would never make it"
+ },
+ "5rOHOGA4oME:225:j2": {
+  "fits": false,
+  "reason": "The speaker describes career choices and quitting commercial modeling, not a personal setback of being rejected for an internship or similar application.",
+  "similarity": 0.855,
+  "found_by": "I got rejected from a job I really wanted"
+ },
+ "5rOHOGA4oME:1305:j2": {
+  "fits": false,
+  "reason": "The speaker discusses feeling out of place in the fashion industry and his approach to casting schedules, but does not describe a personal setback of being rejected for an internship or similar application.",
+  "similarity": 0.847,
+  "found_by": "after the rejection I thought I would never make it"
+ },
+ "WA-QdS_ncXM:4455:j2": {
+  "fits": false,
+  "reason": "The speaker is giving advice about doing a summer internship and mentions others' experiences, but does not describe a personal setback related to an internship.",
+  "similarity": 0.839,
+  "found_by": "I got rejected from a job I really wanted"
+ },
+ "BOX-_wW4rp4:105:j2": {
+  "fits": false,
+  "reason": "The transcript contains no first\u2011person story of being rejected for an internship or similar setback; it only describes Google culture and personal career choices.",
+  "similarity": 0.838,
+  "found_by": "I got rejected from a job I really wanted"
+ },
+ "Xv_7qUD-lFM:45:j2": {
+  "fits": false,
+  "reason": "The speaker describes taking advanced classes and challenging himself, but no personal setback related to exams or academic failure is presented.",
+  "similarity": 0.871,
+  "found_by": "I dropped out because I was failing my classes"
+ },
+ "5rOHOGA4oME:1545:j2": {
+  "fits": false,
+  "reason": "The speaker talks about general school anxiety and not fitting in, but does not describe a specific exam failure or academic setback.",
+  "similarity": 0.857,
+  "found_by": "I dropped out because I was failing my classes"
+ },
+ "WA-QdS_ncXM:4545:j2": {
+  "fits": false,
+  "reason": "The excerpt contains no first\u2011person account of an exam\u2011related setback; it mentions a friend\u2019s job search, not the speaker\u2019s own academic failure.",
+  "similarity": 0.846,
+  "found_by": "I dropped out because I was failing my classes"
+ },
+ "rEiP_wYYM9k:0:j2": {
+  "fits": false,
+  "reason": "The speaker discusses systemic issues with exams, not a personal setback experience.",
+  "similarity": 0.831,
+  "found_by": "I failed my exams and felt stupid"
+ },
+ "WA-QdS_ncXM:465:j2": {
+  "fits": false,
+  "reason": "The excerpt does not contain a clear first-person narrative of a personal exam setback or how the speaker coped, making it unsuitable for the exam scenario.",
+  "similarity": 0.839,
+  "found_by": "I dropped out because I was failing my classes"
+ },
+ "tKIFHQShPnA:5685:j2": {
+  "fits": false,
+  "reason": "The speaker does not describe a personal setback related to exams or academic performance; they discuss broader life risk and motivation.",
+  "similarity": 0.838,
+  "found_by": "I dropped out because I was failing my classes"
+ },
+ "WA-QdS_ncXM:3225:j2": {
+  "fits": false,
+  "reason": "The excerpt contains advice about joining clubs and making friends but no personal story of being cut from or given a lesser role on a team.",
+  "similarity": 0.84,
+  "found_by": "I didn't make the team and was devastated"
+ },
+ "SUot-AQ2cp8:195:j2": {
+  "fits": false,
+  "reason": "The speaker describes personal loneliness and a passport loss, not a team selection or role setback.",
+  "similarity": 0.833,
+  "found_by": "I got cut from the squad and felt like a failure"
+ },
+ "tKIFHQShPnA:1035:j2": {
+  "fits": false,
+  "reason": "The excerpt is about parenting and cultural attitudes toward idle time, not a personal setback involving being cut from or given a lesser role on a team.",
+  "similarity": 0.821,
+  "found_by": "I wasn't picked and had to sit on the bench"
+ },
+ "0TujxhKppMM:45:j2": {
+  "fits": false,
+  "reason": "The excerpt contains only general advice and observations about loneliness and group membership, without a first\u2011person account of a personal setback.",
+  "similarity": 0.869,
+  "found_by": "I felt so lonely, I had no friends"
+ },
+ "0TujxhKppMM:225:j2": {
+  "fits": false,
+  "reason": "The excerpt contains advice and observations about loneliness but no first\u2011person account of a personal setback related to feeling ignored or left out.",
+  "similarity": 0.856,
+  "found_by": "I felt so lonely, I had no friends"
+ },
+ "SUot-AQ2cp8:165:j2": {
+  "fits": true,
+  "scenario": "friend",
+  "start": 221,
+  "end": 300,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Editor of Vogue reflecting on his career",
+  "challenge": "He felt intense loneliness despite being surrounded by people, leading to heavy drinking and a lost passport crisis",
+  "how_they_coped": "He called a friend, decided to quit drinking, became sober for years, and moved to New York to change his environment",
+  "summary": "He describes feeling lonely in a crowded room, turning to alcohol and drugs, then losing his passport before a major show. After breaking down, he called a friend, quit drinking, and relocated to start fresh, while his career remained strong.",
+  "themes": [
+   "loneliness",
+   "failure/setbacks",
+   "career uncertainty / job loss"
+  ],
+  "thinking_traps": [
+   "emotional reasoning",
+   "catastrophizing"
+  ],
+  "reason": "Personal story of loneliness and a crisis that led to seeking help from a friend, matching the 'friend' scenario.",
+  "similarity": 0.874,
+  "found_by": "I felt so lonely, I had no friends"
+ },
+ "98tEHRQGN1Q:135:j2": {
+  "fits": false,
+  "reason": "The excerpt is a discussion about friendship concepts and does not contain a first\u2011person account of a personal setback such as feeling ignored or lonely.",
+  "similarity": 0.853,
+  "found_by": "I thought nobody wanted to be my friend"
+ },
+ "98tEHRQGN1Q:15:j2": {
+  "fits": false,
+  "reason": "The excerpt is mostly commentary on friendships and a brief mention of offering support, not a first\u2011person account of the speaker feeling ignored or lonely.",
+  "similarity": 0.847,
+  "found_by": "I thought nobody wanted to be my friend"
+ },
+ "V6mZJRb9MZY:2655:j2": {
+  "fits": false,
+  "reason": "The excerpt discusses general mental\u2011health reflections and the value of friends, but does not describe a personal setback involving feeling ignored or left out by friends.",
+  "similarity": 0.843,
+  "found_by": "my friends stopped talking to me and I felt left out"
+ },
+ "WA-QdS_ncXM:1485:j3": {
+  "fits": true,
+  "scenario": "deadline",
+  "start": 1516,
+  "end": 1545,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Chris Williamson",
+  "challenge": "He procrastinated on an assignment and chose to complete it early by not letting the deadline dictate his schedule",
+  "how_they_coped": "He worked on it when he had capacity, finishing it a month ahead of the due date",
+  "summary": "Chris explains that he ignored the pressure of a looming deadline, choosing instead to work on the assignment when he felt he could, completing it a month early. He argues that deadlines become a focus only if we let them shape our lives, advocating a more flexible approach.",
+  "themes": [
+   "procrastination / self-discipline",
+   "academic pressure"
+  ],
+  "thinking_traps": [
+   "should statements",
+   "emotional reasoning"
+  ],
+  "reason": "First\u2011person account of missing the deadline mindset and coping by early completion, matching the deadline scenario",
+  "similarity": 0.857,
+  "found_by": "I missed the deadline and felt like I couldn't get my life together"
+ },
+ "tKIFHQShPnA:1125:j3": {
+  "fits": false,
+  "reason": "No clear first-person narrative of a specific setback or coping strategy is present in the transcript excerpt.",
+  "similarity": 0.859,
+  "found_by": "I kept procrastinating and felt lazy"
+ },
+ "tKIFHQShPnA:5775:j3": {
+  "fits": false,
+  "reason": "The transcript excerpt does not contain a first-person narrative describing a personal setback or challenge.",
+  "similarity": 0.856,
+  "found_by": "I kept procrastinating and felt lazy"
+ },
+ "481aTyNjJwM:75:j3": {
+  "fits": true,
+  "scenario": "layoff",
+  "start": 78,
+  "end": 198,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Tech employee recalling layoff",
+  "challenge": "Position eliminated due to restructuring",
+  "how_they_coped": "Accepted calmly, packed up, and moved on",
+  "summary": "The speaker describes being informed of a termination due to restructuring, calmly accepting the news, packing up belongings, and leaving the office. He reflects on the emotional weight of ending 18 years in the industry and the practical steps he took to move forward.",
+  "themes": [
+   "career uncertainty / job loss"
+  ],
+  "thinking_traps": [],
+  "reason": "First-person account of a layoff with clear coping steps",
+  "similarity": 0.868,
+  "found_by": "I had no discipline and kept putting things off"
+ },
+ "WA-QdS_ncXM:1365:j3": {
+  "fits": true,
+  "scenario": "deadline",
+  "start": 1366,
+  "end": 1514,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Chris Williamson",
+  "challenge": "He had to finish a 9,000\u2011word dissertation 36 hours before the deadline and struggled to get it bound on time.",
+  "how_they_coped": "He pushed through caffeine, walked to town to bind it, and later reflected on better planning and avoiding last\u2011minute stress.",
+  "summary": "Chris recounts rushing to finish his dissertation just 36 hours before the deadline, staying up on Red\u202fBull, and walking to bind it because he didn\u2019t trust himself to drive. He later reflects that he should have planned earlier and that the experience taught him to avoid last\u2011minute pressure.",
+  "themes": [
+   "career uncertainty / job loss",
+   "failure/setbacks",
+   "procrastination / self-discipline"
+  ],
+  "thinking_traps": [
+   "catastrophizing",
+   "overgeneralizing"
+  ],
+  "reason": "The transcript contains a clear first\u2011person account of a deadline\u2011related setback and the coping strategy.",
+  "similarity": 0.844,
+  "found_by": "I missed the deadline and felt like I couldn't get my life together"
+ },
+ "SUot-AQ2cp8:645:j3": {
+  "fits": false,
+  "reason": "The transcript excerpt does not contain a first-person narrative describing a personal setback or how the speaker coped with it.",
+  "similarity": 0.845,
+  "found_by": "I had no discipline and kept putting things off"
+ },
+ "y49evTLXT8Y:1155:j3": {
+  "fits": true,
+  "scenario": "layoff",
+  "start": 1185,
+  "end": 1267,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "individual reflecting on recent layoff",
+  "challenge": "She was laid off and struggled with self-doubt and emotional distress",
+  "how_they_coped": "She acknowledged her feelings, separated her identity from the job loss, and focused on updating her job\u2011search skills",
+  "summary": "The speaker describes being laid off, crying and questioning her abilities. She then reflects on separating her identity from the job loss and updating her skills to adapt to changing hiring practices.",
+  "themes": [
+   "career uncertainty / job loss",
+   "failure/setbacks",
+   "comparison / imposter feelings"
+  ],
+  "thinking_traps": [
+   "overgeneralizing",
+   "catastrophizing"
+  ],
+  "reason": "The transcript contains a first\u2011person account of a layoff and the emotional and practical coping steps taken.",
+  "similarity": 0.875,
+  "found_by": "I didn't feel like I belonged in that job"
+ },
+ "y49evTLXT8Y:225:j3": {
+  "fits": true,
+  "scenario": "layoff",
+  "start": 273,
+  "end": 371,
+  "score": 3,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Interviewee describing job loss",
+  "challenge": "His federal contract ended abruptly, leaving him without a job",
+  "how_they_coped": "He relies on a supportive spouse to cover family needs",
+  "summary": "The interviewee recounts being furloughed when his federal contract ended unexpectedly, describing the stress and abruptness of the loss. He notes that he had been traveling extensively and had a promising temp\u2011to\u2011perm path that never materialized. He mentions having a supportive spouse who helps cover family responsibilities.",
+  "themes": [
+   "career uncertainty / job loss"
+  ],
+  "thinking_traps": [],
+  "reason": "The speaker narrates a personal job loss and its emotional impact.",
+  "similarity": 0.848,
+  "found_by": "I didn't feel like I belonged in that job"
+ },
+ "Xv_7qUD-lFM:75:j3": {
+  "fits": false,
+  "reason": "The transcript contains no first-person narrative of a specific setback such as a layoff, rejection, or failure; it mainly discusses the speaker\u2019s mindset and educational choices.",
+  "similarity": 0.864,
+  "found_by": "everyone in the room seemed smarter than me"
+ },
+ "NjUoVemlY6A:45:j3": {
+  "fits": true,
+  "scenario": "internship",
+  "start": 89,
+  "end": 120,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Dr. Velumani speaking about his own job interview experiences",
+  "challenge": "He was rejected in almost 50 job interviews after finishing his B.Sc.",
+  "how_they_coped": "He decided to start his own company and hire freshers instead of experienced candidates, turning rejection into a business strategy.",
+  "summary": "The speaker recounts being rejected in nearly 50 job interviews after completing his B.Sc., feeling frustrated by the repeated question about experience. He then decided to start his own company, choosing to hire freshers and avoid hiring experienced staff, turning the setback into a new opportunity.",
+  "themes": [
+   "rejection",
+   "career uncertainty / job loss"
+  ],
+  "thinking_traps": [
+   "overgeneralizing",
+   "catastrophizing"
+  ],
+  "reason": "The transcript contains a first-person account of repeated interview rejections and the speaker\u2019s coping strategy.",
+  "similarity": 0.856,
+  "found_by": "I didn't feel like I belonged in that job"
+ },
+ "98tEHRQGN1Q:465:j3": {
+  "fits": false,
+  "reason": "The transcript contains only Simon Sinek discussing others\u2019 experiences and offering advice; it does not include a first-person narrative of a personal setback.",
+  "similarity": 0.854,
+  "found_by": "everyone in the room seemed smarter than me"
+ },
+ "6lXopPeqiBM:75:j3": {
+  "fits": false,
+  "reason": "The transcript contains general discussion and advice about imposter syndrome, not a specific first-person narrative of a personal setback.",
+  "similarity": 0.831,
+  "found_by": "everyone in the room seemed smarter than me"
+ },
+ "tKIFHQShPnA:315:j3": {
+  "fits": false,
+  "reason": "The transcript describes parental expectations and early work, but does not recount a personal setback such as a loss, rejection, or failure that the speaker experienced.",
+  "similarity": 0.865,
+  "found_by": "my family wanted me to have a different career"
+ },
+ "tKIFHQShPnA:195:j3": {
+  "fits": false,
+  "reason": "The transcript excerpt provides background on the speaker\u2019s family dynamics but does not describe a specific setback or personal experience that fits any of the scenario cards.",
+  "similarity": 0.835,
+  "found_by": "my parents were disappointed in my choices"
+ },
+ "V6mZJRb9MZY:2865:j3": {
+  "fits": true,
+  "scenario": "family",
+  "start": 2865,
+  "end": 3014,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Bear Grylls speaking about his family",
+  "challenge": "Both of his parents died within weeks of each other when he was in his mid\u201120s, forcing him to care for his mother and cope with the loss",
+  "how_they_coped": "He and his partner grew closer, building trust and vulnerability, and he drew on his father's lessons of resilience and kindness to keep going",
+  "summary": "Bear Grylls recounts the sudden loss of both parents in his early twenties, the pain and responsibility that followed, and how the experience ultimately tightened his relationship with his partner and reinforced his belief in resilience and kindness. He reflects on the lasting impact of that loss on his life and family dynamics.",
+  "themes": [
+   "family expectations",
+   "loss",
+   "resilience"
+  ],
+  "thinking_traps": [],
+  "reason": "First\u2011person narrative of a personal family loss that fits the family scenario",
+  "similarity": 0.829,
+  "found_by": "my parents were disappointed in my choices"
+ },
+ "MkeaYh4uIE0:555:j3": {
+  "fits": true,
+  "scenario": "layoff",
+  "start": 556,
+  "end": 701,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Chetan Mahajan",
+  "challenge": "He lost his consulting job and moved to a remote village with no income, facing a sudden career setback.",
+  "how_they_coped": "He embraced the situation by exploring his passions, creating bike tours, teaching, blogging, and eventually launching a writing retreat in the mountains.",
+  "summary": "Chetan Mahajan describes how he lost his consulting work and moved to a remote village with his family, facing a sudden lack of income. He reflected on the societal definition of success, felt disconnected, and then turned the setback into an opportunity to pursue his passions and create a new venture.",
+  "themes": [
+   "career uncertainty / job loss",
+   "starting over",
+   "comparison / imposter feelings"
+  ],
+  "thinking_traps": [
+   "overgeneralizing",
+   "catastrophizing"
+  ],
+  "reason": "The speaker recounts a personal layoff and how he coped by redefining success and creating new opportunities.",
+  "similarity": 0.887,
+  "found_by": "my family wanted me to have a different career"
+ },
+ "MkeaYh4uIE0:435:j3": {
+  "fits": true,
+  "scenario": "layoff",
+  "start": 436,
+  "end": 579,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Entrepreneur recalling his first job",
+  "challenge": "He was laid off again after a successful career at Tata Group",
+  "how_they_coped": "He wrote a book about his experience, rejoined the corporate world with a new brand, and discovered a passion for writing",
+  "summary": "The speaker shares his experience of being laid off after a long tenure at Tata Group, reflecting on how the setback forced him to reevaluate his priorities, especially family, and ultimately led him to write a book and pursue a new career path. He frames the layoff as an opportunity for growth and self\u2011discovery.",
+  "themes": [
+   "career uncertainty / job loss",
+   "family expectations",
+   "starting over"
+  ],
+  "thinking_traps": [
+   "overgeneralizing"
+  ],
+  "reason": "The transcript contains a first\u2011person narrative of a layoff and personal coping strategies.",
+  "similarity": 0.884,
+  "found_by": "my family wanted me to have a different career"
+ },
+ "pyCX5Y9wia0:1185:j3": {
+  "fits": true,
+  "scenario": "family",
+  "start": 1185,
+  "end": 1333,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Amish woman recounting her life experiences",
+  "challenge": "She was discharged from the army and later divorced due to family and military obligations",
+  "how_they_coped": "She pursued education, moved abroad, and reflected on her values",
+  "summary": "The speaker shares her personal journey of being discharged from the army after becoming pregnant, navigating a marriage that ended while living overseas, and ultimately reflecting on her values and family expectations. She discusses how these experiences shaped her identity and coping strategies.",
+  "themes": [
+   "family expectations",
+   "career uncertainty / job loss",
+   "starting over"
+  ],
+  "thinking_traps": [
+   "overgeneralizing",
+   "catastrophizing"
+  ],
+  "reason": "The transcript contains a first\u2011person narrative of personal setbacks related to family and military obligations, fitting the family scenario.",
+  "similarity": 0.86,
+  "found_by": "my family wanted me to have a different career"
+ },
+ "vuuZIn_RXbM:375:j3": {
+  "fits": false,
+  "reason": "The transcript contains no personal narrative of a setback; it is a generic discussion of decision-making and investor mindset.",
+  "similarity": 0.835,
+  "found_by": "investors rejected my idea again and again"
+ },
+ "0iBxWzmZG-M:0:j3": {
+  "fits": true,
+  "scenario": "pitch",
+  "start": 0,
+  "end": 148,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Airbnb CEO Brian Chesky",
+  "challenge": "His Airbnb pitch was rejected by an investor in 2008",
+  "how_they_coped": "He reflected on the rejection as a learning experience and emphasized perseverance",
+  "summary": "Brian Chesky recounts receiving a rejection letter from an investor when Airbnb was seeking $150,000. He explains the investor\u2019s reasoning about market size and uses the setback to illustrate the broader challenges and resilience required in entrepreneurship.",
+  "themes": [
+   "rejection",
+   "career uncertainty / job loss",
+   "starting over"
+  ],
+  "thinking_traps": [
+   "catastrophizing"
+  ],
+  "reason": "First\u2011person account of a pitch rejection with reflection on coping.",
+  "similarity": 0.868,
+  "found_by": "investors rejected my idea again and again"
+ },
+ "vuuZIn_RXbM:255:j3": {
+  "fits": false,
+  "reason": "The transcript excerpt contains no personal narrative of a setback; it is a general discussion about risk and opportunity.",
+  "similarity": 0.838,
+  "found_by": "investors rejected my idea again and again"
+ },
+ "0iBxWzmZG-M:135:j3": {
+  "fits": false,
+  "reason": "The transcript excerpt contains only motivational speech and general advice, with no first-person narrative of a personal setback or experience.",
+  "similarity": 0.849,
+  "found_by": "everyone said no to my business idea"
+ },
+ "5rOHOGA4oME:495:j3": {
+  "fits": false,
+  "reason": "The transcript excerpt does not contain a first-person narrative describing a personal setback or challenge; it mainly discusses business collaborations and success stories.",
+  "similarity": 0.827,
+  "found_by": "investors rejected my idea again and again"
+ },
+ "5rOHOGA4oME:195:j3": {
+  "fits": false,
+  "reason": "The transcript excerpt does not contain a first\u2011person narrative of a specific setback such as a pitch rejection; it mainly describes career choices and agency interactions.",
+  "similarity": 0.843,
+  "found_by": "everyone said no to my business idea"
+ },
+ "V6mZJRb9MZY:3555:j3": {
+  "fits": false,
+  "reason": "The transcript excerpt contains general reflections and advice but does not include a first-person narrative of a specific setback or how the speaker coped with it.",
+  "similarity": 0.871,
+  "found_by": "my boss told me my work wasn't good enough"
+ },
+ "MkeaYh4uIE0:0:j3": {
+  "fits": true,
+  "scenario": "layoff",
+  "start": 50,
+  "end": 145,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Speaker is a former employee who has been laid off twice",
+  "challenge": "He was laid off from his job",
+  "how_they_coped": "He quickly dusted off his resume, polished it, posted it on LinkedIn, and reached out to former bosses, colleagues, and friends",
+  "summary": "The speaker shares that he has been laid off twice and describes the emotional rollercoaster\u2014shame, victimhood, and anxiety about the future. He copes by promptly updating his resume, posting it online, and networking with former contacts.",
+  "themes": [
+   "career uncertainty / job loss",
+   "failure/setbacks"
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking",
+   "labeling",
+   "catastrophizing"
+  ],
+  "reason": "The speaker recounts a personal layoff experience and how he dealt with it.",
+  "similarity": 0.846,
+  "found_by": "my boss told me my work wasn't good enough"
+ },
+ "5rOHOGA4oME:855:j3": {
+  "fits": false,
+  "reason": "The transcript contains general reflections on self\u2011criticism and imposter syndrome but does not describe a specific personal setback such as a layoff, rejection, or failure that the speaker experienced.",
+  "similarity": 0.866,
+  "found_by": "the feedback hurt and I thought I was bad at my job"
+ },
+ "5rOHOGA4oME:1005:j3": {
+  "fits": false,
+  "reason": "The transcript does not contain a clear first\u2011person narrative of a specific setback that the speaker experienced; it mainly discusses general criticism and industry perceptions.",
+  "similarity": 0.865,
+  "found_by": "I got harsh criticism and took it personally"
+ },
+ "MkeaYh4uIE0:465:j3": {
+  "fits": true,
+  "scenario": "layoff",
+  "start": 530,
+  "end": 612,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Chetan Mahajan",
+  "challenge": "He was laid off again after an eight\u2011year successful career at Tata.",
+  "how_they_coped": "He moved his family to a small village, left the city job market, and began a new, more fulfilling way of life.",
+  "summary": "Chetan Mahajan recounts being laid off after a long tenure at Tata, feeling disconnected from his work and society\u2019s definition of success. He decided to leave the city, move his family to a village, and start over, turning the setback into an opportunity for personal fulfillment.",
+  "themes": [
+   "career uncertainty / job loss",
+   "starting over"
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking",
+   "catastrophizing"
+  ],
+  "reason": "The transcript contains a first\u2011person narrative of a layoff and the speaker\u2019s coping strategy.",
+  "similarity": 0.86,
+  "found_by": "my boss told me my work wasn't good enough"
+ },
+ "y49evTLXT8Y:465:j3": {
+  "fits": true,
+  "scenario": "layoff",
+  "start": 516,
+  "end": 595,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Adrienne Burch",
+  "challenge": "She lost her Department of Agriculture job and faced repeated rejections while job hunting.",
+  "how_they_coped": null,
+  "summary": "Adrienne Burch recounts losing her job at the Department of Agriculture, feeling devastated and unprepared, and then struggling to find new work after receiving multiple rejections. She expresses feelings of inadequacy and frustration as she applies to many positions without success.",
+  "themes": [
+   "career uncertainty / job loss",
+   "failure/setbacks",
+   "comparison / imposter feelings"
+  ],
+  "thinking_traps": [
+   "catastrophizing",
+   "labeling"
+  ],
+  "reason": "The transcript contains a first\u2011person account of a job loss and the emotional fallout, fitting the layoff scenario.",
+  "similarity": 0.857,
+  "found_by": "my boss told me my work wasn't good enough"
+ },
+ "0TujxhKppMM:255:j3": {
+  "fits": false,
+  "reason": "The transcript contains only general discussion and advice about loneliness, not a first-person narrative of a personal setback.",
+  "similarity": 0.861,
+  "found_by": "I spent evenings alone and wondered what was wrong with me"
+ },
+ "SUot-AQ2cp8:165:j3": {
+  "fits": true,
+  "scenario": "lonely",
+  "start": 165,
+  "end": 313,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [
+   "drug use",
+   "alcohol"
+  ],
+  "speaker_context": "Editor of Vogue",
+  "challenge": "He felt lonely despite being surrounded by people and lost his passport during a trip to Italy",
+  "how_they_coped": "He became sober, moved from London to New York, and continued his career",
+  "summary": "The speaker describes feeling isolated even in a crowded industry, leading to heavy drinking and a lost passport. He eventually quit drinking, moved away, and maintained his career success.",
+  "themes": [
+   "loneliness"
+  ],
+  "thinking_traps": [
+   "emotional reasoning"
+  ],
+  "reason": "The transcript contains a first\u2011person narrative of loneliness and a personal setback (lost passport) with coping actions.",
+  "similarity": 0.864,
+  "found_by": "I was lonely and didn't have anyone to talk to"
+ },
+ "98tEHRQGN1Q:0:j3": {
+  "fits": false,
+  "reason": "The transcript contains only general commentary about loneliness and friendships, not a first-person narrative of a personal setback.",
+  "similarity": 0.837,
+  "found_by": "I was lonely and didn't have anyone to talk to"
+ },
+ "0TujxhKppMM:15:j3": {
+  "fits": false,
+  "reason": "The transcript contains only general discussion and research findings about loneliness, with no first-person narrative of a personal setback.",
+  "similarity": 0.849,
+  "found_by": "I was lonely and didn't have anyone to talk to"
+ },
+ "thwpE6xN0dE:15:j3": {
+  "fits": true,
+  "scenario": "lonely",
+  "start": 68,
+  "end": 134,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Vinh Giang speaking about his childhood experience",
+  "challenge": "He was isolated and bullied at school because he didn't understand the language, leading him to eat alone in the toilet.",
+  "how_they_coped": "He eventually found a friend, Lucas, who helped him feel less alone.",
+  "summary": "Vinh recounts being a non\u2011English speaking child in primary school, feeling invisible and mocked by classmates. He hid in the toilet to avoid being seen and felt discouraged, but later met a friend who helped him cope with the loneliness.",
+  "themes": [
+   "loneliness",
+   "rejection",
+   "comparison / imposter feelings"
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking",
+   "catastrophizing"
+  ],
+  "reason": "The speaker describes a personal, childhood setback of isolation and bullying, fitting the lonely scenario.",
+  "similarity": 0.856,
+  "found_by": "I was lonely and didn't have anyone to talk to"
+ },
+ "SUot-AQ2cp8:285:j3": {
+  "fits": true,
+  "scenario": "lonely",
+  "start": 285,
+  "end": 434,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Editor of Vogue speaking about personal life",
+  "challenge": "He struggled with addiction and loneliness, moving from London to New York to escape people and feeling isolated",
+  "how_they_coped": "He became sober, moved away, and sought spirituality to cope with loneliness",
+  "summary": "The speaker recounts breaking down over drinking, becoming sober for 14 years, moving from London to New York to escape people, and dealing with deep loneliness and insecurities. He reflects on how high achievers often feel isolated when lacking a partner or family, and how he sought spirituality to manage these feelings.",
+  "themes": [
+   "loneliness",
+   "career uncertainty / job loss",
+   "starting over"
+  ],
+  "thinking_traps": [
+   "catastrophizing",
+   "emotional reasoning"
+  ],
+  "reason": "First\u2011person account of personal setbacks and coping strategies",
+  "similarity": 0.848,
+  "found_by": "I spent evenings alone and wondered what was wrong with me"
+ },
+ "WA-QdS_ncXM:2715:j3": {
+  "fits": true,
+  "scenario": "breakup",
+  "start": 2759,
+  "end": 2810,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Chris Williamson",
+  "challenge": "His girlfriend broke up with him before he started university",
+  "how_they_coped": "He accepted the breakup quickly and moved on, focusing on university life",
+  "summary": "Chris recounts that his girlfriend ended their relationship just before he began university. He describes feeling upset initially but then moving past it within a week, using the experience as a lesson about perspective and resilience.",
+  "themes": [
+   "breakups",
+   "career uncertainty / job loss",
+   "starting over"
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking",
+   "catastrophizing"
+  ],
+  "reason": "The transcript contains a first-person account of a breakup and how the speaker coped.",
+  "similarity": 0.864,
+  "found_by": "my relationship ended and I was heartbroken"
+ },
+ "pyCX5Y9wia0:1485:j3": {
+  "fits": false,
+  "reason": "The transcript describes an internal struggle with homophobia and a decision to live openly, not a specific first\u2011person setback such as a breakup, layoff, or other scenario card.",
+  "similarity": 0.859,
+  "found_by": "I was still single and felt like something was wrong with me"
+ },
+ "WA-QdS_ncXM:2205:j3": {
+  "fits": true,
+  "scenario": "breakup",
+  "start": 2274,
+  "end": 2352,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Chris Williamson",
+  "challenge": "broke up with his girlfriend before starting university",
+  "how_they_coped": "He chose to end the relationship to focus on his studies and avoid complications",
+  "summary": "Chris recounts breaking up with his girlfriend just before university to avoid the challenges of a long\u2011distance relationship and to concentrate on his education. He reflects on how this decision was the best he ever made, despite witnessing others struggle with similar issues.",
+  "themes": [
+   "breakups"
+  ],
+  "thinking_traps": [
+   "overgeneralizing"
+  ],
+  "reason": "First\u2011person narrative of a breakup before university.",
+  "similarity": 0.836,
+  "found_by": "my relationship ended and I was heartbroken"
+ },
+ "V6mZJRb9MZY:2835:j3": {
+  "fits": true,
+  "scenario": "family",
+  "start": 2836,
+  "end": 2984,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Bear Grylls",
+  "challenge": "He lost both his and his wife's parents in a short span, losing their safety net and facing grief.",
+  "how_they_coped": "He reflects on the pain but also on how it strengthened his relationship and taught resilience.",
+  "summary": "Bear Grylls recounts the devastating loss of both his and his wife's parents within weeks of each other, describing the grief and the sudden loss of a safety net. He acknowledges the pain but also notes how the experience brought his wife and him closer, fostering trust and resilience.",
+  "themes": [
+   "family expectations",
+   "failure/setbacks",
+   "loneliness"
+  ],
+  "thinking_traps": [
+   "catastrophizing",
+   "emotional reasoning"
+  ],
+  "reason": "The transcript contains a first\u2011person narrative of a personal loss that fits the family scenario.",
+  "similarity": 0.84,
+  "found_by": "my relationship ended and I was heartbroken"
+ },
+ "nixG_yzf5_E:45:j3": {
+  "fits": false,
+  "reason": "The transcript excerpt contains no personal narrative of a specific setback or coping strategy; it is primarily commentary on social attitudes and personal reflections without a clear first-person story of a challenge.",
+  "similarity": 0.833,
+  "found_by": "I was still single and felt like something was wrong with me"
+ },
+ "SUot-AQ2cp8:555:j3": {
+  "fits": false,
+  "reason": "The transcript excerpt does not contain a first-person narrative of a personal setback that matches any of the specified scenario cards.",
+  "similarity": 0.83,
+  "found_by": "my relationship ended and I was heartbroken"
+ },
+ "MkeaYh4uIE0:75:j3": {
+  "fits": true,
+  "scenario": "layoff",
+  "start": 80,
+  "end": 224,
+  "score": 5,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Speaker recounting their personal experience of being laid off",
+  "challenge": "The speaker was laid off despite strong qualifications and experience.",
+  "how_they_coped": "They quickly updated their resume, reached out to their network, and eventually found another job, reflecting on the challenges of job searching and mindset shifts.",
+  "summary": "The speaker describes the harsh reality of layoffs where employees are reduced to their skillset and cost. After being laid off unexpectedly, despite a strong resume and experience, they faced anxiety about the future and financial obligations. They coped by actively networking and job searching, while also recognizing the mental barriers of sticking to past roles and the difficulty of discussing layoffs.",
+  "themes": [
+   "career uncertainty / job loss",
+   "failure/setbacks"
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking",
+   "emotional reasoning"
+  ],
+  "reason": "The speaker shares a clear first-person story about being laid off and how they managed the situation, fitting the layoff scenario well.",
+  "similarity": 0.9,
+  "found_by": "I was laid off and didn't know what to do next"
+ },
+ "481aTyNjJwM:405:j3": {
+  "fits": true,
+  "scenario": "layoff",
+  "start": 436,
+  "end": 548,
+  "score": 5,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Person recently laid off from a tech job in China discussing financial and career concerns",
+  "challenge": "The speaker was laid off from their tech job and is facing financial anxiety due to ongoing family expenses without a steady income.",
+  "how_they_coped": "They hesitated to rush into another similar job and instead took time to reflect on their interests and consider new possibilities beyond their previous career.",
+  "summary": "After being laid off, the speaker felt anxious about ongoing family expenses without a steady income. Instead of immediately seeking another tech job, they chose to pause and reflect on their interests, gradually realizing there might be other life possibilities beyond their previous routine.",
+  "themes": [
+   "career uncertainty / job loss",
+   "family expectations",
+   "starting over"
+  ],
+  "thinking_traps": [
+   "catastrophizing",
+   "negative feeling or emotion"
+  ],
+  "reason": "The speaker shares a personal story of being laid off, their financial worries, and how they coped by reconsidering their career path and interests.",
+  "similarity": 0.902,
+  "found_by": "I was laid off and didn't know what to do next"
+ },
+ "481aTyNjJwM:0:j3": {
+  "fits": true,
+  "scenario": "layoff",
+  "start": 1,
+  "end": 147,
+  "score": 5,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Tech professional laid off after 18 years in the industry",
+  "challenge": "He was laid off after 18 years in tech due to business restructuring.",
+  "how_they_coped": "He felt a complicated calm and relief, accepted the situation without drama, and focused on next steps.",
+  "summary": "The speaker was laid off after 18 years in the tech industry, including 16 years at Alibaba and Alipe. He reflects on how AI is changing the industry and questions the value of his experience. Despite the layoff, he felt calm and relieved, accepted the termination professionally, and prepared to move forward.",
+  "themes": [
+   "career uncertainty / job loss",
+   "failure/setbacks"
+  ],
+  "thinking_traps": [
+   "fortune telling",
+   "emotional reasoning"
+  ],
+  "reason": "The speaker shares a clear personal story of being laid off and how he emotionally processed and coped with it.",
+  "similarity": 0.892,
+  "found_by": "I was laid off and didn't know what to do next"
+ },
+ "y49evTLXT8Y:1125:j3": {
+  "fits": true,
+  "scenario": "layoff",
+  "start": 1185,
+  "end": 1267,
+  "score": 5,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Person who was laid off recently describing their emotional response and coping",
+  "challenge": "They were laid off from their job and felt emotional distress and self-doubt.",
+  "how_they_coped": "They allowed themselves to feel their emotions, then reframed the situation as a skill gap to be addressed and separated their identity from the layoff.",
+  "summary": "The speaker describes being laid off and initially crying a lot and questioning their abilities. They did not want to apply for jobs or talk to people. Later, they learned to separate their identity from the layoff and viewed the challenge as a skill gap to be closed, adapting to new job application methods.",
+  "themes": [
+   "career uncertainty / job loss",
+   "failure/setbacks"
+  ],
+  "thinking_traps": [
+   "negative feeling or emotion",
+   "personalizing"
+  ],
+  "reason": "The speaker shares a personal story of being laid off, their emotional response, and how they reframed the experience to cope and move forward.",
+  "similarity": 0.879,
+  "found_by": "I was laid off and didn't know what to do next"
+ },
+ "5Mzr4hT-8ks:75:j3": {
+  "fits": true,
+  "scenario": "layoff",
+  "start": 76,
+  "end": 184,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Musician recalling being fired from a band",
+  "challenge": "He was fired abruptly from a music role without compensation or warning, causing emotional distress.",
+  "how_they_coped": "He took a union delivery driver job to support his family after the layoff.",
+  "summary": "The speaker describes being fired on the spot from a music gig after quitting a stable job, which left him devastated and without compensation. He had a family to support and had to find a new job delivering liquor in tough neighborhoods. The firing was abrupt and uncaring, leading to a very dark time emotionally.",
+  "themes": [
+   "career uncertainty / job loss",
+   "failure/setbacks"
+  ],
+  "thinking_traps": [
+   "negative feeling or emotion"
+  ],
+  "reason": "The speaker shares a clear first-person story of being laid off and how he managed the aftermath, fitting the layoff scenario well.",
+  "similarity": 0.891,
+  "found_by": "I got fired from my job and felt like a failure"
+ },
+ "Xv_7qUD-lFM:135:j3": {
+  "fits": true,
+  "scenario": "layoff",
+  "start": 235,
+  "end": 274,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Mark Cuban recounting his early career experiences",
+  "challenge": "He got fired from a business software company about nine months in.",
+  "how_they_coped": "He took a customer from that company and started his own company, Micro Solutions, working hard and growing it successfully.",
+  "summary": "Mark Cuban describes being fired from a business software company early in his career. Instead of being discouraged, he took a customer from that company and started his own business, Micro Solutions, which he grew through hard work and strategic moves.",
+  "themes": [
+   "career uncertainty / job loss",
+   "starting over"
+  ],
+  "thinking_traps": [],
+  "reason": "The speaker shares a personal story of being fired (layoff) and how he coped by starting his own company and working hard.",
+  "similarity": 0.867,
+  "found_by": "I got fired from my job and felt like a failure"
+ },
+ "MkeaYh4uIE0:885:j3": {
+  "fits": true,
+  "scenario": "layoff",
+  "start": 919,
+  "end": 972,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Speaker sharing personal perspective on being laid off and life changes",
+  "challenge": "The speaker experienced being laid off.",
+  "how_they_coped": "They took a break, re-evaluated their life and priorities, and aimed for a bigger dream despite the risks.",
+  "summary": "The speaker reflects on life changes after being laid off, emphasizing that it is not the end but a potential new beginning. They advise not to waste energy trying to get back immediately but to step back, reassess priorities, and pursue bigger dreams.",
+  "themes": [
+   "career uncertainty / job loss",
+   "starting over"
+  ],
+  "thinking_traps": [
+   "emotional reasoning",
+   "catastrophizing"
+  ],
+  "reason": "The speaker describes a personal setback of being laid off and how they reframed it positively, offering coping advice.",
+  "similarity": 0.861,
+  "found_by": "I was laid off and didn't know what to do next"
+ },
+ "6psbLJ1gjRQ:75:j3": {
+  "fits": true,
+  "scenario": "layoff",
+  "start": 75,
+  "end": 223,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Person recently fired from a job filming for a YouTube channel",
+  "challenge": "They were fired from their job filming for a YouTube channel after leaving a stable government job to follow their passion.",
+  "how_they_coped": "They acknowledge the pain but avoid trash talking their former employer and recognize the business reasons behind the firing.",
+  "summary": "The speaker describes being fired from their job filming for a YouTube channel, which they loved and had left a good government job to pursue. They express emotional pain and uncertainty about their future but also show understanding of the business decision and maintain respect for their former employer.",
+  "themes": [
+   "career uncertainty / job loss",
+   "failure/setbacks"
+  ],
+  "thinking_traps": [
+   "emotional reasoning"
+  ],
+  "reason": "The speaker shares a personal story of being fired and their emotional response, fitting the layoff scenario well.",
+  "similarity": 0.86,
+  "found_by": "losing my job made me question my worth"
+ },
+ "yaoIkxK0MMY:0:j3": {
+  "fits": false,
+  "reason": "The transcript is mostly an introduction and reading an email about social anxiety and slurred speech, without a clear first-person story of a specific setback or how the speaker coped with a presentation failure or freezing moment.",
+  "similarity": 0.867,
+  "found_by": "I was terrified of public speaking and messed it up"
+ },
+ "thwpE6xN0dE:225:j3": {
+  "fits": true,
+  "scenario": "presentation",
+  "start": 231,
+  "end": 374,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Speaker describing challenges with accent and public speaking",
+  "challenge": "The speaker was teased and judged for their accent and unclear speech when speaking English.",
+  "how_they_coped": "They sought help from a speech pathologist and practiced mouth movements to improve clarity.",
+  "summary": "The speaker shares how they were called 'Fobby' as an insult due to their accent and unclear English pronunciation. This led to judgments about their intellect and competence. To cope, they worked with a speech pathologist and practiced mouth movements to speak more clearly.",
+  "themes": [
+   "presentation",
+   "rejection",
+   "comparison / imposter feelings"
+  ],
+  "thinking_traps": [
+   "labeling",
+   "mind reading",
+   "negative feeling or emotion"
+  ],
+  "reason": "The speaker recounts a personal setback related to public speaking and how they actively worked to improve, fitting the 'presentation' scenario well.",
+  "similarity": 0.857,
+  "found_by": "I was terrified of public speaking and messed it up"
+ },
+ "yaoIkxK0MMY:345:j3": {
+  "fits": false,
+  "reason": "The transcript contains advice and general tips about warming up before speaking and dealing with social anxiety, but does not include a first-person story about a specific presentation setback or how the speaker coped with it.",
+  "similarity": 0.871,
+  "found_by": "I was terrified of public speaking and messed it up"
+ },
+ "tKIFHQShPnA:3945:j3": {
+  "fits": true,
+  "scenario": "presentation",
+  "start": 3996,
+  "end": 4070,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Musician discussing his experience with negative self-talk and performing on stage",
+  "challenge": "Feeling overwhelmed by negative voices and self-doubt after performing on stage despite outward success",
+  "how_they_coped": "Using therapy to understand and manage the persistent negative voices rather than expecting them to disappear",
+  "summary": "The speaker describes the contrast between the high of performing on stage and the return of negative self-talk immediately after. Despite being good at performing and having successes like opening for a major tour, the negative voices tell him he isn't good enough. Therapy has helped him accept that these voices won't fully go away but can be managed.",
+  "themes": [
+   "presentation",
+   "imposter",
+   "negative feeling or emotion"
+  ],
+  "thinking_traps": [
+   "emotional reasoning",
+   "disqualifying the positive"
+  ],
+  "reason": "The speaker shares a personal story about struggling with negative self-talk related to performing, fitting the presentation scenario well.",
+  "similarity": 0.863,
+  "found_by": "I froze on stage and was so embarrassed"
+ },
+ "hZoYXELVuPA:165:j3": {
+  "fits": false,
+  "reason": "The transcript describes the speaker's experience with stuttering and coping strategies but does not describe a clear setback related to a presentation or public speaking mistake or freezing.",
+  "similarity": 0.86,
+  "found_by": "I was terrified of public speaking and messed it up"
+ },
+ "z1a_Kp4fpbU:405:j3": {
+  "fits": true,
+  "scenario": "presentation",
+  "start": 407,
+  "end": 554,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Person recounting their experience at a chaotic event called TanaCon",
+  "challenge": "The speaker experienced a stressful and chaotic event where they felt crushed and panicked in a large crowd at a convention.",
+  "how_they_coped": "They reflected on the experience as something unique and rare, choosing to see it as an experience that not many people had, despite the negative aspects.",
+  "summary": "The speaker describes being physically overwhelmed and panicked in a large crowd at TanaCon, a poorly planned event. Despite the chaos and fear, they later reframed the experience as a unique and memorable event that they can look back on with some positivity.",
+  "themes": [
+   "failure/setbacks",
+   "starting over"
+  ],
+  "thinking_traps": [
+   "catastrophizing",
+   "negative feeling or emotion"
+  ],
+  "reason": "The speaker shares a personal story of a stressful setback at a public event and how they reframed the experience positively, fitting the presentation setback scenario.",
+  "similarity": 0.852,
+  "found_by": "my first speech was a disaster and everyone saw it"
+ },
+ "fzPVG4e3T2A:255:j3": {
+  "fits": false,
+  "reason": "The transcript does not contain a first-person story about a personal setback related to a presentation or similar situation; it is mostly commentary and unrelated anecdotes.",
+  "similarity": 0.863,
+  "found_by": "my first speech was a disaster and everyone saw it"
+ },
+ "EyrfQwmFCvE:315:j3": {
+  "fits": true,
+  "scenario": "internship",
+  "start": 365,
+  "end": 432,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Student sharing their college application experience",
+  "challenge": "The speaker was rejected from several colleges and waitlisted at one, causing emotional distress and fear about their future.",
+  "how_they_coped": "They reframed the situation by focusing on their acceptance to Cornell, a dream school, and feeling excited about starting that journey.",
+  "summary": "The speaker describes the emotional roller coaster of college acceptances, rejections, and waitlists. Despite initial fear and frustration, they found hope and excitement upon being accepted to Cornell, which they see as a dream school.",
+  "themes": [
+   "rejection",
+   "failure/setbacks",
+   "starting over"
+  ],
+  "thinking_traps": [
+   "catastrophizing",
+   "negative feeling or emotion"
+  ],
+  "reason": "The speaker shares a personal story of rejection and coping related to college admissions, which parallels internship/job rejection setbacks.",
+  "similarity": 0.883,
+  "found_by": "I applied everywhere and got rejected again and again"
+ },
+ "sJMec-s0MCE:165:j3": {
+  "fits": true,
+  "scenario": "internship",
+  "start": 173,
+  "end": 264,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Speaker describing their job application and interview experience in wedding planning",
+  "challenge": "Applied to many wedding companies but never got hired through an interview; only one company responded and after an interview, did not get the job.",
+  "how_they_coped": "Accepted a role assisting on the day of weddings, which led to gaining experience and loving that part of the work.",
+  "summary": "The speaker applied to many wedding companies but never succeeded in getting hired through an interview, only through referrals previously. Despite not getting the main job after an interview, they were offered a chance to assist on wedding days, which they enjoyed and which started their career in wedding planning.",
+  "themes": [
+   "rejection",
+   "career uncertainty / job loss",
+   "starting over"
+  ],
+  "thinking_traps": [
+   "negative feeling or emotion"
+  ],
+  "reason": "The speaker shares a personal story of job application rejection and how they reframed the situation by taking a different role that led to a positive outcome.",
+  "similarity": 0.88,
+  "found_by": "I got rejected from a job I really wanted"
+ },
+ "B0ZvDv-MXvk:255:j3": {
+  "fits": false,
+  "reason": "The transcript does not contain a first-person story about a setback related to internship or any other situation card; it appears to be unrelated dialogue without a clear personal story.",
+  "similarity": 0.829,
+  "found_by": "I applied everywhere and got rejected again and again"
+ },
+ "EyrfQwmFCvE:135:j3": {
+  "fits": false,
+  "reason": "The transcript shows a college decision reaction with mentions of acceptances and rejections but does not contain a first-person story about a setback related to internship or how the speaker coped with it.",
+  "similarity": 0.841,
+  "found_by": "after the rejection I thought I would never make it"
+ },
+ "5rOHOGA4oME:1305:j3": {
+  "fits": true,
+  "scenario": "internship",
+  "start": 1363,
+  "end": 1438,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Male model describing his early career casting experiences",
+  "challenge": "He faced intense competition and a pack mentality during casting calls for modeling jobs.",
+  "how_they_coped": "He coped by thinking outside the box, avoiding the pack, and approaching opportunities differently to stand out.",
+  "summary": "The speaker recounts his experience attending casting calls in New York with a group of other models, where there was a strong pack mentality. He never felt he fit in and instead chose to approach the process differently by going against the group and seeking opportunities individually. This strategy helped him gain an advantage in a competitive environment.",
+  "themes": [
+   "internship",
+   "career uncertainty / job loss",
+   "starting over"
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking",
+   "comparing and despairing"
+  ],
+  "reason": "The speaker shares a personal story about facing rejection and competition in his early career and how he reframed his approach to succeed.",
+  "similarity": 0.847,
+  "found_by": "after the rejection I thought I would never make it"
+ },
+ "ytUpA0sxuuc:135:j3": {
+  "fits": false,
+  "reason": "The transcript describes preparing and performing stand-up comedy with some mention of receiving criticism, but it does not contain a clear personal story of a setback or negative feedback experience with coping or reframing.",
+  "similarity": 0.861,
+  "found_by": "I got harsh criticism and took it personally"
+ },
+ "6LP6utgU8bc:495:j3": {
+  "fits": false,
+  "reason": "The speaker discusses receiving criticism and hateful messages but does not describe a specific personal setback related to feedback or how they coped with it; the content is more about venting and addressing allegations rather than a clear story of setback and reframing.",
+  "similarity": 0.874,
+  "found_by": "I got harsh criticism and took it personally"
+ },
+ "uk00UhcRD50:165:j3": {
+  "fits": true,
+  "scenario": "feedback",
+  "start": 185,
+  "end": 253,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "YouTuber sharing experiences living in Poland",
+  "challenge": "Receiving blunt and harsh criticism about his appearance and YouTube content.",
+  "how_they_coped": "He laughed off the blunt comment about his face and used critical comments to improve himself and his work.",
+  "summary": "The speaker recounts a Polish friend bluntly telling him his face was fat, which he found humorous and very honest. He also discusses how early negative comments on his YouTube channel were hard to hear but ultimately helped him improve as a person and creator. He distinguishes between constructive criticism and hate, encouraging taking helpful feedback positively.",
+  "themes": [
+   "feedback",
+   "failure/setbacks"
+  ],
+  "thinking_traps": [
+   "negative feeling or emotion"
+  ],
+  "reason": "The speaker shares a personal story about receiving harsh criticism and how it helped him grow, fitting the feedback scenario well.",
+  "similarity": 0.857,
+  "found_by": "I got harsh criticism and took it personally"
+ },
+ "6LP6utgU8bc:195:j3": {
+  "fits": true,
+  "scenario": "feedback",
+  "start": 215,
+  "end": 340,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Content creator addressing criticism and personal mistakes",
+  "challenge": "Received harsh criticism and disbelief from viewers after admitting to lying about liking anime to impress a girlfriend.",
+  "how_they_coped": "Acknowledged flaws, explained the reasons behind the lie, and chose to private videos to manage mental health and criticism.",
+  "summary": "The speaker explains that they lied about liking anime to impress a girlfriend who later cheated on them. They faced harsh criticism and disbelief from their audience, which affected their mental health. To cope, they recognized their mistakes, clarified their authenticity in reactions, and privatized some videos to handle the criticism better.",
+  "themes": [
+   "feedback",
+   "failure/setbacks",
+   "comparison / imposter feelings"
+  ],
+  "thinking_traps": [
+   "emotional reasoning",
+   "personalizing"
+  ],
+  "reason": "The speaker shares a personal setback involving criticism and how they managed their mental health and audience reactions, fitting the feedback scenario.",
+  "similarity": 0.857,
+  "found_by": "I got harsh criticism and took it personally"
+ },
+ "dcr0NLxrmRQ:345:j3": {
+  "fits": true,
+  "scenario": "feedback",
+  "start": 345,
+  "end": 491,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Business owner reflecting on struggles and turnaround",
+  "challenge": "Struggling as a business owner and receiving indirect feedback through poor business outcomes",
+  "how_they_coped": "Started taking responsibility for her business and personal well-being, studied what to do differently, and used writing to understand her thoughts",
+  "summary": "The speaker describes hitting rock bottom in her business and initially blaming external factors like customers and employees. She then shifted her mindset by taking full responsibility for her business and personal well-being, which led to a turnaround. She also used writing exercises to clarify her thoughts and cope with frustration.",
+  "themes": [
+   "feedback",
+   "failure/setbacks",
+   "career uncertainty / job loss"
+  ],
+  "thinking_traps": [
+   "blaming",
+   "personalizing"
+  ],
+  "reason": "The speaker shares a personal story of struggling with business setbacks and how taking responsibility and reflecting helped her improve, fitting the feedback scenario.",
+  "similarity": 0.866,
+  "found_by": "the feedback hurt and I thought I was bad at my job"
+ },
+ "CJs_1k1cygo:0:j3": {
+  "fits": false,
+  "reason": "The speaker talks about their family's migration story and sacrifices but does not describe a personal setback or how they coped with it.",
+  "similarity": 0.84,
+  "found_by": "I felt like a disappointment to my family"
+ },
+ "405Xqolkkw8:0:j3": {
+  "fits": true,
+  "scenario": "family",
+  "start": 24,
+  "end": 146,
+  "score": 5,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Teen describing their Harvard admissions essay and personal story",
+  "challenge": "The speaker lost one of their parents to cancer and struggles with the absence in daily life.",
+  "how_they_coped": "They coped by keeping themselves extremely busy with activities and commitments to avoid thinking about the loss.",
+  "summary": "The speaker explains how losing a parent changed their life and how the letter 'S' in 'parents' symbolizes that loss. They describe how they tried to escape the pain by filling their schedule with numerous activities, becoming known as the 'busy kid' to avoid thinking about their grief. Despite the challenge, they found a rhythm in their busy life but continued to add more commitments to keep the loss at bay.",
+  "themes": [
+   "family expectations",
+   "loss",
+   "starting over"
+  ],
+  "thinking_traps": [
+   "emotional reasoning",
+   "disqualifying the positive"
+  ],
+  "reason": "The speaker shares a personal story about losing a parent and how they coped by staying busy, fitting the family card well.",
+  "similarity": 0.83,
+  "found_by": "my parents were disappointed in my choices"
+ },
+ "tNsajdUETlw:165:j3": {
+  "fits": true,
+  "scenario": "family",
+  "start": 182,
+  "end": 313,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [
+   "emotional distress",
+   "suicide attempt"
+  ],
+  "speaker_context": "Person describing their experience being forcibly taken to a cult by their mother and the subsequent harsh treatment",
+  "challenge": "The speaker was forcibly taken by their mother to a cult, isolated from their family, subjected to harsh punishments, and felt abandoned by their family.",
+  "how_they_coped": "They endured the program until they graduated, despite the hardships and lack of support.",
+  "summary": "The speaker recounts how their mother signed over their power of attorney to a cult, leading to their forced relocation and isolation from their family for nearly three years. During this time, they faced severe punishments and emotional neglect, including a suicide attempt. Eventually, they graduated from the program, which was important for the cult's image.",
+  "themes": [
+   "family expectations",
+   "loneliness",
+   "failure/setbacks"
+  ],
+  "thinking_traps": [
+   "negative feeling or emotion",
+   "emotional reasoning"
+  ],
+  "reason": "The transcript contains a first-person story about family-related setbacks and coping with forced isolation and harsh treatment.",
+  "similarity": 0.848,
+  "found_by": "I felt like a disappointment to my family"
+ },
+ "tNsajdUETlw:285:j3": {
+  "fits": true,
+  "scenario": "family",
+  "start": 330,
+  "end": 418,
+  "score": 5,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Person recalling their experience with family rejection after leaving a cult",
+  "challenge": "The speaker was rejected and disowned by their family for leaving a destructive cult and not conforming to their expectations.",
+  "how_they_coped": "They rebelled by running away, faced loneliness and hardship, but eventually turned their situation around to become successful and happy.",
+  "summary": "The speaker describes being pressured by their family to remain in a cult and being rejected when they refused. After running away and being disowned, they faced isolation and hardship. Despite this, they emphasize hope for a bright future and plan to share how they overcame these challenges in a follow-up video.",
+  "themes": [
+   "family expectations",
+   "loneliness",
+   "starting over"
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking",
+   "negative feeling or emotion"
+  ],
+  "reason": "The speaker shares a personal story of family rejection and coping with it, fitting the 'family' card well.",
+  "similarity": 0.865,
+  "found_by": "my family wanted me to have a different career"
+ },
+ "8zIz7IrgXw4:0:j3": {
+  "fits": true,
+  "scenario": "family",
+  "start": 41,
+  "end": 142,
+  "score": 4,
+  "safe": false,
+  "content_warnings": [
+   "depression",
+   "bullying",
+   "sexual abuse",
+   "self-harm",
+   "suicide"
+  ],
+  "speaker_context": "Young person describing their struggles with family issues and mental health",
+  "challenge": "Experienced parental neglect, domestic conflict, bullying, sexual abuse, and severe depression",
+  "how_they_coped": "Sought medical help and found some hope through an internet photograph",
+  "summary": "The speaker describes severe family problems including parental absence and fighting, which contributed to their depression starting at age 12. They also faced bullying and sexual abuse at school, leading to suicidal thoughts and self-harm. Despite medication not helping initially, they found a moment of hope through something they saw online.",
+  "themes": [
+   "family expectations",
+   "loneliness",
+   "failure/setbacks"
+  ],
+  "thinking_traps": [
+   "negative feeling or emotion",
+   "catastrophizing"
+  ],
+  "reason": "The speaker shares a personal story of family-related neglect and emotional struggles fitting the 'family' card, including how they coped by seeking help and finding hope.",
+  "similarity": 0.844,
+  "found_by": "my parents were disappointed in my choices"
+ },
+ "dwZK6iQlyEw:345:j3": {
+  "fits": false,
+  "reason": "The transcript is a comedic monologue about social awkwardness and competitiveness, not a first-person story about a personal setback related to imposter feelings or coping with them.",
+  "similarity": 0.854,
+  "found_by": "everyone in the room seemed smarter than me"
+ },
+ "Xv_7qUD-lFM:105:j3": {
+  "fits": true,
+  "scenario": "imposter",
+  "start": 105,
+  "end": 250,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Mark Cuban recounting his early educational and career challenges",
+  "challenge": "He felt challenged by older and smarter people and got fired from his first business software job.",
+  "how_they_coped": "He challenged himself academically, put in effort to learn and compete, and started his own company after being fired.",
+  "summary": "Mark Cuban describes how he took college business classes while still in high school to challenge himself. Despite feeling less challenged academically, he realized he could compete with smarter people by putting in effort. He also shares that he was fired from his first business software job but used that setback to start his own company.",
+  "themes": [
+   "imposter",
+   "career uncertainty / job loss",
+   "starting over"
+  ],
+  "thinking_traps": [
+   "comparing and despairing"
+  ],
+  "reason": "The speaker shares a personal story of feeling out of depth and being fired, then reframing it by learning and starting anew, fitting the imposter and layoff-related setbacks.",
+  "similarity": 0.861,
+  "found_by": "everyone in the room seemed smarter than me"
+ },
+ "Xv_7qUD-lFM:0:j3": {
+  "fits": false,
+  "reason": "The speaker talks about mindset and preparation but does not describe a personal setback or imposter feelings.",
+  "similarity": 0.852,
+  "found_by": "everyone in the room seemed smarter than me"
+ },
+ "y49evTLXT8Y:195:j3": {
+  "fits": true,
+  "scenario": "layoff",
+  "start": 273,
+  "end": 338,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Person recently furloughed from a clinical laboratory science role",
+  "challenge": "They were furloughed from a promising contract role after working hard and traveling extensively.",
+  "how_they_coped": null,
+  "summary": "The speaker describes being furloughed abruptly from a contract role that had the potential to become permanent. They had worked hard and traveled extensively, gaining valuable experience, but the contract ended unexpectedly despite promises of a temp-to-perm opportunity.",
+  "themes": [
+   "career uncertainty / job loss",
+   "failure/setbacks"
+  ],
+  "thinking_traps": [
+   "negative feeling or emotion"
+  ],
+  "reason": "The speaker shares a personal story of job loss and the feelings involved, fitting the layoff scenario well.",
+  "similarity": 0.851,
+  "found_by": "I didn't feel like I belonged in that job"
+ },
+ "G2sgl5wKDOk:0:j3": {
+  "fits": true,
+  "scenario": "imposter",
+  "start": 57,
+  "end": 146,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "League of Legends player describing their journey from casual to semi-pro",
+  "challenge": "Feeling inexperienced and unsure about committing to a new role in competitive play.",
+  "how_they_coped": "Practiced extensively, experimented with many champions, and gained confidence by comparing themselves positively to others.",
+  "summary": "The speaker describes their progression from casual play to semi-professional level, highlighting their extensive practice and experimentation with many champions. They initially felt unsure about committing to a specific role but gained confidence by believing they could perform better than some existing players.",
+  "themes": [
+   "imposter",
+   "starting over",
+   "career uncertainty / job loss"
+  ],
+  "thinking_traps": [
+   "labeling",
+   "comparing and despairing"
+  ],
+  "reason": "The speaker shares a personal story of feeling out of depth in a new role and how they built confidence through practice and positive self-comparison.",
+  "similarity": 0.848,
+  "found_by": "everyone in the room seemed smarter than me"
+ },
+ "5rOHOGA4oME:2085:j3": {
+  "fits": true,
+  "scenario": "imposter",
+  "start": 2087,
+  "end": 2199,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "David Gandy, male model, discussing his insecurities and imposter syndrome",
+  "challenge": "Feeling not good enough or suited to be in front of the camera despite success and recognition",
+  "how_they_coped": "Chose to work behind the camera as a creative director and cast others for roles he felt he was not right for",
+  "summary": "David Gandy describes his ongoing anxiety and imposter feelings about being in front of the camera, despite his success. He explains how he prefers to contribute creatively behind the scenes rather than take on roles he feels he is not suited for. He reflects on the disconnect between public perception and his internal feelings of inadequacy.",
+  "themes": [
+   "comparison / imposter feelings",
+   "career uncertainty / job loss",
+   "failure/setbacks"
+  ],
+  "thinking_traps": [
+   "labeling",
+   "negative feeling or emotion"
+  ],
+  "reason": "The speaker shares a personal story of imposter syndrome and how he reframed his role to cope with feelings of inadequacy.",
+  "similarity": 0.848,
+  "found_by": "I didn't feel like I belonged in that job"
+ },
+ "Xv_7qUD-lFM:45:j3": {
+  "fits": false,
+  "reason": "The speaker talks about academic challenges and taking college classes early but does not describe a setback related to exams or doing badly in school.",
+  "similarity": 0.871,
+  "found_by": "I dropped out because I was failing my classes"
+ },
+ "j_zo2uVc75E:15:j3": {
+  "fits": true,
+  "scenario": "exam",
+  "start": 37,
+  "end": 161,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Doctor Ajay recounting his journey to medical school",
+  "challenge": "He was initially relaxed and unfocused in 11th grade, risking failure to get into medical school.",
+  "how_they_coped": "He had an eye-opening moment in 12th grade that motivated him to study seriously and improve his performance.",
+  "summary": "Ajay describes how he was a carefree student in 11th grade, enjoying extracurricular activities and neglecting studies. He realized that this approach would prevent him from becoming a doctor. An inspiring event in 12th grade motivated him to change his attitude and focus on his studies, leading to his acceptance into the best medical school in his state.",
+  "themes": [
+   "academic pressure",
+   "failure/setbacks",
+   "starting over"
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking",
+   "negative feeling or emotion"
+  ],
+  "reason": "The speaker shares a personal story about academic setbacks and how he changed his mindset to succeed in exams and get into medical school.",
+  "similarity": 0.863,
+  "found_by": "I dropped out because I was failing my classes"
+ },
+ "5rOHOGA4oME:1545:j3": {
+  "fits": true,
+  "scenario": "exam",
+  "start": 1578,
+  "end": 1649,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Male model discussing his feelings about school and anxiety",
+  "challenge": "He experienced anxiety related to school, feeling like he didn't fit in and was bullied in secondary school.",
+  "how_they_coped": "He accepted that he didn't fit in and chose to do things his own way rather than conform.",
+  "summary": "The speaker describes ongoing anxiety triggered by a school-related memory and reflects on his negative experiences in secondary school, including bullying and not fitting in. Despite these challenges, he remained steadfast in being himself and not changing to fit in with others.",
+  "themes": [
+   "academic pressure",
+   "loneliness",
+   "comparison / imposter feelings"
+  ],
+  "thinking_traps": [
+   "negative feeling or emotion",
+   "personalizing"
+  ],
+  "reason": "The speaker shares a personal story about school-related anxiety and social challenges, fitting the exam scenario well.",
+  "similarity": 0.857,
+  "found_by": "I dropped out because I was failing my classes"
+ },
+ "Cn3WPb6GJlI:75:j3": {
+  "fits": true,
+  "scenario": "exam",
+  "start": 118,
+  "end": 221,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Speaker recounting their experience with A-level exam results",
+  "challenge": "The speaker failed to achieve the required grades in one subject for university admission.",
+  "how_they_coped": "They reflected on their effort, accepted the setback without blaming God, and found out they were still accepted to university despite the lower grade.",
+  "summary": "The speaker describes failing to get the grades they needed in one subject after retaking their A-levels. They felt disappointment and questioned their future but avoided blaming God or reacting negatively. Eventually, they discovered they were accepted to university despite the setback, which helped reframe their perspective.",
+  "themes": [
+   "failure/setbacks",
+   "academic pressure",
+   "starting over"
+  ],
+  "thinking_traps": [
+   "blaming",
+   "negative feeling or emotion"
+  ],
+  "reason": "The speaker shares a personal story about exam failure and how they coped, fitting the 'exam' scenario well.",
+  "similarity": 0.874,
+  "found_by": "my grades were terrible in school and I thought I wasn't smart"
+ },
+ "j_zo2uVc75E:255:j3": {
+  "fits": true,
+  "scenario": "exam",
+  "start": 276,
+  "end": 381,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Speaker recounting their journey to getting into medical school",
+  "challenge": "Initially had no foundation and faced a tough task of preparing for medical entrance exams",
+  "how_they_coped": "Dropped extracurriculars to focus intensely on studying, improved through practice exams, and gained confidence from early successes",
+  "summary": "The speaker describes starting with no foundation and facing a difficult challenge to get into medical school. They committed fully to studying, dropped other activities, and gradually improved their performance on practice exams, which boosted their confidence and helped them succeed.",
+  "themes": [
+   "academic pressure",
+   "failure/setbacks",
+   "starting over"
+  ],
+  "thinking_traps": [
+   "negative feeling or emotion"
+  ],
+  "reason": "The speaker shares a personal story about overcoming academic challenges and how they coped by focusing and persevering.",
+  "similarity": 0.853,
+  "found_by": "I failed my exams and felt stupid"
+ },
+ "tNsajdUETlw:105:j3": {
+  "fits": false,
+  "reason": "The transcript describes severe family and cult-related trauma, abuse, and isolation but does not describe a setback related to exams or academic performance in a way that includes coping or reframing.",
+  "similarity": 0.852,
+  "found_by": "I dropped out because I was failing my classes"
+ },
+ "dwZK6iQlyEw:195:j3": {
+  "fits": false,
+  "reason": "The transcript is a comedic story about frequent school changes and social challenges, not about exam setbacks or academic failure.",
+  "similarity": 0.85,
+  "found_by": "my grades were terrible in school and I thought I wasn't smart"
+ },
+ "tNsajdUETlw:225:j3": {
+  "fits": false,
+  "reason": "The transcript describes a severe personal hardship involving cult membership and family rejection, but it does not describe an exam-related setback or academic failure.",
+  "similarity": 0.851,
+  "found_by": "I dropped out because I was failing my classes"
+ },
+ "9irhrCg_fHk:105:j3": {
+  "fits": false,
+  "reason": "The transcript does not contain a first-person story about a setback related to a pitch or rejection; it mainly discusses business decisions without a clear personal setback or coping described.",
+  "similarity": 0.865,
+  "found_by": "everyone said no to my business idea"
+ },
+ "9irhrCg_fHk:0:j3": {
+  "fits": true,
+  "scenario": "pitch",
+  "start": 44,
+  "end": 149,
+  "score": 3,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Entrepreneur describing a business idea and partnership challenges",
+  "challenge": "The speaker tried to start a business with a partner who was only interested in a salary and not in growing the business.",
+  "how_they_coped": "The speaker sold the business and moved on, feeling pleased it continued successfully without them.",
+  "summary": "The speaker had a business idea involving a fencing shop and a clothing brand. They tried to involve a partner who was only interested in a salary, not the vision or growth. Eventually, the speaker sold the business but felt pleased it remained successful years later.",
+  "themes": [
+   "pitch",
+   "career uncertainty / job loss"
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking"
+  ],
+  "reason": "The speaker shares a personal story about a business pitch and partnership setback with how they resolved it by selling the business.",
+  "similarity": 0.862,
+  "found_by": "everyone said no to my business idea"
+ },
+ "bimV01UGv6E:75:j3": {
+  "fits": false,
+  "reason": "The speaker describes starting a business and learning from mistakes but does not describe a specific setback like a rejected pitch or how they coped with it.",
+  "similarity": 0.864,
+  "found_by": "everyone said no to my business idea"
+ },
+ "N5una_WE6V4:195:j3": {
+  "fits": true,
+  "scenario": "breakup",
+  "start": 240,
+  "end": 320,
+  "score": 5,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Speaker discussing his own divorce experience",
+  "challenge": "He went through a difficult divorce that did not end well.",
+  "how_they_coped": "He reflected on his own faults, accepted responsibility, and sought to learn from the experience to improve future relationships.",
+  "summary": "The speaker shares about his divorce, acknowledging that while there were issues on his ex-partner's side, he also made many mistakes. He emphasizes the importance of self-reflection rather than blaming the other person. After the divorce, they even discussed what each could improve for future relationships.",
+  "themes": [
+   "breakups"
+  ],
+  "thinking_traps": [
+   "blaming",
+   "personalizing"
+  ],
+  "reason": "The speaker tells a first-person story about a breakup and how he coped by self-reflection and learning from mistakes.",
+  "similarity": 0.844,
+  "found_by": "my relationship ended and I was heartbroken"
+ },
+ "4ZHD5EZrhyw:45:j3": {
+  "fits": true,
+  "scenario": "breakup",
+  "start": 69,
+  "end": 191,
+  "score": 5,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Person sharing their experience with depression, anxiety, and a breakup",
+  "challenge": "The speaker experienced depression and insecurity that affected their relationship, leading to a breakup.",
+  "how_they_coped": "They decided to change by practicing meditation, self-forgiveness, and focusing on positive thoughts, which helped them improve over time.",
+  "summary": "The speaker describes struggling with depression and insecurity that negatively impacted their relationship, resulting in a breakup. After the breakup, they committed to changing their mindset through meditation and self-forgiveness. Over several months, they made significant progress in managing their mental health and improving their outlook.",
+  "themes": [
+   "breakups",
+   "failure/setbacks",
+   "loneliness"
+  ],
+  "thinking_traps": [
+   "negative feeling or emotion",
+   "all-or-nothing thinking"
+  ],
+  "reason": "The speaker shares a personal story of a breakup caused by mental health struggles and how they actively worked to improve their situation.",
+  "similarity": 0.858,
+  "found_by": "my relationship ended and I was heartbroken"
+ },
+ "xcK3_jDtvdU:105:j3": {
+  "fits": false,
+  "reason": "The transcript describes a sexual encounter and complex family dynamics but does not describe a breakup or coping with a romantic relationship ending.",
+  "similarity": 0.856,
+  "found_by": "my relationship ended and I was heartbroken"
+ },
+ "N5una_WE6V4:15:j3": {
+  "fits": true,
+  "scenario": "breakup",
+  "start": 92,
+  "end": 160,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Mat Best discussing his past relationships and breakups",
+  "challenge": "Had several relationships that ended, including one where he felt he was too young and crazy, and others that didn't work out due to personality differences.",
+  "how_they_coped": "He reflects on wishing his ex happiness despite the breakup and rejects the idea of scorched earth or making others look bad.",
+  "summary": "Mat Best talks about his experience with relationships, mentioning that he has had a few serious ones. He acknowledges mistakes made in the past and expresses a mature perspective on breakups, emphasizing wishing well for his exes rather than engaging in negativity.",
+  "themes": [
+   "breakups"
+  ],
+  "thinking_traps": [
+   "disqualifying the positive",
+   "emotional reasoning"
+  ],
+  "reason": "The speaker shares a personal story about breakups and how he coped by adopting a positive and mature outlook.",
+  "similarity": 0.843,
+  "found_by": "my relationship ended and I was heartbroken"
+ },
+ "C2qGEn7Vvdk:225:j3": {
+  "fits": false,
+  "reason": "The transcript describes feelings about gender identity and a first love but does not describe a breakup or romantic relationship ending.",
+  "similarity": 0.837,
+  "found_by": "I was still single and felt like something was wrong with me"
+ },
+ "dSh1EgozXBY:135:j3": {
+  "fits": true,
+  "scenario": "breakup",
+  "start": 184,
+  "end": 279,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Transgender person recounting their personal journey including a long-term relationship",
+  "challenge": "The speaker was in a six-year relationship they believed was their wife, but after transitioning and ongoing struggles, the relationship ended.",
+  "how_they_coped": "They sought spiritual help and pursued faith, reading scripture and praying for breakthrough.",
+  "summary": "The speaker describes being in a six-year relationship they thought was their wife. Despite starting hormone therapy and transitioning, they continued to struggle with depression and suicidal feelings. After becoming homeless and encountering God, they pursued faith for a year while still transgender, living with their partner and preparing for a future together, but still felt stuck and sought answers through prayer.",
+  "themes": [
+   "breakups",
+   "failure/setbacks",
+   "starting over"
+  ],
+  "thinking_traps": [
+   "emotional reasoning",
+   "negative feeling or emotion"
+  ],
+  "reason": "The speaker shares a first-person story about a significant relationship that ended amidst personal struggles, fitting the breakup card with coping through faith and seeking spiritual breakthrough.",
+  "similarity": 0.855,
+  "found_by": "I was still single and felt like something was wrong with me"
+ },
+ "tTFM4XaEiY4:0:j3": {
+  "fits": false,
+  "reason": "The story is about a child's misbehavior and overcoming feelings of inadequacy, not about procrastinating, missing deadlines, or feeling lazy and undisciplined.",
+  "similarity": 0.858,
+  "found_by": "I had no discipline and kept putting things off"
+ },
+ "CMw9K-wrsYo:225:j3": {
+  "fits": false,
+  "reason": "The speaker talks about school assignments and feeling tired with a busy schedule, but does not describe a clear personal setback related to missing deadlines or procrastination, nor how they coped or reframed the situation.",
+  "similarity": 0.871,
+  "found_by": "I kept procrastinating and felt lazy"
+ },
+ "dZkJOD5tCjk:135:j3": {
+  "fits": true,
+  "scenario": "deadline",
+  "start": 176,
+  "end": 277,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Person reflecting on their experience with gaming performance and self-discipline",
+  "challenge": "The speaker was struggling with poor gaming performance and a lack of discipline, spending excessive time gaming and feeling mentally stuck.",
+  "how_they_coped": "They created a personal system involving daily Japanese lessons, social interactions, and breaks from gaming, which improved their mental state and performance.",
+  "summary": "The speaker describes a period of poor gaming performance and excessive gaming. They analyzed their issues, created a structured routine including social time and learning, and found that taking breaks and diversions actually improved their performance and mental well-being.",
+  "themes": [
+   "procrastination / self-discipline",
+   "failure/setbacks",
+   "starting over"
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking",
+   "negative feeling or emotion"
+  ],
+  "reason": "The speaker shares a personal story about struggling with procrastination and poor performance, and how they reframed their approach to improve, fitting the deadline scenario.",
+  "similarity": 0.87,
+  "found_by": "I had no discipline and kept putting things off"
+ },
+ "V6mZJRb9MZY:855:j3": {
+  "fits": true,
+  "scenario": "team",
+  "start": 903,
+  "end": 932,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Bear Grylls recalling his experience with a minor role in a football team",
+  "challenge": "He was picked for the fourth eleven football team as a linesman, not really part of the main team and felt embarrassed.",
+  "how_they_coped": "He embraced the small role, focusing on incremental progress and resilience rather than immediate success.",
+  "summary": "Bear Grylls shares a personal story about being selected as a linesman for a lower-tier football team, a role that felt embarrassing and insignificant. His father supported him, and he learned to value the small steps and resilience built through such experiences. He emphasizes that resilience is developed through persistence and not giving up, even when not recognized.",
+  "themes": [
+   "team",
+   "failure/setbacks",
+   "starting over"
+  ],
+  "thinking_traps": [
+   "negative feeling or emotion",
+   "comparing and despairing"
+  ],
+  "reason": "The speaker describes a personal setback related to being given a minor role on a team and how he coped by valuing resilience and persistence.",
+  "similarity": 0.842,
+  "found_by": "I got cut from the squad and felt like a failure"
+ },
+ "5qQvMOkT8Mo:495:j3": {
+  "fits": false,
+  "reason": "The transcript excerpt does not contain a clear first-person story about a personal setback related to team selection or roles; it is more about a confrontation and discussion without a described setback or coping.",
+  "similarity": 0.853,
+  "found_by": "I didn't make the team and was devastated"
+ },
+ "G2sgl5wKDOk:75:j3": {
+  "fits": false,
+  "reason": "The transcript describes the speaker's experience playing and joining a team but does not describe a setback or challenge related to team selection or roles, nor how they coped with it.",
+  "similarity": 0.846,
+  "found_by": "I didn't make the team and was devastated"
+ },
+ "G2sgl5wKDOk:345:j3": {
+  "fits": true,
+  "scenario": "team",
+  "start": 359,
+  "end": 434,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "League of Legends player discussing career decisions",
+  "challenge": "Not being hired to play in the LCS and having to decide on his career path after quitting school and trying to go pro.",
+  "how_they_coped": "Committed to playing in North America despite personal and logistical challenges, valuing personal life and making a deliberate choice to move.",
+  "summary": "The speaker describes a tough year where he had to decide what to do with his life after quitting school and trying to go pro for two years without success. He did not get hired in the LCS and had offers to play in Europe but chose to move to America for personal reasons and to pursue his career there.",
+  "themes": [
+   "team",
+   "career uncertainty / job loss",
+   "starting over"
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking",
+   "emotional reasoning"
+  ],
+  "reason": "The speaker shares a personal story about not being selected for a top team and how he coped by making a significant life decision to continue pursuing his career elsewhere.",
+  "similarity": 0.843,
+  "found_by": "I didn't make the team and was devastated"
+ },
+ "5ltxbTAKLuo:135:j3": {
+  "fits": false,
+  "reason": "The transcript describes a violent football hooligan incident and police interaction, not a personal setback related to team selection or a similar scenario.",
+  "similarity": 0.852,
+  "found_by": "I got cut from the squad and felt like a failure"
+ },
+ "dZkJOD5tCjk:195:j3": {
+  "fits": false,
+  "reason": "The transcript describes personal coping strategies and reflections but does not describe a specific setback related to team selection or being cut from a team.",
+  "similarity": 0.83,
+  "found_by": "I wasn't picked and had to sit on the bench"
+ },
+ "5qQvMOkT8Mo:75:j3": {
+  "fits": false,
+  "reason": "The speaker describes playing injured and their determination to participate in a Super Bowl game, but does not describe a setback related to team selection or being given a lesser role on a team.",
+  "similarity": 0.848,
+  "found_by": "I didn't make the team and was devastated"
+ },
+ "5ltxbTAKLuo:0:j3": {
+  "fits": false,
+  "reason": "The transcript describes a violent football fan encounter, not a personal setback related to team selection or a similar situation.",
+  "similarity": 0.847,
+  "found_by": "I got cut from the squad and felt like a failure"
+ },
+ "SUot-AQ2cp8:0:j3": {
+  "fits": true,
+  "scenario": "peers",
+  "start": 3,
+  "end": 149,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Editor of Vogue discussing his experience with imposter syndrome",
+  "challenge": "Feeling like an imposter and not belonging anywhere despite success",
+  "how_they_coped": "Used imposter syndrome as motivation to improve and worked through insecurities with therapy and work",
+  "summary": "The speaker describes how imposter syndrome and feelings of not belonging have driven him to constantly improve his work. He reflects on insecurities stemming from personal losses and how he has managed these feelings through therapy and dedication to his craft.",
+  "themes": [
+   "comparison / imposter feelings",
+   "starting over"
+  ],
+  "thinking_traps": [
+   "negative feeling or emotion",
+   "comparing and despairing"
+  ],
+  "reason": "The speaker shares a personal story about struggling with imposter syndrome and how it motivated him, fitting the 'peers' scenario well.",
+  "similarity": 0.882,
+  "found_by": "I felt like an imposter who didn't belong there"
+ },
+ "6lXopPeqiBM:0:j3": {
+  "fits": false,
+  "reason": "The speaker discusses imposter syndrome in general terms and gives advice, but does not share a first-person story about their own setback or how they coped.",
+  "similarity": 0.859,
+  "found_by": "I felt like an imposter who didn't belong there"
+ },
+ "6lXopPeqiBM:135:j3": {
+  "fits": false,
+  "reason": "The transcript is a general discussion about imposter syndrome and intellectual humility, not a first-person story of a personal setback or coping related to peers or imposter feelings.",
+  "similarity": 0.859,
+  "found_by": "I felt like an imposter who didn't belong there"
+ },
+ "V6mZJRb9MZY:3915:j3": {
+  "fits": false,
+  "reason": "The transcript excerpt does not contain a first-person story about a setback related to peers or any other situation card; it is mostly about writing a book and general reflections.",
+  "similarity": 0.856,
+  "found_by": "everyone around me was succeeding and I felt behind"
+ },
+ "V6mZJRb9MZY:435:j3": {
+  "fits": true,
+  "scenario": "peers",
+  "start": 498,
+  "end": 582,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Bear Grylls discussing his feelings about imposter syndrome and comparison with peers",
+  "challenge": "Feeling like an imposter and less skilled compared to others in his field despite public success",
+  "how_they_coped": "He reframes his role as doing his best rather than being the best and values the opportunities and friendships he has",
+  "summary": "Bear Grylls talks about experiencing imposter syndrome despite his public image as a fearless adventurer. He feels less confident over time as he recognizes others around him are more skilled, but he focuses on doing his best and cherishes the friendships and opportunities his career has given him.",
+  "themes": [
+   "comparison / imposter feelings",
+   "career uncertainty / job loss",
+   "starting over"
+  ],
+  "thinking_traps": [
+   "comparing and despairing",
+   "negative feeling or emotion"
+  ],
+  "reason": "The speaker shares a personal story of feeling like an imposter and how he copes by valuing effort and relationships, fitting the 'peers' card well.",
+  "similarity": 0.872,
+  "found_by": "I felt like an imposter who didn't belong there"
+ },
+ "tKIFHQShPnA:3285:j3": {
+  "fits": true,
+  "scenario": "peers",
+  "start": 3367,
+  "end": 3428,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Musician James Bay discussing his experience on tour and feelings of imposter syndrome",
+  "challenge": "Feeling like an imposter and doubting his achievements despite success touring with Ed Sheeran",
+  "how_they_coped": "Recognizing the voice in his head as disproportionate and unhealthy, and acknowledging his ambition and drive",
+  "summary": "James Bay describes feeling imposter syndrome while touring with Ed Sheeran, feeling like he is not as big an artist as others perceive him to be. He struggles with self-doubt and a critical inner voice questioning why he isn't headlining stadiums himself. Despite these feelings, he admits to being ambitious and driven.",
+  "themes": [
+   "comparison / imposter feelings",
+   "career uncertainty / job loss",
+   "failure/setbacks"
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking",
+   "negative feeling or emotion"
+  ],
+  "reason": "The speaker shares a personal story of feeling like an imposter while touring, which fits the peers scenario and includes how he coped with these feelings.",
+  "similarity": 0.875,
+  "found_by": "I felt like an imposter who didn't belong there"
+ },
+ "dSh1EgozXBY:285:j3": {
+  "fits": false,
+  "reason": "The transcript is a personal religious testimony about identity and faith, not about peer comparison or feeling behind others.",
+  "similarity": 0.848,
+  "found_by": "I compared myself to others and felt like a fraud"
+ },
+ "5rOHOGA4oME:885:j3": {
+  "fits": true,
+  "scenario": "peers",
+  "start": 888,
+  "end": 1034,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "David Gandy discussing his experience with imposter syndrome and self-criticism",
+  "challenge": "Feeling like an imposter and harshly self-critical, doubting his own abilities compared to others",
+  "how_they_coped": "He learned to recognize the negative voices and chose to encourage others instead of tearing them down",
+  "summary": "David Gandy describes his experience with imposter syndrome, being his own harshest critic and doubting his capabilities compared to others. He acknowledges the negative impact of others' backhanded comments but chooses to respond by encouraging and helping people. He also reflects on his early struggles financially when starting his modeling career.",
+  "themes": [
+   "comparison / imposter feelings",
+   "career uncertainty / job loss",
+   "failure/setbacks"
+  ],
+  "thinking_traps": [
+   "all-or-nothing thinking",
+   "negative feeling or emotion"
+  ],
+  "reason": "The speaker shares a personal story about imposter syndrome and self-doubt, fitting the 'peers' card well with insight on coping by encouraging others.",
+  "similarity": 0.86,
+  "found_by": "I felt like an imposter who didn't belong there"
+ },
+ "0TujxhKppMM:45:j3": {
+  "fits": false,
+  "reason": "The transcript is a general discussion about loneliness and social groups, not a first-person story about a personal setback involving friends.",
+  "similarity": 0.869,
+  "found_by": "I felt so lonely, I had no friends"
+ },
+ "0TujxhKppMM:225:j3": {
+  "fits": false,
+  "reason": "The transcript contains advice and a story about the speaker's daughter, not a first-person story about the speaker's own setback or coping.",
+  "similarity": 0.856,
+  "found_by": "I felt so lonely, I had no friends"
+ },
+ "98tEHRQGN1Q:135:j3": {
+  "fits": false,
+  "reason": "The transcript is a general discussion about friendship and types of friends, not a first-person story about a personal setback involving feeling ignored or left out by friends or loneliness.",
+  "similarity": 0.853,
+  "found_by": "I thought nobody wanted to be my friend"
+ },
+ "98tEHRQGN1Q:15:j3": {
+  "fits": false,
+  "reason": "The transcript contains general reflections on friendship and loneliness but does not include a first-person story of a personal setback or how the speaker coped with feeling ignored or left out by friends.",
+  "similarity": 0.847,
+  "found_by": "I thought nobody wanted to be my friend"
+ },
+ "V6mZJRb9MZY:2655:j3": {
+  "fits": false,
+  "reason": "The speaker discusses mental health and the importance of friends for support but does not describe a specific first-person story of feeling ignored or left out by friends or loneliness.",
+  "similarity": 0.843,
+  "found_by": "my friends stopped talking to me and I felt left out"
+ },
+ "SUot-AQ2cp8:435:j3": {
+  "fits": true,
+  "scenario": "lonely",
+  "start": 440,
+  "end": 584,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Editor of Vogue describing his personal struggles",
+  "challenge": "Feeling lonely and disconnected despite external success and social recognition",
+  "how_they_coped": "Gave up alcohol, joined AA, and engaged in service with homeless people which helped him connect with everyday people and find grounding",
+  "summary": "The speaker describes a period of feeling empty and lonely despite having achieved significant career success and recognition. He explains how he coped by giving up alcohol, joining AA, and doing service work with homeless people, which helped him reconnect with reality and find meaning beyond his career.",
+  "themes": [
+   "loneliness",
+   "career uncertainty / job loss",
+   "failure/setbacks"
+  ],
+  "thinking_traps": [
+   "negative feeling or emotion",
+   "disqualifying the positive"
+  ],
+  "reason": "The speaker shares a first-person story of feeling lonely and disconnected despite success and how he coped by changing his lifestyle and engaging in service.",
+  "similarity": 0.873,
+  "found_by": "I felt so lonely, I had no friends"
+ },
+ "tKIFHQShPnA:1185:j3": {
+  "fits": false,
+  "reason": "The speaker talks about a friend and shared pressures but does not describe a personal setback related to friendship or feeling ignored/left out.",
+  "similarity": 0.839,
+  "found_by": "I thought nobody wanted to be my friend"
+ },
+ "b27zlDTIMsg:315:j3": {
+  "fits": true,
+  "scenario": "lonely",
+  "start": 320,
+  "end": 462,
+  "score": 5,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Speaker describing their emotional struggles and recovery journey",
+  "challenge": "Feeling intense loneliness, anxiety, and loss after losing everything last year",
+  "how_they_coped": "Reached out for help, realized the need for self-love and confidence, and started a new career in real estate which gave hope",
+  "summary": "The speaker describes feeling isolated, anxious, and like a failure after losing everything. They struggled with self-hate and comparison to their past self. Eventually, they sought help, recognized the need for self-love, and began a new career path that helped restore their confidence.",
+  "themes": [
+   "loneliness",
+   "failure/setbacks",
+   "starting over"
+  ],
+  "thinking_traps": [
+   "negative feeling or emotion",
+   "comparing and despairing"
+  ],
+  "reason": "The speaker shares a personal story of loneliness and how they coped by seeking help and starting anew, fitting the 'lonely' card well.",
+  "similarity": 0.865,
+  "found_by": "I was lonely and didn't have anyone to talk to"
+ },
+ "b27zlDTIMsg:195:j3": {
+  "fits": true,
+  "scenario": "lonely",
+  "start": 237,
+  "end": 340,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Speaker reflecting on emotional struggles and loneliness",
+  "challenge": "The speaker felt deep loneliness and isolation after losing a key support system and experienced depression.",
+  "how_they_coped": "The speaker sought comfort in church and the memory of loved ones to find a sense of belonging.",
+  "summary": "The speaker describes a period of intense loneliness and depression following the loss of a cousin who was a crucial emotional support. They felt unworthy and isolated, which led to deep depression and anxiety. To cope, they attended church and sought a feeling of belonging and comfort.",
+  "themes": [
+   "loneliness",
+   "failure/setbacks",
+   "starting over"
+  ],
+  "thinking_traps": [
+   "negative feeling or emotion",
+   "emotional reasoning"
+  ],
+  "reason": "The transcript contains a first-person story about loneliness and coping with emotional pain, fitting the 'lonely' card well.",
+  "similarity": 0.866,
+  "found_by": "I was lonely and didn't have anyone to talk to"
+ },
+ "HHh40CHFEMU:75:j3": {
+  "fits": true,
+  "scenario": "lonely",
+  "start": 126,
+  "end": 169,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Foreigner living in Turkey describing her experience",
+  "challenge": "Feeling lonely and experiencing culture shock after moving from the Netherlands to Turkey and leaving family and friends behind.",
+  "how_they_coped": "Made her home her own by decorating it to feel like home and embraced the local culture and friendliness.",
+  "summary": "The speaker moved from the Netherlands to Turkey and initially felt lonely due to leaving family and friends behind and experiencing culture shock. She acknowledges that feeling lonely is a normal reaction to such a big change. She coped by making her home feel personal and embracing the welcoming nature of Turkish people.",
+  "themes": [
+   "lonely",
+   "starting over",
+   "culture shock"
+  ],
+  "thinking_traps": [
+   "emotional reasoning"
+  ],
+  "reason": "The speaker shares a personal story about feeling lonely after moving countries and how she adjusted, fitting the 'lonely' card well.",
+  "similarity": 0.848,
+  "found_by": "I moved to a new city and felt completely alone"
+ },
+ "0TujxhKppMM:0:j3": {
+  "fits": false,
+  "reason": "The transcript contains general advice and research findings about loneliness and making friends, but no first-person story of a personal setback or coping related to loneliness.",
+  "similarity": 0.844,
+  "found_by": "I moved to a new city and felt completely alone"
+ },
+ "5rOHOGA4oME:2385:j3": {
+  "fits": false,
+  "reason": "The speaker discusses experiencing dark periods and mental health challenges but does not describe a specific first-person story of a setback related to loneliness or another situation card, nor how they coped with it.",
+  "similarity": 0.863,
+  "found_by": "I spent evenings alone and wondered what was wrong with me"
+ },
+ "8jNuBgSqYks:135:j3": {
+  "fits": true,
+  "scenario": "lonely",
+  "start": 141,
+  "end": 282,
+  "score": 4,
+  "safe": true,
+  "content_warnings": [],
+  "speaker_context": "Speaker recounting personal experience with frightening events at home and feelings of fear and isolation",
+  "challenge": "The speaker experienced frightening, unexplained events at home while living alone after their best friend left, causing fear and isolation.",
+  "how_they_coped": "Despite being a strong atheist, the speaker found comfort by calling on Allah in a moment of terror.",
+  "summary": "The speaker describes living alone in a house where strange and frightening events occurred, leading to feelings of fear and isolation. Initially dismissing these events, the fear escalated until the speaker, despite previous disbelief, called on Allah for help. This marked a significant moment of coping with loneliness and fear.",
+  "themes": [
+   "loneliness",
+   "fear",
+   "starting over"
+  ],
+  "thinking_traps": [
+   "emotional reasoning",
+   "negative feeling or emotion"
+  ],
+  "reason": "The speaker shares a personal story of feeling isolated and scared, fitting the 'lonely' scenario with a clear coping moment.",
+  "similarity": 0.858,
+  "found_by": "I spent evenings alone and wondered what was wrong with me"
+ }
+}

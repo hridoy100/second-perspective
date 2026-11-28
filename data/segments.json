@@ -10,10 +10,4810 @@
     "challenge": "What they struggled with, in one sentence",
     "how_they_coped": "What changed or what they did, in one sentence",
     "summary": "2-3 sentence summary of what is said in THIS clip only",
-    "themes": ["rejection"],
-    "thinking_traps": ["overgeneralizing"],
+    "themes": [
+      "rejection"
+    ],
+    "thinking_traps": [
+      "overgeneralizing"
+    ],
     "content_warnings": [],
     "transcript_excerpt": "Paste the transcript text for start..end here (scripts/fetch_transcript.py prints it)",
     "verified": false
+  },
+  {
+    "id": "rsc_NjUoVemlY6A_89",
+    "video_id": "NjUoVemlY6A",
+    "channel": "Raj Shamani Clips",
+    "title": "I Got Rejected In 50 Interviews - Dr Velumani | Raj Shamani Clips",
+    "start_seconds": 89,
+    "end_seconds": 162,
+    "speaker_context": "Founder of a large diagnostics company, recalling his first job search at 19",
+    "challenge": "After graduating he was rejected in almost 50 job interviews because every employer wanted experience he could not have yet.",
+    "how_they_coped": "He decided the rejections said more about the hiring process than about him, and later built a company that hired only freshers.",
+    "summary": "The speaker describes graduating at 19 and failing nearly 50 interviews because each employer asked for prior experience. Instead of concluding he was unemployable, he resolved that if he ever ran a company he would hire freshers, and he says he went on to employ 25,000 of them.",
+    "themes": [
+      "rejection",
+      "career uncertainty / job loss"
+    ],
+    "thinking_traps": [
+      "overgeneralizing",
+      "personalizing"
+    ],
+    "content_warnings": [],
+    "review_note": "Check the audio language: the English captions look machine-translated, so the original audio may be Tamil, Hindi or mixed. Drop it if participants won't understand it.",
+    "transcript_excerpt": "So at 19 years old, with a B.Sc First Class, I thought there are many enterprises, many companies, and factories in Coimbatore, I should get a job, but I kept failing in almost 50 interviews. The reason was that everyone was asking the same question: \"Do you have experience?\" You idiots, my exams ended in May. I am attending interviews in June. Where would I get experience from? It's almost like sitting in front of a girl you are likely to marry and asking her, \"How many children do you have?\" That's how irritating the question is. So in 1978, when I was 19, I made a decision. If I ever run my own company, I will only hire freshers and will not hire experienced people. Trust me, I have never recruited an experienced person into my organization. Really, I have employed 25,000 freshers. I don't think",
+    "verified": false,
+    "transcript_lines": [
+      [
+        86,
+        "Wow!"
+      ],
+      [
+        86,
+        "Acknowledged."
+      ],
+      [
+        89,
+        "So at 19 years old, with a B.Sc First"
+      ],
+      [
+        92,
+        "Class, I thought there are many"
+      ],
+      [
+        95,
+        "enterprises, many companies, and"
+      ],
+      [
+        97,
+        "factories in Coimbatore, I should get a"
+      ],
+      [
+        100,
+        "job, but I kept failing in almost 50"
+      ],
+      [
+        103,
+        "interviews. The reason was that"
+      ],
+      [
+        107,
+        "everyone was asking the same question:"
+      ],
+      [
+        110,
+        "\"Do you have experience?\" You idiots,"
+      ],
+      [
+        113,
+        "my exams ended in May. I am attending"
+      ],
+      [
+        117,
+        "interviews in June. Where would I get"
+      ],
+      [
+        120,
+        "experience from? It's almost like"
+      ],
+      [
+        125,
+        "sitting in front of a girl you are"
+      ],
+      [
+        127,
+        "likely to marry and asking her, \"How"
+      ],
+      [
+        129,
+        "many children do you have?\" That's how"
+      ],
+      [
+        134,
+        "irritating the question is. So in 1978,"
+      ],
+      [
+        138,
+        "when I was 19, I made a decision. If I"
+      ],
+      [
+        145,
+        "ever run my own company, I will only"
+      ],
+      [
+        148,
+        "hire freshers and will not hire"
+      ],
+      [
+        151,
+        "experienced people. Trust me, I have"
+      ],
+      [
+        154,
+        "never recruited an experienced person"
+      ],
+      [
+        157,
+        "into my organization. Really, I have"
+      ],
+      [
+        161,
+        "employed 25,000 freshers. I don't think"
+      ]
+    ]
+  },
+  {
+    "id": "doac_0iBxWzmZG-M_0",
+    "video_id": "0iBxWzmZG-M",
+    "channel": "The Diary Of A CEO Clips",
+    "title": "Airbnb CEO Reads Out A CRAZY Rejection Letter That An Investor Sent Him! | Brian Chesky",
+    "start_seconds": 0,
+    "end_seconds": 93,
+    "speaker_context": "Co-founder of Airbnb, looking back at early fundraising in 2008",
+    "challenge": "Early on, investors repeatedly rejected his startup, one saying the market opportunity was not large enough.",
+    "how_they_coped": "He kept going with the same idea and now sees that one rejection reflected that investor's view, not the idea's real potential.",
+    "summary": "Brian Chesky reads one of many rejection emails Airbnb received in 2008, which said the market was too small. He contrasts it with the size Airbnb later reached on essentially the same idea, and reflects that people with ambitious goals should expect rejection along the way.",
+    "themes": [
+      "rejection",
+      "failure/setbacks"
+    ],
+    "thinking_traps": [
+      "fortune telling",
+      "overgeneralizing"
+    ],
+    "content_warnings": [],
+    "review_note": "Clip ends mid-sentence; extend to about 0:98 if it cuts off awkwardly.",
+    "transcript_excerpt": "at the very beginning I saw this email which I think is really important because maybe it's the most important thing because there are going to be people uh starting companies now that are getting a lot of emails like that this is from August 1st 2008 we were by the way so let me give the context of this email so Jo Jo and I were trying to raise money for everyone trying to raise money I want you to know that Airbnb was trying to raise $150,000 at a 1.5 million doll I think post money valuation I'll give you that right now exactly and and here's one of many rejection letters hi Brian apologies for the delayed response we've had a chance to discuss internally and unfortunately don't think that it's right for fill in the blank investment firm from an investment perspective the potential Market opportunity did not seem large enough for a required model now I want you to just put in this perspective Airbnb handles nearly as much money as the entire GDP of the country of Croatia today one in about every $1,500 spent in the world about $1 spent on Airbnb that's a pretty large market and our business is pretty much the same idea as the idea that we proposed that person who said our Market opportunity wasn't large enough so there's probably a myriad of lessons in that aren't there and I think that it's a reminder that the world doesn't just change or at least doesn't just transform towards our dreams ideals",
+    "verified": false,
+    "transcript_lines": [
+      [
+        0,
+        "at the very"
+      ],
+      [
+        2,
+        "beginning I saw this"
+      ],
+      [
+        4,
+        "email which I think is really important"
+      ],
+      [
+        6,
+        "because maybe it's the most important"
+      ],
+      [
+        8,
+        "thing because there are going to be"
+      ],
+      [
+        9,
+        "people uh starting companies now that"
+      ],
+      [
+        11,
+        "are getting a lot of emails like that"
+      ],
+      [
+        14,
+        "this is from August 1st 2008 we were by"
+      ],
+      [
+        18,
+        "the way so let me give the context of"
+      ],
+      [
+        19,
+        "this email so Jo Jo and I were trying to"
+      ],
+      [
+        22,
+        "raise money for everyone trying to raise"
+      ],
+      [
+        23,
+        "money I want you to know that Airbnb was"
+      ],
+      [
+        26,
+        "trying to raise"
+      ],
+      [
+        27,
+        "$150,000 at a 1.5 million doll I think"
+      ],
+      [
+        31,
+        "post money valuation I'll give you that"
+      ],
+      [
+        33,
+        "right now exactly and and here's one of"
+      ],
+      [
+        37,
+        "many rejection letters hi Brian"
+      ],
+      [
+        39,
+        "apologies for the delayed response we've"
+      ],
+      [
+        42,
+        "had a chance to discuss internally and"
+      ],
+      [
+        44,
+        "unfortunately don't think that it's"
+      ],
+      [
+        45,
+        "right for fill in the blank investment"
+      ],
+      [
+        48,
+        "firm from an investment perspective the"
+      ],
+      [
+        50,
+        "potential Market opportunity did not"
+      ],
+      [
+        52,
+        "seem large enough for a required"
+      ],
+      [
+        55,
+        "model now I want you to just put in this"
+      ],
+      [
+        58,
+        "perspective Airbnb handles nearly as"
+      ],
+      [
+        60,
+        "much money as the entire GDP of the"
+      ],
+      [
+        62,
+        "country of Croatia today one in about"
+      ],
+      [
+        65,
+        "every $1,500 spent in the world about $1"
+      ],
+      [
+        67,
+        "spent on Airbnb that's a pretty large"
+      ],
+      [
+        70,
+        "market and our business is pretty much"
+      ],
+      [
+        72,
+        "the same idea as the idea that we"
+      ],
+      [
+        74,
+        "proposed that person who said our Market"
+      ],
+      [
+        77,
+        "opportunity wasn't large enough so"
+      ],
+      [
+        79,
+        "there's probably a myriad of lessons in"
+      ],
+      [
+        81,
+        "that aren't there and I think"
+      ],
+      [
+        84,
+        "that it's a reminder that the world"
+      ],
+      [
+        87,
+        "doesn't just change or at least doesn't"
+      ],
+      [
+        90,
+        "just transform towards our dreams ideals"
+      ]
+    ]
+  },
+  {
+    "id": "cw_I7-7hwPeBWA_0",
+    "video_id": "I7-7hwPeBWA",
+    "channel": "Chris Williamson",
+    "title": "How Do I Feel About Being 36 & Unmarried?",
+    "start_seconds": 0,
+    "end_seconds": 94,
+    "speaker_context": "Podcast host in his mid-30s answering a listener question",
+    "challenge": "Many of his friends are having children while he is 36, unmarried and asked whether he feels sad or behind.",
+    "how_they_coped": "He accepts that different people are on different timelines and focuses on how he has grown and on the life he is building.",
+    "summary": "Chris Williamson responds to a question about being 36 and unmarried while friends start families. He says he focused on different things when he was younger, feels he has grown a lot in recent years, and concludes that different people are on different timelines.",
+    "themes": [
+      "comparison / imposter feelings",
+      "career uncertainty / job loss"
+    ],
+    "thinking_traps": [
+      "comparing and despairing",
+      "should statements"
+    ],
+    "content_warnings": [
+      "strong language (bleeped)"
+    ],
+    "review_note": "",
+    "transcript_excerpt": "do you feel sad about being 36 and unmarried or without a life partner don't you want children you would be a good father well thank you for the nice like tap on the back after you beating me up and throwing me out the door uh do I feel sad about being 36 and unmarried or without a life partner don't you want children I can't wait to be a dad uh I really do want children the more that I think about it the more that I spend time around them a lot of my friends have had kids recently or are pregnant or whatever at the moment and uh I I'm fir up for it but I focused on different things when I was young and I focused on different things when I'm slightly less young as well and I hope I don't look back and regret it I don't think that I'm going to I'm intent on building a family that I'm really going to love but look you you can't do everything at once and uh I've hopefully done things that set up the future family that I create to be positions uh materially emotionally holy [bleep] even you know three years ago if I look at the person I was forget forget all of the objective metrics of everything just the subjective way that I showed up and what I knew about myself and uh I've made a big difference and I don't know whether I would have been able to do that whilst learning to swim or fly with a family at the same time uh different people on different timelines and um but I am aware and I am Expediting the timeline as best I can",
+    "verified": false,
+    "transcript_lines": [
+      [
+        0,
+        "do you feel sad about being 36 and"
+      ],
+      [
+        2,
+        "unmarried or without a life partner"
+      ],
+      [
+        4,
+        "don't you want children you would be a"
+      ],
+      [
+        5,
+        "good father well thank you for the nice"
+      ],
+      [
+        8,
+        "like tap on the back after you beating"
+      ],
+      [
+        11,
+        "me up and throwing me out the door uh do"
+      ],
+      [
+        13,
+        "I feel sad about being 36 and unmarried"
+      ],
+      [
+        15,
+        "or without a life partner don't you want"
+      ],
+      [
+        16,
+        "children I can't wait to be a dad uh I"
+      ],
+      [
+        18,
+        "really do want children the more that I"
+      ],
+      [
+        20,
+        "think about it the more that I spend"
+      ],
+      [
+        21,
+        "time around them a lot of my friends"
+      ],
+      [
+        23,
+        "have had kids recently or are pregnant"
+      ],
+      [
+        25,
+        "or whatever at the moment and uh I I'm"
+      ],
+      [
+        27,
+        "fir up for it but I focused on different"
+      ],
+      [
+        31,
+        "things when I was young and I focused on"
+      ],
+      [
+        33,
+        "different things when I'm slightly less"
+      ],
+      [
+        36,
+        "young as well and I hope I don't look"
+      ],
+      [
+        39,
+        "back and regret it I don't think that"
+      ],
+      [
+        41,
+        "I'm going to I'm intent on building a"
+      ],
+      [
+        45,
+        "family that I'm really going to love but"
+      ],
+      [
+        49,
+        "look you you can't do everything at once"
+      ],
+      [
+        51,
+        "and"
+      ],
+      [
+        52,
+        "uh I've hopefully done things that set"
+      ],
+      [
+        56,
+        "up the future family that I create to be"
+      ],
+      [
+        60,
+        "positions uh materially emotionally holy"
+      ],
+      [
+        63,
+        "[ __ ] even you know three years ago if I"
+      ],
+      [
+        65,
+        "look at the person I was forget forget"
+      ],
+      [
+        69,
+        "all of the objective metrics of"
+      ],
+      [
+        71,
+        "everything just the subjective way that"
+      ],
+      [
+        73,
+        "I showed up and what I knew about myself"
+      ],
+      [
+        75,
+        "and uh I've made a big difference and I"
+      ],
+      [
+        78,
+        "don't know whether I would have been"
+      ],
+      [
+        79,
+        "able to do that whilst learning to swim"
+      ],
+      [
+        82,
+        "or fly with a family at the same time uh"
+      ],
+      [
+        85,
+        "different people on different timelines"
+      ],
+      [
+        87,
+        "and um but I am aware and I am"
+      ],
+      [
+        91,
+        "Expediting the timeline as best I can"
+      ]
+    ]
+  },
+  {
+    "id": "cw_yBEfU-Ul_iI_0",
+    "video_id": "yBEfU-Ul_iI",
+    "channel": "Chris Williamson",
+    "title": "An Ode To People Who Don’t Believe In Themselves",
+    "start_seconds": 0,
+    "end_seconds": 93,
+    "speaker_context": "Podcast host reflecting on his own low self-belief",
+    "challenge": "He often doubts his talent, feels he is not working hard enough and fears never reaching his goals.",
+    "how_they_coped": "He learned that you can show up and make progress without first feeling confident; evidence from action comes before belief.",
+    "summary": "Chris Williamson lists lessons from living with low self-belief: you can doubt yourself, expect things to go badly and still succeed. He argues self-belief is overrated and that taking action anyway generates the evidence that eventually changes how you see yourself.",
+    "themes": [
+      "comparison / imposter feelings",
+      "academic pressure"
+    ],
+    "thinking_traps": [
+      "disqualifying the positive",
+      "fortune telling",
+      "labeling"
+    ],
+    "content_warnings": [],
+    "review_note": "More of a reflection than a story; check it still feels personal enough.",
+    "transcript_excerpt": "an Ode to people who don't believe in themselves what comes first belief or action do you need to believe that you can do a thing before you can do it fake it until you make it is one option but incredibly hard if you're introspective and have low self-belief and high standards so what about make it until you believe it here are some lessons I've learned you can believe you're not worthy of a thing and still attain it you can be adamant that your efforts are going to go badly and still succeed you can grip and grasp and fear and ruin the enjoyment and be totally unwarranted and things still go well you can have no self-belief and show up anyway you can want more for yourself without knowing exactly what that looks like you can doubt the process question your talent be uncertain that you're making progress disparage your accomplishments permanently feel like you're not working hard enough no matter how hard you work never give yourself a break fail to fully feel gratitude be terrified of never reaching your goals and still end up in a place that your 20-year-old self could not imagine you get to self-belief is overrated generate evidence says Ryan holiday and this resilience of doing good things in spite of you not believing in them or believing that they're going to happen uh is pretty miraculous that for all that I can say you need to I'm questioning whether or not it's virtuous to do something virtuous if you don't feel like you had any other choice ultimately you can get to a place",
+    "verified": false,
+    "transcript_lines": [
+      [
+        0,
+        "an Ode to people who don't believe in"
+      ],
+      [
+        2,
+        "themselves what comes first belief or"
+      ],
+      [
+        4,
+        "action do you need to believe that you"
+      ],
+      [
+        6,
+        "can do a thing before you can do it fake"
+      ],
+      [
+        9,
+        "it until you make it is one option but"
+      ],
+      [
+        11,
+        "incredibly hard if you're introspective"
+      ],
+      [
+        13,
+        "and have low self-belief and high"
+      ],
+      [
+        14,
+        "standards so what about make it until"
+      ],
+      [
+        17,
+        "you believe it here are some lessons"
+      ],
+      [
+        19,
+        "I've learned you can believe you're not"
+      ],
+      [
+        21,
+        "worthy of a thing and still attain it"
+      ],
+      [
+        24,
+        "you can be adamant that your efforts are"
+      ],
+      [
+        25,
+        "going to go badly and still succeed you"
+      ],
+      [
+        27,
+        "can grip and grasp and fear and ruin the"
+      ],
+      [
+        30,
+        "enjoyment and be totally unwarranted and"
+      ],
+      [
+        32,
+        "things still go well you can have no"
+      ],
+      [
+        35,
+        "self-belief and show up anyway you can"
+      ],
+      [
+        38,
+        "want more for yourself without knowing"
+      ],
+      [
+        39,
+        "exactly what that looks like you can"
+      ],
+      [
+        41,
+        "doubt the process question your talent"
+      ],
+      [
+        43,
+        "be uncertain that you're making progress"
+      ],
+      [
+        45,
+        "disparage your accomplishments"
+      ],
+      [
+        46,
+        "permanently feel like you're not working"
+      ],
+      [
+        48,
+        "hard enough no matter how hard you work"
+      ],
+      [
+        50,
+        "never give yourself a break fail to"
+      ],
+      [
+        51,
+        "fully feel gratitude be terrified of"
+      ],
+      [
+        53,
+        "never reaching your goals and still end"
+      ],
+      [
+        56,
+        "up in a place that your 20-year-old self"
+      ],
+      [
+        58,
+        "could not imagine you get to self-belief"
+      ],
+      [
+        61,
+        "is overrated generate evidence says Ryan"
+      ],
+      [
+        65,
+        "holiday and"
+      ],
+      [
+        69,
+        "this resilience of doing good things in"
+      ],
+      [
+        75,
+        "spite of you not believing in them or"
+      ],
+      [
+        77,
+        "believing that they're going to happen"
+      ],
+      [
+        79,
+        "uh is pretty miraculous that for all"
+      ],
+      [
+        82,
+        "that I can say you need"
+      ],
+      [
+        84,
+        "to I'm questioning whether or not it's"
+      ],
+      [
+        87,
+        "virtuous to do something virtuous if you"
+      ],
+      [
+        88,
+        "don't feel like you had any other"
+      ],
+      [
+        91,
+        "choice ultimately you can get to a place"
+      ]
+    ]
+  },
+  {
+    "id": "doac_SUot-AQ2cp8_0",
+    "video_id": "SUot-AQ2cp8",
+    "channel": "The Diary Of A CEO Clips",
+    "title": "How The Editor Of Vogue Used Imposter Syndrome To His Advantage",
+    "start_seconds": 0,
+    "end_seconds": 88,
+    "speaker_context": "Former editor of British Vogue, talking about his career",
+    "challenge": "He has always felt like an imposter and is so self-critical that he could not look at his own magazine issues for months.",
+    "how_they_coped": "He used the drive to improve as motivation, and later learned to let the self-criticism go and see his work from a different angle.",
+    "summary": "Edward Enninful says imposter syndrome and constant self-criticism pushed him to keep improving his work. He describes eventually reaching a point where he could let that feeling go, and the host asks how he found contentment instead of always deferring it to the next goal.",
+    "themes": [
+      "comparison / imposter feelings"
+    ],
+    "thinking_traps": [
+      "disqualifying the positive",
+      "all-or-nothing thinking"
+    ],
+    "content_warnings": [],
+    "review_note": "Stop by 1:28. Right after this the video moves on to loss, loneliness, drinking and drugs.",
+    "transcript_excerpt": "do you think you could have gotten here without your imposter syndrome if you didn't feel like a quote-unquote imposter would you be saying now no way I always say had I not had my imposter syndrome had I not had the need to be better I mean I never look at anything I've done and think this is amazing I'm always no I'm like how can I do better how can I make this better how can I make this issue better how can I make this better and that's really what's Driven me over these years even when an issue comes out of British book I don't look at it till two months later because I would literally see all the mistakes and and that's something I learned from from back then so my insecurities really that's what drove me that's what kept driving me not the successes it's the fact that think this wasn't good enough or that wasn't good enough or this could be better but I got to a point where I went okay you can you can let that go for now and yeah see things from a different angle but yeah my imposter syndrome definitely propelled me if you if you have that where you're looking at your work and you always are self-critical of it and you're always thinking about how you could have done it better how were you happy in the moment because that sounds like you're kind of deferring your enoughness the feeling that I'm enough and it's good enough and everything's fine off into the future behind the next goal so how do you become at that stage in your life how are you are you happy in the moment",
+    "verified": false,
+    "transcript_lines": [
+      [
+        0,
+        "do you think you could have gotten here"
+      ],
+      [
+        1,
+        "without your imposter syndrome if you"
+      ],
+      [
+        3,
+        "didn't feel like a quote-unquote"
+      ],
+      [
+        4,
+        "imposter would you be saying now no way"
+      ],
+      [
+        6,
+        "I always say had I not had my imposter"
+      ],
+      [
+        9,
+        "syndrome had I not had the need to be"
+      ],
+      [
+        12,
+        "better I mean"
+      ],
+      [
+        14,
+        "I never look at anything I've done and"
+      ],
+      [
+        16,
+        "think this is amazing I'm always no I'm"
+      ],
+      [
+        19,
+        "like how can I do better"
+      ],
+      [
+        22,
+        "how can I make this better how can I"
+      ],
+      [
+        24,
+        "make this issue better how can I make"
+      ],
+      [
+        26,
+        "this better and that's really what's"
+      ],
+      [
+        28,
+        "Driven me over these years"
+      ],
+      [
+        30,
+        "even when an issue comes out of British"
+      ],
+      [
+        32,
+        "book I don't look at it till two months"
+      ],
+      [
+        34,
+        "later because I would literally see all"
+      ],
+      [
+        37,
+        "the mistakes and and that's something I"
+      ],
+      [
+        39,
+        "learned from"
+      ],
+      [
+        40,
+        "from back then so my insecurities really"
+      ],
+      [
+        44,
+        "that's what drove me that's what kept"
+      ],
+      [
+        47,
+        "driving me not the successes"
+      ],
+      [
+        49,
+        "it's the fact that think this wasn't"
+      ],
+      [
+        52,
+        "good enough or that wasn't good enough"
+      ],
+      [
+        53,
+        "or this could be better"
+      ],
+      [
+        55,
+        "but I got to a point where I went okay"
+      ],
+      [
+        57,
+        "you can you can let that go for now and"
+      ],
+      [
+        61,
+        "yeah see things from a different angle"
+      ],
+      [
+        63,
+        "but yeah my imposter syndrome definitely"
+      ],
+      [
+        65,
+        "propelled me if you if you have that"
+      ],
+      [
+        67,
+        "where you're looking at your work and"
+      ],
+      [
+        68,
+        "you always are self-critical of it"
+      ],
+      [
+        71,
+        "and you're always thinking about how you"
+      ],
+      [
+        72,
+        "could have done it better how were you"
+      ],
+      [
+        74,
+        "happy in the moment because that sounds"
+      ],
+      [
+        76,
+        "like you're kind of deferring your"
+      ],
+      [
+        78,
+        "enoughness the feeling that I'm enough"
+      ],
+      [
+        80,
+        "and it's good enough and everything's"
+      ],
+      [
+        81,
+        "fine off into the future behind the next"
+      ],
+      [
+        83,
+        "goal so how do you become at that stage"
+      ],
+      [
+        85,
+        "in your life how are you are you happy"
+      ],
+      [
+        87,
+        "in the moment"
+      ]
+    ]
+  },
+  {
+    "id": "cw_vuuZIn_RXbM_131",
+    "video_id": "vuuZIn_RXbM",
+    "channel": "Chris Williamson",
+    "title": "How To Stop Feeling Like Such A Failure | Alex Hormozi",
+    "start_seconds": 131,
+    "end_seconds": 228,
+    "speaker_context": "Podcast host describing his own imposter syndrome",
+    "challenge": "Even when his business went well, he explained away every success as luck, timing or other people's work.",
+    "how_they_coped": "He realised his self-doubt persisted no matter how much evidence he gathered, so it reflected a habit of thinking rather than his real ability.",
+    "summary": "Chris Williamson explains how imposter syndrome let him credit market timing or staff for his business success instead of himself. Once he saw the doubt survive repeated proof of competence, he concluded it said nothing about his capability, an idea he calls imposter adaptation.",
+    "themes": [
+      "comparison / imposter feelings",
+      "academic pressure"
+    ],
+    "thinking_traps": [
+      "disqualifying the positive",
+      "labeling"
+    ],
+    "content_warnings": [],
+    "review_note": "",
+    "transcript_excerpt": "problem is this is something that I've seen as well a good example coming from a world where I was successful in business before I was successful personally um I have a skill set now and my capacity within this particular skill set and the performance of what that does are intrinsically linked right there's almost a linear relationship as I become better at networking with guests with recording with doing all of the other things the show increases when I run a business there were so many degrees of freedom between my inputs to the business and the success of the business that someone with like malignant imposter syndrome could always explain away how things had gone well so I would say oh it's because we timed the market right oh it was because of like this member of staff that we brought in I mean I trained him but really he would have been great without me or whatever and um self-doubt can sort of wheel its way in in very sort of Nefarious ways when you do that um then switching to something where you have a relatively undeniable stack of proof even undeniable to the part of you that wants to deny proof right which is that imposter syndrome after a little while it's just a crushing weight that you cut I call it imposter adaptation so you know if you continue to disprove your imposter syndrome in the real world and it persists you have to admit to yourself that it's got nothing to do with your capabilities and everything to do with your addiction to feeling like an imposter this is just a trend of how you think about the world you're looking for competent you have competence without confidence which is a lack of belief and confidence without competency self-delusion right so you need to have this balance between the two but people when they say well surely bill",
+    "verified": false,
+    "transcript_lines": [
+      [
+        129,
+        "have been that quote from you and the"
+      ],
+      [
+        131,
+        "problem is this is something that I've"
+      ],
+      [
+        133,
+        "seen as well a good example coming from"
+      ],
+      [
+        135,
+        "a world where I was successful in"
+      ],
+      [
+        137,
+        "business before I was successful"
+      ],
+      [
+        138,
+        "personally"
+      ],
+      [
+        140,
+        "um I have a skill set now and my"
+      ],
+      [
+        143,
+        "capacity within this particular skill"
+      ],
+      [
+        145,
+        "set and the performance of what that"
+      ],
+      [
+        147,
+        "does are intrinsically linked right"
+      ],
+      [
+        149,
+        "there's almost a linear relationship as"
+      ],
+      [
+        151,
+        "I become better at networking with"
+      ],
+      [
+        153,
+        "guests with recording with doing all of"
+      ],
+      [
+        154,
+        "the other things the show increases when"
+      ],
+      [
+        157,
+        "I run a business there were so many"
+      ],
+      [
+        158,
+        "degrees of freedom between my inputs to"
+      ],
+      [
+        160,
+        "the business and the success of the"
+      ],
+      [
+        162,
+        "business that someone with like"
+      ],
+      [
+        164,
+        "malignant imposter syndrome could always"
+      ],
+      [
+        167,
+        "explain away how things had gone well so"
+      ],
+      [
+        169,
+        "I would say oh it's because we timed the"
+      ],
+      [
+        170,
+        "market right oh it was because of like"
+      ],
+      [
+        172,
+        "this member of staff that we brought in"
+      ],
+      [
+        174,
+        "I mean I trained him but really he would"
+      ],
+      [
+        175,
+        "have been great without me or whatever"
+      ],
+      [
+        176,
+        "and um self-doubt can sort of wheel its"
+      ],
+      [
+        179,
+        "way in in very sort of Nefarious ways"
+      ],
+      [
+        182,
+        "when you do that"
+      ],
+      [
+        183,
+        "um then switching to something where you"
+      ],
+      [
+        186,
+        "have a relatively undeniable stack of"
+      ],
+      [
+        189,
+        "proof even undeniable to the part of you"
+      ],
+      [
+        191,
+        "that wants to deny proof right which is"
+      ],
+      [
+        193,
+        "that imposter syndrome"
+      ],
+      [
+        195,
+        "after a little while it's just a"
+      ],
+      [
+        197,
+        "crushing weight that you cut I call it"
+      ],
+      [
+        199,
+        "imposter adaptation so you know if you"
+      ],
+      [
+        202,
+        "continue to disprove your imposter"
+      ],
+      [
+        204,
+        "syndrome in the real world and it"
+      ],
+      [
+        205,
+        "persists you have to admit to yourself"
+      ],
+      [
+        207,
+        "that it's got nothing to do with your"
+      ],
+      [
+        208,
+        "capabilities and everything to do with"
+      ],
+      [
+        210,
+        "your addiction to feeling like an"
+      ],
+      [
+        211,
+        "imposter this is just a trend of how you"
+      ],
+      [
+        214,
+        "think about the world you're looking for"
+      ],
+      [
+        216,
+        "competent you have competence without"
+      ],
+      [
+        218,
+        "confidence which is a lack of belief and"
+      ],
+      [
+        221,
+        "confidence without competency"
+      ],
+      [
+        223,
+        "self-delusion right so you need to have"
+      ],
+      [
+        225,
+        "this balance between the two but people"
+      ],
+      [
+        227,
+        "when they say well surely bill"
+      ]
+    ]
+  },
+  {
+    "id": "cw_6lXopPeqiBM_86",
+    "video_id": "6lXopPeqiBM",
+    "channel": "Chris Williamson",
+    "title": "Jordan Peterson - Overcoming Imposter Syndrome",
+    "start_seconds": 86,
+    "end_seconds": 177,
+    "speaker_context": "Psychologist and former university professor",
+    "challenge": "Students in his classes were afraid to ask questions because they thought it would reveal they were the only one who did not understand.",
+    "how_they_coped": "He explains that feeling like a beginner is normal after any step up, and that asking a question usually helps half the room.",
+    "summary": "Jordan Peterson says feeling like an imposter after a new step, such as starting graduate school, is a sign of good sense rather than incompetence. He describes students afraid to ask questions and notes that others usually share the same question, and that you only have to be ignorant once.",
+    "themes": [
+      "academic pressure",
+      "comparison / imposter feelings"
+    ],
+    "thinking_traps": [
+      "mind reading",
+      "labeling"
+    ],
+    "content_warnings": [],
+    "review_note": "An expert's view with a classroom example rather than a personal story.",
+    "transcript_excerpt": "to understand that everyone with any sense who isn't narcissistic feels that and it's actually an indication of your mental health and your competence as long as that doesn't become crippling it shouldn't knock you out i'm such a phony well don't be a phony that's the first thing if you're dealing with competent people and you admit your ignorance the competent people never judge you harshly for that as long as you've been paying attention so in my classes for example people were often afraid to ask questions and so sometimes i would point to people and ask them if they had a question especially the quieter types and they'd be afraid to ask the question because they're revealing their ignorance and they would assume they're the only person in the room that's that ignorant but they're not because if they were paying attention and they had a question the probability that half the class had that question was really high that's different if you're not paying attention and so you can be ignorant you can be an ignorant newbie and you can even ask the questions that are necessary to ask in that position and sort of reveal your inadequacy and as long as you're dealing with competent people and you've been paying attention they're they're just going to answer your questions and then you only have to be ignorant once that's the thing about asking a stupid question you only have to ask it once then you're no longer stupid to well balanced people that intellectual humbleness is endearing right really endearing yes so one of the things that i want just because they're always asking questions too they always have impostor syndrome too",
+    "verified": false,
+    "transcript_lines": [
+      [
+        84,
+        "not a problem you first of all you have"
+      ],
+      [
+        86,
+        "to understand that"
+      ],
+      [
+        88,
+        "everyone with any sense who isn't"
+      ],
+      [
+        89,
+        "narcissistic feels that and it's"
+      ],
+      [
+        91,
+        "actually an indication of your mental"
+      ],
+      [
+        93,
+        "health and your competence as long as"
+      ],
+      [
+        95,
+        "that doesn't become crippling it"
+      ],
+      [
+        97,
+        "shouldn't knock you out i'm such a phony"
+      ],
+      [
+        99,
+        "well don't be a phony that's the first"
+      ],
+      [
+        100,
+        "thing"
+      ],
+      [
+        102,
+        "if you're dealing with competent people"
+      ],
+      [
+        105,
+        "and you admit your ignorance the"
+      ],
+      [
+        107,
+        "competent people never judge you harshly"
+      ],
+      [
+        109,
+        "for that"
+      ],
+      [
+        110,
+        "as long as you've been paying attention"
+      ],
+      [
+        113,
+        "so in my classes for example people were"
+      ],
+      [
+        115,
+        "often afraid to ask questions and so"
+      ],
+      [
+        117,
+        "sometimes i would point to people and"
+      ],
+      [
+        119,
+        "ask them if they had a question"
+      ],
+      [
+        120,
+        "especially the quieter types"
+      ],
+      [
+        122,
+        "and they'd be afraid to ask the question"
+      ],
+      [
+        124,
+        "because they're revealing their"
+      ],
+      [
+        126,
+        "ignorance and they would assume they're"
+      ],
+      [
+        127,
+        "the only person in the room that's that"
+      ],
+      [
+        129,
+        "ignorant but they're not because if they"
+      ],
+      [
+        131,
+        "were paying attention and they had a"
+      ],
+      [
+        133,
+        "question the probability that half the"
+      ],
+      [
+        134,
+        "class had that question was really high"
+      ],
+      [
+        137,
+        "that's different if you're not paying"
+      ],
+      [
+        138,
+        "attention and so you can be"
+      ],
+      [
+        141,
+        "ignorant you can be an ignorant newbie"
+      ],
+      [
+        143,
+        "and you can even ask the questions that"
+      ],
+      [
+        145,
+        "are necessary to ask in that position"
+      ],
+      [
+        147,
+        "and sort of reveal your inadequacy and"
+      ],
+      [
+        149,
+        "as long as you're dealing with competent"
+      ],
+      [
+        151,
+        "people"
+      ],
+      [
+        152,
+        "and you've been paying attention they're"
+      ],
+      [
+        154,
+        "they're just going to answer your"
+      ],
+      [
+        155,
+        "questions and then you only have to be"
+      ],
+      [
+        156,
+        "ignorant once"
+      ],
+      [
+        158,
+        "that's the thing about asking"
+      ],
+      [
+        160,
+        "a stupid question"
+      ],
+      [
+        162,
+        "you only have to ask it once then you're"
+      ],
+      [
+        164,
+        "no longer stupid to well balanced people"
+      ],
+      [
+        167,
+        "that intellectual humbleness is"
+      ],
+      [
+        168,
+        "endearing right really endearing yes so"
+      ],
+      [
+        171,
+        "one of the things that i want just"
+      ],
+      [
+        173,
+        "because they're always asking questions"
+      ],
+      [
+        175,
+        "too they always have impostor syndrome"
+      ],
+      [
+        176,
+        "too"
+      ]
+    ]
+  },
+  {
+    "id": "rsc_thwpE6xN0dE_63",
+    "video_id": "thwpE6xN0dE",
+    "channel": "Raj Shamani Clips",
+    "title": "How to Become a Confident Public Speaker | Vinh Giang | Raj Shamani Clips",
+    "start_seconds": 63,
+    "end_seconds": 190,
+    "speaker_context": "Communication coach recalling starting school in Australia at age five",
+    "challenge": "English was his third language; he could not understand classmates, ate lunch alone hidden in the toilets and believed he would never fit in.",
+    "how_they_coped": "Another boy found him, befriended him and started teaching him English, which slowly brought him out of hiding.",
+    "summary": "Vinh Giang describes starting school unable to speak English, hiding in the toilets to eat so no one saw him alone, and hearing classmates laugh at him. He says he believed it would be like that forever, until a classmate named Lucas befriended him and began teaching him English.",
+    "themes": [
+      "loneliness",
+      "starting over"
+    ],
+    "thinking_traps": [
+      "fortune telling",
+      "catastrophizing"
+    ],
+    "content_warnings": [
+      "mentions being teased at school"
+    ],
+    "review_note": "About 2 minutes, slightly over the 120 s guideline. Could start at 1:10 instead.",
+    "transcript_excerpt": "years old. And I not only was not aware of how I currently communicate, I had no idea what other people were saying. So I don't know if you've ever experienced this, but I was in a situation where I was at school. I had no idea what they were saying to me. I had no idea what the teachers wanted me to do. And I had no way of interacting with them. And I know I remember the the moment where it all kind of collapsed on me was my mom would always make me these beautiful egg, cucumber, and soy sauce sandwiches, and I love them. And I was so embarrassed to be seen alone that I would eat in the toilets. And I sat by myself in the toilet, closed the door, and it it just stunk in the toilets. And I remember the smell and trying to eat my food and And I Why? to to hide. I didn't want to be seen alone. And when they saw me, I I I I I I couldn't understand what they were saying, but based on the in which they used, I could tell it was mean. You know, you can, you can sense that it was mean, even though you can't understand. And then I put two and two together. I could hear them say my name, and then I could hear them laugh because I was eating in the toilets. So I think I I then felt discouraged because I felt like I'm never going to be able to do this. So I think there's a step before self-awareness, and it's that I believed it wasn't possible. I believed that I'm doomed. I believed this is the way it was going to be forever. And then I was lucky because that kid then found another kid, and his name was Lucas. He's a Polish kid. And I wrote about it in my book because Lucas was a Polish kid that for some reason found me hiding. Sometimes I would hide behind bushes, and he found me hiding, and he he pulled me out, and he started And again, I I recognized it was friendly because of the way he spoke. I could hear it in his voice. I could hear it in the melody. And he started teaching me English. A Polish kid that barely knew English himself was teaching a Vietnamese kid who bloody knew no English. And it was his kindness, his compassion that brought me out of the shadows. And that's where I started to learn",
+    "verified": false,
+    "transcript_lines": [
+      [
+        60,
+        "And I spoke it at home. That's all I"
+      ],
+      [
+        61,
+        "spoke. So I got to school. I was five"
+      ],
+      [
+        63,
+        "years old."
+      ],
+      [
+        64,
+        "And"
+      ],
+      [
+        66,
+        "I not only was not aware of how I"
+      ],
+      [
+        68,
+        "currently communicate,"
+      ],
+      [
+        69,
+        "I had no idea what other people were"
+      ],
+      [
+        72,
+        "saying."
+      ],
+      [
+        73,
+        "So I don't know if you've ever"
+      ],
+      [
+        74,
+        "experienced this, but I was in a"
+      ],
+      [
+        75,
+        "situation where I was at school. I had"
+      ],
+      [
+        77,
+        "no idea what they were saying to me. I"
+      ],
+      [
+        78,
+        "had no idea what the teachers wanted me"
+      ],
+      [
+        79,
+        "to do. And I had no way of interacting"
+      ],
+      [
+        82,
+        "with them."
+      ],
+      [
+        83,
+        "And I know I remember the the moment"
+      ],
+      [
+        86,
+        "where"
+      ],
+      [
+        87,
+        "it all kind of collapsed on me was"
+      ],
+      [
+        90,
+        "my mom would always make me these"
+      ],
+      [
+        91,
+        "beautiful egg, cucumber, and soy sauce"
+      ],
+      [
+        94,
+        "sandwiches, and I love them."
+      ],
+      [
+        96,
+        "And"
+      ],
+      [
+        98,
+        "I was so embarrassed to be seen alone"
+      ],
+      [
+        101,
+        "that I would eat in the toilets. And I"
+      ],
+      [
+        103,
+        "sat by myself in the toilet, closed the"
+      ],
+      [
+        104,
+        "door, and it it just stunk in the"
+      ],
+      [
+        106,
+        "toilets. And I remember the smell and"
+      ],
+      [
+        108,
+        "trying to eat my food and"
+      ],
+      [
+        110,
+        "And I Why?"
+      ],
+      [
+        111,
+        "to to hide. I didn't want to be seen"
+      ],
+      [
+        113,
+        "alone. And when they saw me, I"
+      ],
+      [
+        116,
+        "I I I I I couldn't understand what they"
+      ],
+      [
+        118,
+        "were saying, but based on the in which"
+      ],
+      [
+        120,
+        "they used, I could tell it was mean."
+      ],
+      [
+        122,
+        "You know, you can, you can sense that it"
+      ],
+      [
+        124,
+        "was mean, even though you can't"
+      ],
+      [
+        125,
+        "understand. And then I put two and two"
+      ],
+      [
+        127,
+        "together. I could hear them say my name,"
+      ],
+      [
+        129,
+        "and then I could hear them laugh"
+      ],
+      [
+        131,
+        "because I was eating in the toilets."
+      ],
+      [
+        132,
+        "So I think I"
+      ],
+      [
+        134,
+        "I then felt discouraged because I felt"
+      ],
+      [
+        136,
+        "like"
+      ],
+      [
+        137,
+        "I'm never going to be able to do this."
+      ],
+      [
+        139,
+        "So I think there's a step before"
+      ],
+      [
+        140,
+        "self-awareness, and it's that"
+      ],
+      [
+        143,
+        "I believed it wasn't possible. I"
+      ],
+      [
+        144,
+        "believed that I'm doomed. I believed"
+      ],
+      [
+        146,
+        "this is the way it was going to be"
+      ],
+      [
+        147,
+        "forever."
+      ],
+      [
+        148,
+        "And then I was lucky because that kid"
+      ],
+      [
+        150,
+        "then found another kid, and his name was"
+      ],
+      [
+        152,
+        "Lucas. He's a Polish kid."
+      ],
+      [
+        155,
+        "And I wrote about it in my book because"
+      ],
+      [
+        157,
+        "Lucas was a Polish kid that"
+      ],
+      [
+        160,
+        "for some reason"
+      ],
+      [
+        162,
+        "found me hiding."
+      ],
+      [
+        164,
+        "Sometimes I would hide behind bushes,"
+      ],
+      [
+        166,
+        "and he found me hiding, and he he pulled"
+      ],
+      [
+        167,
+        "me out, and he started And again, I I"
+      ],
+      [
+        169,
+        "recognized it was friendly because of"
+      ],
+      [
+        170,
+        "the way he spoke. I could hear it in his"
+      ],
+      [
+        172,
+        "voice. I could hear it in the melody."
+      ],
+      [
+        174,
+        "And he started teaching me English."
+      ],
+      [
+        177,
+        "A Polish kid that barely knew English"
+      ],
+      [
+        179,
+        "himself was teaching a Vietnamese kid"
+      ],
+      [
+        181,
+        "who bloody knew no English."
+      ],
+      [
+        183,
+        "And it was his kindness, his compassion"
+      ],
+      [
+        187,
+        "that brought me out of the shadows."
+      ],
+      [
+        189,
+        "And that's where I started to learn"
+      ]
+    ]
+  },
+  {
+    "id": "rsc_thwpE6xN0dE_426",
+    "video_id": "thwpE6xN0dE",
+    "channel": "Raj Shamani Clips",
+    "title": "How to Become a Confident Public Speaker | Vinh Giang | Raj Shamani Clips",
+    "start_seconds": 426,
+    "end_seconds": 462,
+    "speaker_context": "Communication coach reflecting on how he learned to speak confidently",
+    "challenge": "He used to believe speaking well was simply impossible for him.",
+    "how_they_coped": "He realised communication is a set of learnable skills, and learned them one at a time.",
+    "summary": "Vinh Giang says his starting belief was that speaking well was impossible for him, until he understood that every part of it is a skill anyone can learn. He describes everything he does now as a series of skills picked up along the way.",
+    "themes": [
+      "failure/setbacks",
+      "comparison / imposter feelings"
+    ],
+    "thinking_traps": [
+      "fortune telling",
+      "labeling"
+    ],
+    "content_warnings": [],
+    "review_note": "Short (36 s). Could start earlier, around 6:05, to include learning the mouth movements.",
+    "transcript_excerpt": ">> Mm. >> Just learning that, oh my goodness, I didn't even know it was about mouth movements. But here's the scary thing. When I didn't understand that, my my baseline was it's impossible. >> Mm. >> It's through first of all understanding that everything is a series of skills that anybody can learn. Everything is. It's like you getting to where you are. You know, if you were to tell someone how did you do it, there are skills you have to learn that anybody can learn. >> True. >> And everything I'm doing now is just a series of skills that I've learned along the way. But that's where it all started.",
+    "verified": false,
+    "transcript_lines": [
+      [
+        423,
+        "other people and through spending time"
+      ],
+      [
+        424,
+        "with the speech pathologist."
+      ],
+      [
+        426,
+        ">> Mm."
+      ],
+      [
+        426,
+        ">> Just learning that, oh my goodness, I"
+      ],
+      [
+        428,
+        "didn't even know it was about mouth"
+      ],
+      [
+        430,
+        "movements."
+      ],
+      [
+        431,
+        "But here's the scary thing."
+      ],
+      [
+        434,
+        "When I didn't understand that,"
+      ],
+      [
+        436,
+        "my"
+      ],
+      [
+        438,
+        "my baseline was"
+      ],
+      [
+        440,
+        "it's impossible."
+      ],
+      [
+        441,
+        ">> Mm."
+      ],
+      [
+        442,
+        ">> It's through first of all understanding"
+      ],
+      [
+        444,
+        "that everything is a series of skills"
+      ],
+      [
+        446,
+        "that anybody can learn."
+      ],
+      [
+        448,
+        "Everything is. It's like you getting to"
+      ],
+      [
+        450,
+        "where you are."
+      ],
+      [
+        451,
+        "You know, if you were to tell someone"
+      ],
+      [
+        452,
+        "how did you do it,"
+      ],
+      [
+        453,
+        "there are skills you have to learn that"
+      ],
+      [
+        455,
+        "anybody can learn."
+      ],
+      [
+        456,
+        ">> True."
+      ],
+      [
+        457,
+        ">> And everything I'm doing now is just a"
+      ],
+      [
+        458,
+        "series of skills that I've learned along"
+      ],
+      [
+        460,
+        "the way."
+      ],
+      [
+        461,
+        "But that's where it all started."
+      ]
+    ]
+  },
+  {
+    "id": "rsc_0TujxhKppMM_245",
+    "video_id": "0TujxhKppMM",
+    "channel": "Raj Shamani Clips",
+    "title": "How to Feel Less Lonely Even When You’re Alone? | Adam Grant | Raj Shamani Clips",
+    "start_seconds": 245,
+    "end_seconds": 300,
+    "speaker_context": "Organisational psychologist describing his daughter's experience",
+    "challenge": "His daughter changed schools as a teenager and could not break into friend groups that had been together for years.",
+    "how_they_coped": "At college she realised that if she could not find her group she could form one, by inviting a few people with shared interests to meet.",
+    "summary": "Adam Grant tells how his daughter struggled to join existing friend groups after changing schools, then discovered at college that she could create her own group. He suggests finding a few people with a shared interest and inviting them to show up together.",
+    "themes": [
+      "loneliness",
+      "starting over"
+    ],
+    "thinking_traps": [
+      "overgeneralizing",
+      "fortune telling"
+    ],
+    "content_warnings": [],
+    "review_note": "",
+    "transcript_excerpt": "I had a conversation with my daughter about uh how hard it is to change actually I have a short I have a shorter version of the story. Let's try this. So, my daughter changed schools as a teenager. >> Okay. >> And we had a lot of conversations about how hard it is to break into a friend group that's been together already for years. >> True. >> And she she felt like she couldn't find her group. And then she went to college and realized she could form her group. And it was such a lightbulb moment and I do think that this is one of the keys to isolation. This is one of the ways to to fight loneliness is to say, if you cannot find your group, then it's time to form your group. And all you need to do is find a few people that you share a hobby with or you share a mission with and invite them to show up together and and see how it goes.",
+    "verified": false,
+    "transcript_lines": [
+      [
+        243,
+        "I we one of my daughters"
+      ],
+      [
+        245,
+        "I had a conversation with my daughter"
+      ],
+      [
+        246,
+        "about uh how hard it is to change"
+      ],
+      [
+        251,
+        "actually I have a short I have a shorter"
+      ],
+      [
+        252,
+        "version of the story. Let's try this."
+      ],
+      [
+        254,
+        "So, my daughter changed schools"
+      ],
+      [
+        256,
+        "as a teenager."
+      ],
+      [
+        257,
+        ">> Okay."
+      ],
+      [
+        258,
+        ">> And we had a lot of conversations about"
+      ],
+      [
+        260,
+        "how hard it is to break into a friend"
+      ],
+      [
+        262,
+        "group that's been together already for"
+      ],
+      [
+        264,
+        "years."
+      ],
+      [
+        265,
+        ">> True."
+      ],
+      [
+        266,
+        ">> And she she felt like she couldn't find"
+      ],
+      [
+        269,
+        "her group."
+      ],
+      [
+        271,
+        "And then she went to college and"
+      ],
+      [
+        272,
+        "realized she could form her group."
+      ],
+      [
+        275,
+        "And it was such a lightbulb moment and"
+      ],
+      [
+        278,
+        "I do think that this is one of the keys"
+      ],
+      [
+        280,
+        "to isolation. This is one of the ways to"
+      ],
+      [
+        283,
+        "to fight loneliness is to say, if you"
+      ],
+      [
+        285,
+        "cannot find your group, then it's time"
+      ],
+      [
+        288,
+        "to form your group. And all you need to"
+      ],
+      [
+        290,
+        "do is find a few people that you share a"
+      ],
+      [
+        293,
+        "hobby with or you share a mission with"
+      ],
+      [
+        296,
+        "and invite them to show up together and"
+      ],
+      [
+        298,
+        "and see how it goes."
+      ]
+    ]
+  },
+  {
+    "id": "doac_98tEHRQGN1Q_53",
+    "video_id": "98tEHRQGN1Q",
+    "channel": "The Diary Of A CEO Clips",
+    "title": "Why You Have No Friends... | Simon Sinek",
+    "start_seconds": 53,
+    "end_seconds": 120,
+    "speaker_context": "Author and speaker reflecting on how people treat their friendships",
+    "challenge": "He admits that he, like most people, cancels on friends when work comes up because he assumes they will understand.",
+    "how_they_coped": "He argues friendship needs intention, and that friends drifting or going quiet is often about priorities and busyness rather than not caring.",
+    "summary": "Simon Sinek says friends are there when you reach out, but admits that people, himself included, keep bumping friends for work because they assume friends will understand. He calls for treating friendships with the same intention as other commitments.",
+    "themes": [
+      "loneliness"
+    ],
+    "thinking_traps": [
+      "mind reading",
+      "personalizing"
+    ],
+    "content_warnings": [],
+    "review_note": "Fits 'friend didn't reply': shows friends often go quiet from busyness, not dislike.",
+    "transcript_excerpt": "you will not feel lonely you may have moments of loneliness and in those periods you will pick up the phone and say friend I need you I'm lonely and your friends will be there you will feel not alone right or um and you and I've talked about this about you will feel that someone will get in the mud with you and I think the problem is we don't give intention to Friendship we so think about it and you and I are both guilty of this in fact I would argue that everybody's guilty of this which is we've got plans booked with a friend let's call it a lunch a work thing comes up we call up the friend I got to work thing and the reason we keep bumping our friends is cuz they'll understand they're our friends so why aren't we prioritizing our friendships why aren't we saying to the work thing I'm sorry I've got a thing I've got if we had another meeting we would say sorry I've I've got an appointment I can't make it so why don't we treat our friends with the same intentionality that we treat any other meeting so one of the things that will did for a friend that I thought was genius brilliant beautiful will gadera who I'm writing the book with",
+    "verified": false,
+    "transcript_lines": [
+      [
+        50,
+        "feel lonely if you have good friendship"
+      ],
+      [
+        53,
+        "you will not feel lonely you may have"
+      ],
+      [
+        56,
+        "moments of loneliness and in those"
+      ],
+      [
+        58,
+        "periods you will pick up the phone and"
+      ],
+      [
+        59,
+        "say"
+      ],
+      [
+        60,
+        "friend I need you I'm lonely and your"
+      ],
+      [
+        63,
+        "friends will be there you will feel not"
+      ],
+      [
+        65,
+        "alone right or um and you and I've"
+      ],
+      [
+        68,
+        "talked about this about you will feel"
+      ],
+      [
+        69,
+        "that someone will get in the mud with"
+      ],
+      [
+        70,
+        "you and I think the problem is we don't"
+      ],
+      [
+        73,
+        "give intention to Friendship we so think"
+      ],
+      [
+        77,
+        "about it and you and I are both guilty"
+      ],
+      [
+        78,
+        "of this in fact I would argue that"
+      ],
+      [
+        80,
+        "everybody's guilty of this which is"
+      ],
+      [
+        82,
+        "we've got plans booked with a friend"
+      ],
+      [
+        85,
+        "let's call it a lunch a work thing comes"
+      ],
+      [
+        87,
+        "up we call up the friend I got to work"
+      ],
+      [
+        90,
+        "thing and the reason we keep bumping our"
+      ],
+      [
+        92,
+        "friends is cuz they'll understand"
+      ],
+      [
+        93,
+        "they're our"
+      ],
+      [
+        94,
+        "friends so why aren't we prioritizing"
+      ],
+      [
+        97,
+        "our friendships why aren't we saying to"
+      ],
+      [
+        99,
+        "the work thing I'm sorry I've got a"
+      ],
+      [
+        101,
+        "thing I've got if we had another meeting"
+      ],
+      [
+        103,
+        "we would say sorry I've I've got an"
+      ],
+      [
+        105,
+        "appointment I can't make it so why don't"
+      ],
+      [
+        107,
+        "we treat our friends with the same"
+      ],
+      [
+        110,
+        "intentionality that we treat any other"
+      ],
+      [
+        112,
+        "meeting so one of the things that will"
+      ],
+      [
+        114,
+        "did for a friend that I thought was"
+      ],
+      [
+        115,
+        "genius brilliant beautiful will gadera"
+      ],
+      [
+        118,
+        "who I'm writing the book with"
+      ]
+    ]
+  },
+  {
+    "id": "doac_V6mZJRb9MZY_894",
+    "video_id": "V6mZJRb9MZY",
+    "channel": "The Diary Of A CEO",
+    "title": "Bear Grylls: Man VS Failure, Anxiety & Imposter Syndrome | E155",
+    "start_seconds": 894,
+    "end_seconds": 994,
+    "speaker_context": "Adventurer and former special forces soldier remembering school sport",
+    "challenge": "At school he was not good enough for the football team; his job was linesman, bringing on the oranges at half time.",
+    "how_they_coped": "He kept showing up and doing his best anyway, and believes that quiet persistence built the resilience that mattered later in life.",
+    "summary": "Bear Grylls recalls being excited just to be picked as linesman for a lower football team, with his dad cheering from the sideline. He reflects that school awards often miss the kids who never win but keep going, and that those people often do better later. 'Don't peak at 14.'",
+    "themes": [
+      "rejection",
+      "failure/setbacks"
+    ],
+    "thinking_traps": [
+      "comparing and despairing",
+      "all-or-nothing thinking"
+    ],
+    "content_warnings": [],
+    "review_note": "Strong fit for 'didn't make the team'.",
+    "transcript_excerpt": "resilience is that muscle and you build it by failing and trying to stay positive and trying to get back your feet and going again you know i look back and i remember being uh really excited about being picked for the fourth eleven football team as a linesman it wasn't even in the team you know and it was like my job was to bring on the oranges uh half time you know but it was like and i remember my dad was the only dad on the side of the pitch cheering me on i thought it was so embarrassing he's not i'm not even in the team and dad said you know he's come to kind of but actually those little steps of like i'm gonna do this i'm gonna bring on those oranges and you know you're never gonna forget it's gonna be great and it's incremental tiny little things but having to fight for things you know so how often do we see at school though the the school hero actually in life doesn't always do that brilliantly and why is that it's because they've got you know schools rewarded that but they've never tested this you know where little johnny who doesn't have that doesn't get the awards it's a linesman brings on the oranges yeah whatever it is struggles doesn't even get noticed never wins anything but never gives up and keeps doing his best and still doesn't really get noticed but doesn't matter but when he leaves school this might not be the biggest thing but this is like ninja like you know that that resilience muscle inside is strong and as you know and as i know in life that's the one that is going to carry you further and and the unseen people at school often do better in life it's like don't peak too early don't peak at 14.",
+    "verified": false,
+    "transcript_lines": [
+      [
+        891,
+        "god-given gift to someone be resilient"
+      ],
+      [
+        894,
+        "resilience is that muscle and you build"
+      ],
+      [
+        897,
+        "it by failing and trying to stay"
+      ],
+      [
+        899,
+        "positive and trying to get back your"
+      ],
+      [
+        900,
+        "feet and going again you know i look"
+      ],
+      [
+        902,
+        "back and"
+      ],
+      [
+        903,
+        "i remember being uh really excited about"
+      ],
+      [
+        905,
+        "being picked for the"
+      ],
+      [
+        907,
+        "fourth eleven football team as a"
+      ],
+      [
+        909,
+        "linesman"
+      ],
+      [
+        910,
+        "it wasn't even in the team you know"
+      ],
+      [
+        912,
+        "and it was like my job was to bring on"
+      ],
+      [
+        914,
+        "the oranges uh half time"
+      ],
+      [
+        916,
+        "you know but it was like and i remember"
+      ],
+      [
+        918,
+        "my dad was the only dad on the side of"
+      ],
+      [
+        920,
+        "the pitch cheering me on i thought it"
+      ],
+      [
+        921,
+        "was so embarrassing he's not i'm not"
+      ],
+      [
+        922,
+        "even in the team and dad said you know"
+      ],
+      [
+        925,
+        "he's come to kind of"
+      ],
+      [
+        927,
+        "but actually those little steps of like"
+      ],
+      [
+        929,
+        "i'm gonna do this i'm gonna bring on"
+      ],
+      [
+        931,
+        "those oranges and you know you're never"
+      ],
+      [
+        932,
+        "gonna forget it's gonna be great"
+      ],
+      [
+        935,
+        "and it's"
+      ],
+      [
+        936,
+        "incremental tiny little things"
+      ],
+      [
+        938,
+        "but"
+      ],
+      [
+        939,
+        "having to fight for things you know so"
+      ],
+      [
+        940,
+        "how often do we see at school though the"
+      ],
+      [
+        943,
+        "the school hero"
+      ],
+      [
+        944,
+        "actually in life"
+      ],
+      [
+        946,
+        "doesn't always do that brilliantly and"
+      ],
+      [
+        948,
+        "why is that it's because they've got you"
+      ],
+      [
+        950,
+        "know schools rewarded that"
+      ],
+      [
+        952,
+        "but they've never tested this"
+      ],
+      [
+        955,
+        "you know where little johnny who doesn't"
+      ],
+      [
+        958,
+        "have that doesn't get the awards"
+      ],
+      [
+        962,
+        "it's a linesman brings on the oranges"
+      ],
+      [
+        964,
+        "yeah whatever it is struggles doesn't"
+      ],
+      [
+        965,
+        "even get noticed never wins anything but"
+      ],
+      [
+        967,
+        "never gives up and keeps doing his best"
+      ],
+      [
+        969,
+        "and still doesn't really get noticed but"
+      ],
+      [
+        970,
+        "doesn't matter but when he leaves school"
+      ],
+      [
+        973,
+        "this might not be the biggest thing but"
+      ],
+      [
+        974,
+        "this is like ninja like you know that"
+      ],
+      [
+        977,
+        "that resilience muscle inside is strong"
+      ],
+      [
+        980,
+        "and as you know and as i know in life"
+      ],
+      [
+        982,
+        "that's the one that"
+      ],
+      [
+        984,
+        "is going to"
+      ],
+      [
+        985,
+        "carry you further"
+      ],
+      [
+        986,
+        "and"
+      ],
+      [
+        987,
+        "and the unseen people at school often"
+      ],
+      [
+        989,
+        "do better in life it's like don't peak"
+      ],
+      [
+        991,
+        "too early don't peak at 14."
+      ]
+    ]
+  },
+  {
+    "id": "doac_V6mZJRb9MZY_740",
+    "video_id": "V6mZJRb9MZY",
+    "channel": "The Diary Of A CEO",
+    "title": "Bear Grylls: Man VS Failure, Anxiety & Imposter Syndrome | E155",
+    "start_seconds": 740,
+    "end_seconds": 861,
+    "speaker_context": "Adventurer and former special forces soldier reflecting on selection",
+    "challenge": "Getting through special forces selection was so hard that many people turned back and quit.",
+    "how_they_coped": "He sees selection as a test of heart and persistence rather than talent, and credits people who backed him at critical moments.",
+    "summary": "Bear Grylls says special forces selection filters for heart and spirit, not god-given talent, and that resilience is a muscle built by failing and getting back up. He credits people who believed in him at key moments and says his advice to his sons is to never give up.",
+    "themes": [
+      "failure/setbacks",
+      "rejection"
+    ],
+    "thinking_traps": [
+      "labeling",
+      "fortune telling"
+    ],
+    "content_warnings": [
+      "mentions military training"
+    ],
+    "review_note": "Just over 2 minutes. Could end at about 13:33.",
+    "transcript_excerpt": "but you you got through sas selection just i got through all these hit just you know and people turned turned to you and and said things and as they turn back and quit right that that for me is a filtering process of something yeah whatever that something is all it is is it's something we can control it's not a filtering of talent it's not a filtering of you you're brilliant you're through you're not through you know it's a genius of selection for the special forces it's all about heart and spirit and we can all have that that's not a god-given talent that's a that's a muscle that builds with walking through the door of failure time and time again and keep getting back up you know so i like that that's why i say i am an ordinary person as well i also say just to so many things because you know yes i've passed out oh yes you reach the top of this man or yes you do but it's always just and that's okay you know and it's also often by standing on the shoulders of many giants who have helped me you know many many times you know if i think of ss selection you know that time there were so many times where somebody somebody just kind of believed me in a critical time you know it might be something where the two corporals running something goes we want that guy doing you know a bit of luck falls on your side somebody backs you you know or you know you i don't know just the more i look back on so many so-called achievements the more i see the hand of good people in critical moments but as you know you have to win the hearts of those people in the first place but also the role of just that dogged determination to keep going and that's not a thing of being brilliant it's just trying to keep going often sliding another step back but keep moving forward and you say that to you know i've got three boys now three teenagers and i think if you said to them what one thing does your dad say to you day off day before you go to school it's always just you know don't give up don't never give up be kind you know be determined but never give up",
+    "verified": false,
+    "transcript_lines": [
+      [
+        738,
+        "it's hard to relate to you know"
+      ],
+      [
+        740,
+        "but you you got through sas selection"
+      ],
+      [
+        743,
+        "just i got through all these hit just"
+      ],
+      [
+        746,
+        "you know and people turned turned to you"
+      ],
+      [
+        748,
+        "and and said things and as they turn"
+      ],
+      [
+        749,
+        "back and quit"
+      ],
+      [
+        750,
+        "right that that for me is a filtering"
+      ],
+      [
+        752,
+        "process of something yeah whatever that"
+      ],
+      [
+        755,
+        "something is"
+      ],
+      [
+        756,
+        "all it is is it's something we can"
+      ],
+      [
+        758,
+        "control it's not a filtering of talent"
+      ],
+      [
+        760,
+        "it's not a filtering of you you're"
+      ],
+      [
+        762,
+        "brilliant you're through you're not"
+      ],
+      [
+        764,
+        "through you know it's a genius of"
+      ],
+      [
+        766,
+        "selection for the special forces it's"
+      ],
+      [
+        768,
+        "all about heart and spirit and we can"
+      ],
+      [
+        770,
+        "all have that that's not a god-given"
+      ],
+      [
+        772,
+        "talent that's a that's a muscle that"
+      ],
+      [
+        773,
+        "builds with"
+      ],
+      [
+        774,
+        "walking through the door of failure time"
+      ],
+      [
+        776,
+        "and time again and keep getting back up"
+      ],
+      [
+        778,
+        "you know so"
+      ],
+      [
+        780,
+        "i like that that's why i say i am an"
+      ],
+      [
+        782,
+        "ordinary person as well i also say just"
+      ],
+      [
+        785,
+        "to so many things because you know yes"
+      ],
+      [
+        787,
+        "i've passed out oh yes you reach the top"
+      ],
+      [
+        788,
+        "of this man or yes you do but it's"
+      ],
+      [
+        790,
+        "always just"
+      ],
+      [
+        791,
+        "and that's okay you know and it's also"
+      ],
+      [
+        794,
+        "often"
+      ],
+      [
+        795,
+        "by standing on the shoulders of many"
+      ],
+      [
+        797,
+        "giants who have helped me you know many"
+      ],
+      [
+        799,
+        "many times you know if i think of"
+      ],
+      [
+        801,
+        "ss selection you know that time there"
+      ],
+      [
+        803,
+        "were so many times where"
+      ],
+      [
+        805,
+        "somebody somebody just kind of believed"
+      ],
+      [
+        807,
+        "me in a critical time you know it might"
+      ],
+      [
+        808,
+        "be something where the two corporals"
+      ],
+      [
+        810,
+        "running something goes we want that guy"
+      ],
+      [
+        812,
+        "doing you know a bit of luck falls on"
+      ],
+      [
+        813,
+        "your side somebody backs you you know or"
+      ],
+      [
+        816,
+        "you know you i don't know just"
+      ],
+      [
+        818,
+        "the more i look back on so many"
+      ],
+      [
+        821,
+        "so-called achievements the more i see"
+      ],
+      [
+        824,
+        "the hand of good people in critical"
+      ],
+      [
+        826,
+        "moments but as you know you have to win"
+      ],
+      [
+        828,
+        "the hearts of those people in the first"
+      ],
+      [
+        830,
+        "place"
+      ],
+      [
+        831,
+        "but also"
+      ],
+      [
+        832,
+        "the role of just that dogged"
+      ],
+      [
+        834,
+        "determination to keep going and that's"
+      ],
+      [
+        835,
+        "not"
+      ],
+      [
+        836,
+        "a thing of being brilliant it's just"
+      ],
+      [
+        839,
+        "trying to keep going often sliding"
+      ],
+      [
+        841,
+        "another step back but keep moving"
+      ],
+      [
+        842,
+        "forward"
+      ],
+      [
+        843,
+        "and you say that to you know i've got"
+      ],
+      [
+        845,
+        "three boys now three teenagers and i"
+      ],
+      [
+        847,
+        "think if you said to them what one thing"
+      ],
+      [
+        849,
+        "does your dad say to you day off day"
+      ],
+      [
+        851,
+        "before you go to school"
+      ],
+      [
+        853,
+        "it's always just"
+      ],
+      [
+        855,
+        "you know don't give up don't never give"
+      ],
+      [
+        857,
+        "up be kind you know be determined but"
+      ],
+      [
+        860,
+        "never give up"
+      ]
+    ]
+  },
+  {
+    "id": "doac_5rOHOGA4oME_1604",
+    "video_id": "5rOHOGA4oME",
+    "channel": "The Diary Of A CEO",
+    "title": "David Gandy: Highest Paid Male Model Opens Up About Insecurities & Imposter Syndrome | E102",
+    "start_seconds": 1604,
+    "end_seconds": 1688,
+    "speaker_context": "Fashion model looking back at secondary school",
+    "challenge": "He did not fit in at secondary school, was bullied and still feels school anxiety years later.",
+    "how_they_coped": "He stopped trying to be like everyone else; seeing things differently later became part of his own style and career.",
+    "summary": "David Gandy says he did not fit in at secondary school and was bullied for thinking and doing things differently. He chose not to change himself to fit in, and that difference later shaped his personal style and work.",
+    "themes": [
+      "loneliness",
+      "comparison / imposter feelings"
+    ],
+    "thinking_traps": [
+      "personalizing",
+      "labeling"
+    ],
+    "content_warnings": [
+      "mentions bullying"
+    ],
+    "review_note": "",
+    "transcript_excerpt": "you know oh i don't have to go to school tomorrow what was that about school i mean i was i didn't fit in at school that was basically it it wasn't you know all good friends from that school but it was just a certain time before i kind of met those people um the group of guys cycle and and girls i used to you know hang around with and there was bullying and there was i just didn't fit in that was all it was but you said you were bullied in school primary school well secondary school secondary school yeah primary was primary was quite fun enjoyed primary school secondary school was just something different maybe went to the wrong school maybe you made the wrong choices it was me it wasn't i'm not blaming anyone not blaming anything it was just and i was quite steadfast i'm not fitting in i didn't fit in particularly well and i wasn't going to change my way of fitting into everyone else in what way didn't you fit in i just i just a bit like the same night i i'm still like it so i'm still in the fashion that example of not being in that group not not being that pack not doing the same thing everyone does exactly the same thing i didn't want to be in but i saw things differently and wanted to do things my way maybe that's it i mean maybe it was doing something my way and and i've always looked at that that goes on for that that can go into if you look and go into styling it's like well no one's wearing suits oh i'm going to wear suits and no one's",
+    "verified": false,
+    "transcript_lines": [
+      [
+        1602,
+        "music i literally stop and i'm like oh"
+      ],
+      [
+        1604,
+        "you know"
+      ],
+      [
+        1605,
+        "oh i don't have to go to school tomorrow"
+      ],
+      [
+        1606,
+        "what was that about school i mean i was"
+      ],
+      [
+        1608,
+        "i didn't fit in at school that was"
+      ],
+      [
+        1610,
+        "basically it it wasn't"
+      ],
+      [
+        1613,
+        "you know all good friends from that"
+      ],
+      [
+        1614,
+        "school but it was just a certain time"
+      ],
+      [
+        1616,
+        "before i kind of met those people"
+      ],
+      [
+        1618,
+        "um the group of guys cycle and and girls"
+      ],
+      [
+        1621,
+        "i used to you know"
+      ],
+      [
+        1623,
+        "hang around with and there was bullying"
+      ],
+      [
+        1624,
+        "and there was i just didn't fit in that"
+      ],
+      [
+        1626,
+        "was all it was but you said you were"
+      ],
+      [
+        1627,
+        "bullied in school primary school well"
+      ],
+      [
+        1629,
+        "secondary school secondary school yeah"
+      ],
+      [
+        1631,
+        "primary was primary was quite fun"
+      ],
+      [
+        1633,
+        "enjoyed primary school secondary school"
+      ],
+      [
+        1635,
+        "was just something different maybe went"
+      ],
+      [
+        1636,
+        "to the wrong school maybe you made the"
+      ],
+      [
+        1638,
+        "wrong choices it was me it wasn't i'm"
+      ],
+      [
+        1639,
+        "not blaming anyone not blaming anything"
+      ],
+      [
+        1641,
+        "it was just"
+      ],
+      [
+        1643,
+        "and i was"
+      ],
+      [
+        1645,
+        "quite steadfast i'm not fitting in i"
+      ],
+      [
+        1646,
+        "didn't fit in particularly well"
+      ],
+      [
+        1649,
+        "and i wasn't going to change my way of"
+      ],
+      [
+        1650,
+        "fitting into everyone else in what way"
+      ],
+      [
+        1652,
+        "didn't you fit in i just i just"
+      ],
+      [
+        1656,
+        "a bit like the same night i i'm still"
+      ],
+      [
+        1657,
+        "like it so i'm still in the fashion that"
+      ],
+      [
+        1660,
+        "example of not being in that group not"
+      ],
+      [
+        1663,
+        "not being that pack not doing the same"
+      ],
+      [
+        1666,
+        "thing everyone does"
+      ],
+      [
+        1667,
+        "exactly the same thing i didn't want to"
+      ],
+      [
+        1669,
+        "be in but i saw things differently and"
+      ],
+      [
+        1670,
+        "wanted to"
+      ],
+      [
+        1672,
+        "do things my way"
+      ],
+      [
+        1673,
+        "maybe that's it i mean"
+      ],
+      [
+        1675,
+        "maybe it was doing something my way and"
+      ],
+      [
+        1678,
+        "and i've always looked at that that goes"
+      ],
+      [
+        1680,
+        "on for"
+      ],
+      [
+        1681,
+        "that that can go into if you look and go"
+      ],
+      [
+        1683,
+        "into styling it's like well no one's"
+      ],
+      [
+        1684,
+        "wearing suits oh i'm going to wear suits"
+      ],
+      [
+        1686,
+        "and"
+      ],
+      [
+        1687,
+        "no one's"
+      ]
+    ]
+  },
+  {
+    "id": "yt_Xv_7qUD-lFM_235",
+    "video_id": "Xv_7qUD-lFM",
+    "channel": "Keep On Learning",
+    "title": "Mark Cuban \"I GOT FIRED\" - Motivational & Inspiring Video 2021",
+    "start_seconds": 235,
+    "end_seconds": 282,
+    "speaker_context": "Mark Cuban recalling being fired",
+    "challenge": "Got fired from his job after about nine months",
+    "how_they_coped": "Started his own company, Micro Solutions, working from his apartment and grew it through sales and referrals",
+    "summary": "Cuban explains that he was fired from a business software role after nine months, then launched Micro Solutions from his apartment, focusing on learning technology and sales to grow the business. He emphasizes a work‑hard, play‑hard attitude and constantly asking what's next.",
+    "themes": [
+      "career uncertainty / job loss",
+      "failure/setbacks",
+      "starting over"
+    ],
+    "thinking_traps": [],
+    "content_warnings": [],
+    "review_note": "From the automatic shortlist (Laid off). Check the start and end times and that the AI summary matches what is said. The clip starts mid-thought; starting at 3:40 (220) adds context. Uploaded by a compilation channel (Keep On Learning), not one of the proposal's channels.",
+    "transcript_excerpt": "and they prove the point um by going out of business well i got fired from here i got fired from um your business software about nine months in and took a customer from there and started a company called micro solutions and it was me um just me basically and i found an office that well actually i worked out in my apartment in the village at the beginning and what it was about was you know to the point i just mentioned technology comes fast and furious and most people are afraid or don't take the time to learn or want help for whatever reason and then once you start learning a couple pieces of software you get referrals and i just grew the company kept on growing and growing and we made a couple right strategic moves um i always tried to ask myself what's next what what's coming next my whole attitude was work hard play hard and i",
+    "verified": true,
+    "transcript_lines": [
+      [
+        235,
+        "and they prove the point um by going out of business well i got fired from here i got fired from um your business software"
+      ],
+      [
+        242,
+        "about nine months in and took a customer from there and started a company called micro solutions and it was me"
+      ],
+      [
+        250,
+        "um just me basically and i found an office that well actually i worked out in my apartment in the village at the beginning"
+      ],
+      [
+        258,
+        "and what it was about was you know to the point i just mentioned technology comes fast and furious and most people are afraid or don't take the time to learn or want help for whatever reason"
+      ],
+      [
+        267,
+        "and then once you start learning a couple pieces of software you get referrals and i just grew the company kept on growing and growing and we made a couple right strategic"
+      ],
+      [
+        274,
+        "moves um i always tried to ask myself what's next what what's coming next my whole attitude was work hard play hard and i"
+      ]
+    ]
+  },
+  {
+    "id": "yt_481aTyNjJwM_88",
+    "video_id": "481aTyNjJwM",
+    "channel": "Dad How",
+    "title": "Severance, Family & What's Next-After 18 Years in Tech in China",
+    "start_seconds": 88,
+    "end_seconds": 176,
+    "speaker_context": "Tech professional reflecting on his layoff after 18 years",
+    "challenge": "He was laid off from his tech job after 18 years of experience",
+    "how_they_coped": "He felt a calm acceptance, made a mental note of next steps, and packed his belongings",
+    "summary": "He describes the afternoon HR called him into a meeting room: a calm, business-like conversation in which he was told his position had been eliminated in a restructuring. He says he felt 'a complicated kind of calm', packed up in about 20 minutes, and felt like he was packing away 18 years of his career.",
+    "themes": [
+      "career uncertainty / job loss",
+      "rejection",
+      "failure/setbacks"
+    ],
+    "thinking_traps": [
+      "emotional reasoning",
+      "fortune telling"
+    ],
+    "content_warnings": [],
+    "review_note": "Trimmed from the AI's 0:01-2:27 to the layoff day itself (1:28-2:56). From the automatic shortlist (Laid off). Check the start and end times and that the AI summary matches what is said.",
+    "transcript_excerpt": "That afternoon, HR ced me into a meeting room. I didn't have a camera there. So, all I can do now is tell you what happened. There were no arguments or unnecessary small talk. The whole process was calm and business-like. They handed me a prepared termination agreement and told me that my position had been eliminated. due to business and organizational restructuring. I didn't react dramatically when I heard the news. Maybe I'd already had a feeling something was coming. Maybe I'd already spent too much time thinking about the possibilities. What I felt was a complicated kind of calm. I didn't ask many questions. I just made a mental note of the things I needed to take care of next. After signing the agreement, I went back to my desk to pack up. I put my personal belongings into a suitcase, cleared my things away, and finally closed the laptop. It took barely 20 minutes, yet it felt like I was packing away 18 years of my career.",
+    "verified": true,
+    "transcript_lines": [
+      [
+        88,
+        "That afternoon, HR ced me into a meeting room. I didn't have a camera there. So,"
+      ],
+      [
+        96,
+        "all I can do now is tell you what happened."
+      ],
+      [
+        101,
+        "There were no arguments or unnecessary small talk. The whole process was calm and business-like. They handed me a"
+      ],
+      [
+        110,
+        "prepared termination agreement and told me that my position had been eliminated."
+      ],
+      [
+        115,
+        "due to business and organizational restructuring."
+      ],
+      [
+        120,
+        "I didn't react dramatically when I heard the news. Maybe I'd already had a feeling something was coming. Maybe I'd"
+      ],
+      [
+        128,
+        "already spent too much time thinking about the possibilities."
+      ],
+      [
+        132,
+        "What I felt was a complicated kind of calm. I didn't ask many questions. I just made a mental note of the things I needed to take care of next."
+      ],
+      [
+        147,
+        "After signing the agreement, I went back to my desk to pack up. I put my personal belongings into a suitcase, cleared my"
+      ],
+      [
+        154,
+        "things away, and finally closed the laptop."
+      ],
+      [
+        161,
+        "It took barely 20 minutes, yet it felt like I was packing away 18 years of my career."
+      ]
+    ]
+  },
+  {
+    "id": "yt_481aTyNjJwM_466",
+    "video_id": "481aTyNjJwM",
+    "channel": "Dad How",
+    "title": "Severance, Family & What's Next-After 18 Years in Tech in China",
+    "start_seconds": 466,
+    "end_seconds": 548,
+    "speaker_context": "Tech professional reflecting after layoff",
+    "challenge": "Was laid off after 18 years in tech, facing financial anxiety and uncertainty about next steps",
+    "how_they_coped": "Paused the immediate job search to reflect on interests and explore new possibilities beyond tech",
+    "summary": "After being laid off, the speaker feels anxious about household expenses and fears repeating the same cycle at a new company. Instead of rushing into another job, they take time to consider other interests like history and volunteering, opening up new possibilities for their future.",
+    "themes": [
+      "career uncertainty / job loss",
+      "failure/setbacks",
+      "rejection"
+    ],
+    "thinking_traps": [
+      "catastrophizing",
+      "fortune telling"
+    ],
+    "content_warnings": [],
+    "review_note": "From the automatic shortlist (Laid off). Check the start and end times and that the AI summary matches what is said.",
+    "transcript_excerpt": "In the days after the layoff, several former colleagues reached out and asked if I wanted to look at opportunities at other companies. In the past, I would have updated my resume and started preparing for interviews right away, but this time I hesitated. If I joined another company now, I might just be repeating the same routine somewhere else, only to end up being laid off again sooner or later. I didn't want to rush into another job just for the sake of having one. Since I had a little time, I wanted to pause and think carefully about what I should do next. So, apart from finding another job in tech, what else could I do? During this time, I started looking back at my interests and the things I'd always wanted to explore but never had enough time for. Gradually, I began to realize that there might be other possibilities in life.",
+    "verified": true,
+    "transcript_lines": [
+      [
+        466,
+        "In the days after the layoff, several former colleagues reached out and asked if I wanted to look at opportunities at"
+      ],
+      [
+        473,
+        "other companies. In the past, I would have updated my resume and started preparing for interviews right away, but this time I hesitated."
+      ],
+      [
+        491,
+        "If I joined another company now, I might just be repeating the same routine somewhere else, only to end up being"
+      ],
+      [
+        498,
+        "laid off again sooner or later. I didn't want to rush into another job just for the sake of having one. Since I had a"
+      ],
+      [
+        506,
+        "little time, I wanted to pause and think carefully about what I should do next."
+      ],
+      [
+        522,
+        "So, apart from finding another job in tech, what else could I do? During this time, I started looking back at my"
+      ],
+      [
+        530,
+        "interests and the things I'd always wanted to explore but never had enough time for. Gradually, I began to realize"
+      ],
+      [
+        537,
+        "that there might be other possibilities in life."
+      ]
+    ]
+  },
+  {
+    "id": "yt_y49evTLXT8Y_1185",
+    "video_id": "y49evTLXT8Y",
+    "channel": "PBS North Carolina",
+    "title": "Rebuilding After Job Loss | Black Issues Forum",
+    "start_seconds": 1185,
+    "end_seconds": 1237,
+    "speaker_context": "Dr. Katrina Burruss, a healthcare laboratory professional discussing her job search after her contract ended.",
+    "challenge": "After her job ended, Dr. Burruss questioned her abilities and struggled to apply again.",
+    "how_they_coped": "She asks what she learned from the role that she can carry into her next experience.",
+    "summary": "Dr. Katrina Burruss recalls crying and doubting herself after losing a job. She describes beginning to see the end of that role as a transition and reflecting on what she learned.",
+    "themes": [
+      "career uncertainty / job loss",
+      "failure/setbacks"
+    ],
+    "thinking_traps": [
+      "labeling"
+    ],
+    "content_warnings": [
+      "mentions job loss"
+    ],
+    "review_note": "Selected from the user-supplied transcript. Playback boundaries and context still need visual review before participant use.",
+    "transcript_excerpt": "Someone's watching, they got laid off about a week ago, two weeks ago, a month. In that first 30 days of being laid off, what did you do? And then what should you do? - Okay, okay. I cried a lot. I cried a lot. And I really started to question my abilities and if I was good enough. And I did not want to apply to anything else. Really. - It's frustrating. - It was very frustrating. I didn't really want to talk to people because it was then again, maybe this is the Lord's way of pushing you into entrepreneurship. I don't think so. But it looked like hope and transition. And that one thing ended. And what did I learn from this experience that could strengthen me for the next experience? - Yeah. So I don't think, I mean, I'm not the expert here. I don't think there's anything wrong with that, right?",
+    "transcript_lines": [
+      [
+        1185,
+        "Someone's watching, they got laid off about a week ago, two weeks ago, a month."
+      ],
+      [
+        1190,
+        "In that first 30 days of being laid off, what did you do? And then what should you do? - Okay, okay. I cried a lot."
+      ],
+      [
+        1198,
+        "I cried a lot."
+      ],
+      [
+        1201,
+        "And I really started to question my abilities and if I was good enough. And I did not want to apply to anything else. Really."
+      ],
+      [
+        1209,
+        "- It's frustrating. - It was very frustrating."
+      ],
+      [
+        1212,
+        "I didn't really want to talk to people because it was then again, maybe this is the Lord's way of pushing you into entrepreneurship."
+      ],
+      [
+        1220,
+        "I don't think so. But it looked like hope and transition. And that one thing ended."
+      ],
+      [
+        1229,
+        "And what did I learn from this experience that could strengthen me for the next experience? - Yeah. So I don't think, I mean, I'm not the expert here. I don't think there's anything wrong with that, right?"
+      ]
+    ],
+    "verified": true
+  },
+  {
+    "id": "yt_y49evTLXT8Y_1346",
+    "video_id": "y49evTLXT8Y",
+    "channel": "PBS North Carolina",
+    "title": "Rebuilding After Job Loss | Black Issues Forum",
+    "start_seconds": 1346,
+    "end_seconds": 1400,
+    "speaker_context": "Dr. Katrina Burruss, a healthcare laboratory professional discussing her job search after her contract ended.",
+    "challenge": "After losing her job, Dr. Burruss wanted to connect with people at prospective employers.",
+    "how_they_coped": "She wrote personal LinkedIn messages asking what it was like to work at a company and whether a role might fit her experience.",
+    "summary": "Dr. Katrina Burruss explains how replacing an automatic LinkedIn message with specific questions helped her start conversations during her job search.",
+    "themes": [
+      "career uncertainty / job loss",
+      "starting over"
+    ],
+    "thinking_traps": [],
+    "content_warnings": [
+      "mentions job loss"
+    ],
+    "review_note": "Selected from the user-supplied transcript. Playback boundaries and context still need visual review before participant use.",
+    "transcript_excerpt": "- So what does that message, or is there a message when we connect, do we just connect? Is it an intentional connection with the message? Have you had experience doing this? - I have. - And has it worked for you? - It is working, should I say. I'm starting to see more interaction with just reaching out. And the biggest thing that I've noticed is on LinkedIn you can do an automatic message. - Exactly. - But that's not personal. And employers, strategy leaders, they can read through that. So I started being just myself and saying hey, my name's Katrina, I see that you work here, I'm interested in a role here, can you tell me a little bit more about how you like working for the company? Do you think this would be a good fit for me based on what you know about me? And that has opened the door to a lot of conversation. - Yeah, is that a good technique?",
+    "transcript_lines": [
+      [
+        1346,
+        "- So what does that message, or is there a message when we connect, do we just connect? Is it an intentional connection with the message?"
+      ],
+      [
+        1354,
+        "Have you had experience doing this? - I have. - And has it worked for you? - It is working, should I say."
+      ],
+      [
+        1361,
+        "I'm starting to see more interaction with just reaching out."
+      ],
+      [
+        1366,
+        "And the biggest thing that I've noticed is on LinkedIn you can do an automatic message. - Exactly."
+      ],
+      [
+        1374,
+        "- But that's not personal. And employers, strategy leaders, they can read through that."
+      ],
+      [
+        1381,
+        "So I started being just myself and saying hey, my name's Katrina, I see that you work here, I'm interested in a role here, can you tell me"
+      ],
+      [
+        1389,
+        "a little bit more about how you like working for the company?"
+      ],
+      [
+        1392,
+        "Do you think this would be a good fit for me based on what you know about me? And that has opened the door to a lot of conversation. - Yeah, is that a good technique?"
+      ]
+    ],
+    "verified": true
+  },
+  {
+    "id": "yt_MkeaYh4uIE0_120",
+    "video_id": "MkeaYh4uIE0",
+    "channel": "TEDx Talks",
+    "title": "Why Getting Laid Off can be a Good Thing | Chetan Mahajan | TEDxFIIB",
+    "start_seconds": 120,
+    "end_seconds": 177,
+    "speaker_context": "Chetan Mahajan, a former corporate professional and writer, reflecting on layoffs and career changes.",
+    "challenge": "After his first layoff, Chetan felt pressure to replace his lost income and find another job.",
+    "how_they_coped": "He contacted his network and later recognized that searching only for his previous role and industry constrained the options he considered.",
+    "summary": "Chetan describes responding to a layoff by polishing his resume and contacting colleagues. He reflects that his past role and industry were defining his search and limiting the alternatives he considered.",
+    "themes": [
+      "career uncertainty / job loss",
+      "starting over"
+    ],
+    "thinking_traps": [],
+    "content_warnings": [
+      "mentions job loss"
+    ],
+    "review_note": "Selected from the user-supplied transcript. Check playback boundaries and context before participant use. The full talk also discusses arrest and imprisonment.",
+    "transcript_excerpt": "you might have children were going to school you have obligations you have to meet and you suddenly don't have a paycheck how are you going to make things work when I got laid off for the first time my resume was very pretty 16 years of work experience 7 years in the u.s. MBA from Kellogg and I get laid off I didn't expect but what was my work what next I very quickly dusted off my resume the Scotch on khaki will cool got it polished up nicely put it out on LinkedIn call all my boss ex bosses colleagues friends tell people that I'm available but what's happening here my resume is this little box in which I'm operating and I'm thinking about which industry am I going to the same industry I was in before what role am i looking for the same role that I was doing before so my past is dictating my future I'm not thinking out of the box I'm not looking at other options that are available the other thing that",
+    "transcript_lines": [
+      [
+        120,
+        "you might have children were going to school you have obligations you have to meet and you suddenly don't have a paycheck how are you going to make things work when I got laid off for the"
+      ],
+      [
+        129,
+        "first time my resume was very pretty 16 years of work experience 7 years in the u.s. MBA from Kellogg and I get laid"
+      ],
+      [
+        136,
+        "off I didn't expect but what was my work what next I very quickly dusted off my resume the Scotch on khaki"
+      ],
+      [
+        145,
+        "will cool got it polished up nicely put it out on LinkedIn call all my boss ex bosses colleagues friends tell people"
+      ],
+      [
+        152,
+        "that I'm available but what's happening here my resume is this little box in which I'm operating and I'm thinking"
+      ],
+      [
+        161,
+        "about which industry am I going to the same industry I was in before what role am i looking for the same role that I"
+      ],
+      [
+        168,
+        "was doing before so my past is dictating my future I'm not thinking out of the box I'm not looking at other options that are available the other thing that"
+      ]
+    ],
+    "verified": true
+  },
+  {
+    "id": "yt_MkeaYh4uIE0_549",
+    "video_id": "MkeaYh4uIE0",
+    "channel": "TEDx Talks",
+    "title": "Why Getting Laid Off can be a Good Thing | Chetan Mahajan | TEDxFIIB",
+    "start_seconds": 549,
+    "end_seconds": 603,
+    "speaker_context": "Chetan Mahajan, a former corporate professional and writer, reflecting on layoffs and career changes.",
+    "challenge": "After a later layoff, Chetan questioned the connection between a successful corporate career and personal fulfillment.",
+    "how_they_coped": "He reconsidered success in terms of connection to his work and fulfillment alongside money, possessions, and titles.",
+    "summary": "Chetan reflects on feeling caught in a corporate routine despite a successful career. He asks what success means to him and describes wanting work that feels fulfilling.",
+    "themes": [
+      "career uncertainty / job loss",
+      "starting over"
+    ],
+    "thinking_traps": [],
+    "content_warnings": [
+      "mentions job loss"
+    ],
+    "review_note": "Selected from the user-supplied transcript. Check playback boundaries and context before participant use. The full talk also discusses arrest and imprisonment.",
+    "transcript_excerpt": "of a fantastic team we took pride in our work but this time I was just in a very different place you know I used to hit the alarm clock in the morning and that's a symptom if you're hearing the alarm clock in the morning and you're like I really don't need this something's not right in your life and I just felt like I was you know chained to this treadmill I had to run and I was going through the grind and why was I going through the grind because of what definitions of success you know success and what is the idea of success is drilled into our head by society by parents whatever and what are those definitions it's largely money possessions it's a lot of title CEO and all that stuff right but what is it that actually makes you happy all of those things wear out after a while what makes you happy is if you're connected to your work if you find fulfillment in what you're actually doing in your life and I didn't feel that connection I didn't feel that fulfillment so I did something very contrarian we went to the village looked around to the mountains looked around found a small house to rent and",
+    "transcript_lines": [
+      [
+        549,
+        "of a fantastic team we took pride in our work but this time I was just in a very different place you know I used to hit the alarm clock in the morning and"
+      ],
+      [
+        556,
+        "that's a symptom if you're hearing the alarm clock in the morning and you're like I really don't need this something's not right in your life and I"
+      ],
+      [
+        564,
+        "just felt like I was you know chained to this treadmill I had to run and I was going through the grind and why was I going through the grind because of what definitions of success you know success"
+      ],
+      [
+        572,
+        "and what is the idea of success is drilled into our head by society by parents whatever and what are those definitions it's largely money"
+      ],
+      [
+        579,
+        "possessions it's a lot of title CEO and all that stuff right but what is it that actually makes you happy all of those"
+      ],
+      [
+        586,
+        "things wear out after a while what makes you happy is if you're connected to your work if you find fulfillment in what you're actually doing in your life and I didn't feel that connection I didn't"
+      ],
+      [
+        595,
+        "feel that fulfillment so I did something very contrarian we went to the village looked around to the mountains looked around found a small house to rent and"
+      ]
+    ],
+    "verified": true
+  },
+  {
+    "id": "yt_MkeaYh4uIE0_677",
+    "video_id": "MkeaYh4uIE0",
+    "channel": "TEDx Talks",
+    "title": "Why Getting Laid Off can be a Good Thing | Chetan Mahajan | TEDxFIIB",
+    "start_seconds": 677,
+    "end_seconds": 766,
+    "speaker_context": "Chetan Mahajan, a former corporate professional and writer, reflecting on layoffs and career changes.",
+    "challenge": "Chetan needed to find a new direction after moving to the mountains following a layoff.",
+    "how_they_coped": "He tried motorcycle tours, teaching, blogging, and writing, then combined his interests and experience to develop a writing retreat with help from a friend and his wife.",
+    "summary": "Chetan describes testing several kinds of work and building a writing retreat. He learned what he needed, developed a curriculum, and worked with others to hold the first event.",
+    "themes": [
+      "career uncertainty / job loss",
+      "starting over"
+    ],
+    "thinking_traps": [],
+    "content_warnings": [
+      "mentions job loss",
+      "mentions imprisonment"
+    ],
+    "review_note": "Selected from the user-supplied transcript. Check playback boundaries and context before participant use. The full talk also discusses arrest and imprisonment.",
+    "transcript_excerpt": "so I tried a lot of what nexts when I was up there I made bike tours for motorcycle companies I went and taught at business schools I started a blog I started writing another book and then we hit upon this idea of the Himalayan writing retreat now the only retreat I had ever been to was Bo Cairo jail I didn't think people would pay money for something like that so we had to come up with something smarter but the idea was very simple tell people who are interested in writing to come to the mountains and we'll help you it's a very inspiring place I have some expertise some knowledge because I've written a book so that was the how I went about it now did I know everything about hosting a writing retreat never heard of it never done it before so how how was I going to do it very simple you looked at what I knew so that was the Entrepreneurship piece that was the teaching piece and I didn't think I was a great writer I still when I read my first book I look at so many things which I would do differently but I decided to teach myself and knowledge is now in this you know technology age very very easy to come by there's Coursera as udemy there's a lot of books and there's Netflix so you have to make that choice but once you decide that you're going to teach yourself then you can go out there so we put a curriculum together and we held the first event I called in my friend Roy Abraham my wife helped she's also a published author and we held the first one and the event weld went down quite well now when you think about this",
+    "transcript_lines": [
+      [
+        677,
+        "so I tried a lot of what nexts when I was up there I made bike tours for motorcycle companies I went and taught"
+      ],
+      [
+        686,
+        "at business schools I started a blog I started writing another book and then we hit upon this idea of the Himalayan"
+      ],
+      [
+        693,
+        "writing retreat now the only retreat I had ever been to was Bo Cairo jail I didn't think people would pay money for something like that so we had to come up"
+      ],
+      [
+        701,
+        "with something smarter but the idea was very simple tell people who are interested in writing to come to the mountains and we'll help you it's a very"
+      ],
+      [
+        709,
+        "inspiring place I have some expertise some knowledge because I've written a book so that was the how I went about it now did I know everything about hosting"
+      ],
+      [
+        716,
+        "a writing retreat never heard of it never done it before so how how was I going to do it very simple you looked at"
+      ],
+      [
+        723,
+        "what I knew so that was the Entrepreneurship piece that was the teaching piece and I didn't think I was a great writer I still when I read my first book I look at so many things"
+      ],
+      [
+        731,
+        "which I would do differently but I decided to teach myself and knowledge is now in this you know technology age very"
+      ],
+      [
+        739,
+        "very easy to come by there's Coursera as udemy there's a lot of books and there's Netflix so you have to make that choice but once you decide that you're going to"
+      ],
+      [
+        748,
+        "teach yourself then you can go out there so we put a curriculum together and we held the first event I called in my friend Roy Abraham my wife helped she's"
+      ],
+      [
+        757,
+        "also a published author and we held the first one and the event weld went down quite well now when you think about this"
+      ]
+    ],
+    "verified": false
+  },
+  {
+    "id": "cw_WA-QdS_ncXM_1366",
+    "video_id": "WA-QdS_ncXM",
+    "channel": "Chris Williamson",
+    "title": "How To Survive University",
+    "start_seconds": 1372,
+    "end_seconds": 1446,
+    "speaker_context": "Chris Williamson",
+    "challenge": "He had to finish a 9,000‑word dissertation 36 hours before the deadline and struggled to get it bound on time.",
+    "how_they_coped": "He pushed through caffeine, walked to town to bind it, and later reflected on better planning and avoiding last‑minute stress.",
+    "summary": "Chris recounts rushing to finish his dissertation just 36 hours before the deadline, staying up on Red Bull, and walking to bind it because he didn’t trust himself to drive. He later reflects that he should have planned earlier and that the experience taught him to avoid last‑minute pressure.",
+    "themes": [
+      "career uncertainty / job loss",
+      "failure/setbacks",
+      "procrastination / self-discipline"
+    ],
+    "thinking_traps": [
+      "catastrophizing",
+      "overgeneralizing"
+    ],
+    "content_warnings": [],
+    "review_note": "Fits 'Missed a deadline'. Trimmed to his own story (36 hours before the deadline) and his reflection; the rest of the original window is the hosts' general advice. Watch before verifying.",
+    "transcript_excerpt": "Red Bull so my Master's dissertation I'd done 4,000 of 12,000 words 36 hours before he was due to be handed in and I stayed oh he stayed up for a day and a half full case of Red Bull and just wrote the whole thing and I was so wired and wrecked by the end of it that I didn't trust myself to drive to town to bind it so I walked to town from Jesmond to get my dissertation bound because I wouldn't trust myself to drive so trusting myself to complete a 9,000 pound Master's dissertation I'd be working on every year but didn't trust myself to drive two-handed I'm not sure if that's an advert for doing that or I don't think no it was just it was just and the fact that I got through it as well to me my kind of synopsis of uni overall was that it was just get it done by any means but now looking back I think that that should have been an identified to me that I didn't care about the course so I did business management then I did international marketing and how they have done philosophy of psychology I would have been sufficiently stimulated by the material that I did to actually want to learn where it's very quickly it was a transactional relationship between me and university who are that that needs to get out to dinner right I don't know minimum effective dose and ongoing stress before like say three months",
+    "transcript_lines": [
+      [
+        1372,
+        "Red Bull"
+      ],
+      [
+        1372,
+        "so my Master's dissertation I'd done"
+      ],
+      [
+        1374,
+        "4,000 of 12,000 words 36 hours before he"
+      ],
+      [
+        1379,
+        "was due to be handed in and I stayed oh"
+      ],
+      [
+        1381,
+        "he stayed up for a day and a half full"
+      ],
+      [
+        1383,
+        "case of Red Bull and just wrote the"
+      ],
+      [
+        1385,
+        "whole thing and I was so wired and"
+      ],
+      [
+        1387,
+        "wrecked by the end of it that I didn't"
+      ],
+      [
+        1389,
+        "trust myself to drive to town to bind it"
+      ],
+      [
+        1392,
+        "so I walked to town from Jesmond to get"
+      ],
+      [
+        1395,
+        "my dissertation bound because I wouldn't"
+      ],
+      [
+        1398,
+        "trust myself to drive so trusting myself"
+      ],
+      [
+        1399,
+        "to complete a 9,000 pound Master's"
+      ],
+      [
+        1402,
+        "dissertation I'd be working on every"
+      ],
+      [
+        1403,
+        "year but didn't trust myself to drive"
+      ],
+      [
+        1405,
+        "two-handed I'm not sure if that's an"
+      ],
+      [
+        1406,
+        "advert for doing that or I don't think"
+      ],
+      [
+        1408,
+        "no it was just it was just and the fact"
+      ],
+      [
+        1411,
+        "that I got through it as well to me my"
+      ],
+      [
+        1414,
+        "kind of synopsis of uni overall was that"
+      ],
+      [
+        1416,
+        "it was just get it done by any means but"
+      ],
+      [
+        1418,
+        "now looking back"
+      ],
+      [
+        1421,
+        "I think that that should have been an"
+      ],
+      [
+        1422,
+        "identified to me that I didn't care"
+      ],
+      [
+        1424,
+        "about the course so I did business"
+      ],
+      [
+        1425,
+        "management then I did international"
+      ],
+      [
+        1426,
+        "marketing and how they have done"
+      ],
+      [
+        1428,
+        "philosophy of psychology I would have"
+      ],
+      [
+        1430,
+        "been sufficiently stimulated by the"
+      ],
+      [
+        1432,
+        "material that I did to actually want to"
+      ],
+      [
+        1434,
+        "learn where it's very quickly it was a"
+      ],
+      [
+        1436,
+        "transactional relationship between me"
+      ],
+      [
+        1438,
+        "and university who are that that needs"
+      ],
+      [
+        1440,
+        "to get out to dinner right I don't know"
+      ],
+      [
+        1441,
+        "minimum effective dose and ongoing"
+      ],
+      [
+        1444,
+        "stress before like say three months"
+      ]
+    ],
+    "verified": false
+  },
+  {
+    "id": "cw_WA-QdS_ncXM_2759",
+    "video_id": "WA-QdS_ncXM",
+    "channel": "Chris Williamson",
+    "title": "How To Survive University",
+    "start_seconds": 2759,
+    "end_seconds": 2810,
+    "speaker_context": "Chris Williamson",
+    "challenge": "His girlfriend broke up with him before he started university",
+    "how_they_coped": "He accepted the breakup quickly and moved on, focusing on university life",
+    "summary": "Chris recounts that his girlfriend ended their relationship just before he began university. He describes feeling upset initially but then moving past it within a week, using the experience as a lesson about perspective and resilience.",
+    "themes": [
+      "breakups",
+      "career uncertainty / job loss",
+      "starting over"
+    ],
+    "thinking_traps": [
+      "all-or-nothing thinking",
+      "catastrophizing"
+    ],
+    "content_warnings": [],
+    "review_note": "Fits 'Relationship ended', but weak: the breakup itself is ~15 s (\"my girlfriend broke up with me... forgot about it within a week\"), then the talk turns to other people's relationships. Consider leaving unverified.",
+    "transcript_excerpt": "mean I'm so I'm so lucky that my girlfriend broke up with me before I went to uni cuz I and I was upset at the time forgot about it within a week because of he's starting that you know uni and then I was like actually that unconsciously poorly articulated feeling of what you've described both of you like the seeing people in a relationship and just seeing something a bit held back about them and a bit like unwilling to dive in and the people who were in a relationship yeah they'd fallen at the first hurdle because they're they've like they're in cling mode already but then the people that fall at the second hurdle are the ones that then jump into a relationship with the first person that they that they sneak whether they meet in you've had the worst of all scenarios because you've had you've missed out on months of experience you've had to navigate a failed relationship remotely while at",
+    "transcript_lines": [
+      [
+        2759,
+        "mean I'm so I'm so lucky that my"
+      ],
+      [
+        2761,
+        "girlfriend broke up with me before I"
+      ],
+      [
+        2763,
+        "went to uni cuz I and I was upset at the"
+      ],
+      [
+        2765,
+        "time forgot about it within a week"
+      ],
+      [
+        2766,
+        "because of he's starting that you know"
+      ],
+      [
+        2768,
+        "uni and then I was like actually that"
+      ],
+      [
+        2771,
+        "unconsciously poorly articulated feeling"
+      ],
+      [
+        2774,
+        "of what you've described both of you"
+      ],
+      [
+        2777,
+        "like the seeing people in a relationship"
+      ],
+      [
+        2779,
+        "and just seeing something a bit held"
+      ],
+      [
+        2782,
+        "back about them and a bit like unwilling"
+      ],
+      [
+        2784,
+        "to dive in and the people who were in a"
+      ],
+      [
+        2788,
+        "relationship"
+      ],
+      [
+        2789,
+        "yeah they'd fallen at the first hurdle"
+      ],
+      [
+        2790,
+        "because they're they've like they're in"
+      ],
+      [
+        2792,
+        "cling mode already but then the people"
+      ],
+      [
+        2794,
+        "that fall at the second hurdle are the"
+      ],
+      [
+        2796,
+        "ones that then jump into a relationship"
+      ],
+      [
+        2797,
+        "with the first person that they that"
+      ],
+      [
+        2799,
+        "they sneak whether they meet in you've"
+      ],
+      [
+        2801,
+        "had the worst of all scenarios because"
+      ],
+      [
+        2803,
+        "you've had you've missed out on months"
+      ],
+      [
+        2806,
+        "of experience you've had to navigate a"
+      ],
+      [
+        2808,
+        "failed relationship remotely while at"
+      ]
+    ],
+    "verified": false
+  },
+  {
+    "id": "yt_Cn3WPb6GJlI_118",
+    "video_id": "Cn3WPb6GJlI",
+    "channel": "Smile 2 Jannah",
+    "title": "WHEN I FAILED MY A-LEVEL EXAMS",
+    "start_seconds": 118,
+    "end_seconds": 221,
+    "speaker_context": "Speaker recounting their experience with A-level exam results",
+    "challenge": "The speaker failed to achieve the required grades in one subject for university admission.",
+    "how_they_coped": "They reflected on their effort, accepted the setback without blaming God, and found out they were still accepted to university despite the lower grade.",
+    "summary": "The speaker describes failing to get the grades they needed in one subject after retaking their A-levels. They felt disappointment and questioned their future but avoided blaming God or reacting negatively. Eventually, they discovered they were accepted to university despite the setback, which helped reframe their perspective.",
+    "themes": [
+      "failure/setbacks",
+      "academic pressure",
+      "starting over"
+    ],
+    "thinking_traps": [
+      "blaming",
+      "negative feeling or emotion"
+    ],
+    "content_warnings": [],
+    "review_note": "From the automatic shortlist (Bad exam grade). Check the start and end times and that the AI summary matches what is said.",
+    "transcript_excerpt": "again and then at the end of the year I'll humblery la all my grades improved by one but this time I genuinely thought I did work hard yeah I did I made my notes and everything but if you're not good at something you're not good yeah but I was comfortable and I could say I worked hard but the problem was one of my subjects let me down yeah I needed three grades to be a certain grade to get into the university one of them was less than expected now I remember when I found that out and I was on my way home I had my bicycle with me and I still decided to walk the whole way I was questioning everything and I was like what's going to happen what am I going to do I'm going to say to mom I was a madness absolute madness it was really disappointing but one thing that I can say is I didn't say or do anything stupid yeah sometimes we say stuff that's borderline you know shirk stuff you know when you start blaming a law and saying some mad stuff you know I'm saying but think about it if your relationship with a law is based upon your A level result what a weak relationship that is yeah because the relationship of just take take take but then what was interesting was when I got home and I checked my university you cast in those days I don't know what the system is now and then I saw that I had been accepted that despite that one grade being off I humbly love was still accepted yeah and then that's when I turned and I was like humbly love but then now",
+    "transcript_lines": [
+      [
+        118,
+        "again and then at the end of the year I'll humblery la all my grades improved by one but this time I"
+      ],
+      [
+        125,
+        "genuinely thought I did work hard yeah I did I made my notes and everything but if you're not"
+      ],
+      [
+        131,
+        "good at something you're not good yeah but I was comfortable and I could say I worked hard but the"
+      ],
+      [
+        138,
+        "problem was one of my subjects let me down yeah I needed three grades to be a certain grade to get"
+      ],
+      [
+        148,
+        "into the university one of them was less than expected now I remember when I found that out and I was"
+      ],
+      [
+        156,
+        "on my way home I had my bicycle with me and I still decided to walk the whole way I was questioning"
+      ],
+      [
+        164,
+        "everything and I was like what's going to happen what am I going to do I'm going to say to mom"
+      ],
+      [
+        169,
+        "I was a madness absolute madness it was really disappointing but one thing that I can say is I"
+      ],
+      [
+        176,
+        "didn't say or do anything stupid yeah sometimes we say stuff that's borderline you know shirk"
+      ],
+      [
+        183,
+        "stuff you know when you start blaming a law and saying some mad stuff you know I'm saying but think"
+      ],
+      [
+        189,
+        "about it if your relationship with a law is based upon your A level result what a weak relationship"
+      ],
+      [
+        196,
+        "that is yeah because the relationship of just take take take but then what was interesting was when"
+      ],
+      [
+        202,
+        "I got home and I checked my university you cast in those days I don't know what the system is now"
+      ],
+      [
+        208,
+        "and then I saw that I had been accepted that despite that one grade being off I"
+      ],
+      [
+        214,
+        "humbly love was still accepted yeah and then that's when I turned and I was like humbly love but then now"
+      ]
+    ],
+    "verified": true
+  },
+  {
+    "id": "yt_j_zo2uVc75E_37",
+    "video_id": "j_zo2uVc75E",
+    "channel": "Doctor A",
+    "title": "How I Got Into My Dream Medical School",
+    "start_seconds": 37,
+    "end_seconds": 161,
+    "speaker_context": "Doctor Ajay recounting his journey to medical school",
+    "challenge": "He was initially relaxed and unfocused in 11th grade, risking failure to get into medical school.",
+    "how_they_coped": "He had an eye-opening moment in 12th grade that motivated him to study seriously and improve his performance.",
+    "summary": "Ajay describes how he was a carefree student in 11th grade, enjoying extracurricular activities and neglecting studies. He realized that this approach would prevent him from becoming a doctor. An inspiring event in 12th grade motivated him to change his attitude and focus on his studies, leading to his acceptance into the best medical school in his state.",
+    "themes": [
+      "academic pressure",
+      "failure/setbacks",
+      "starting over"
+    ],
+    "thinking_traps": [
+      "all-or-nothing thinking",
+      "negative feeling or emotion"
+    ],
+    "content_warnings": [],
+    "review_note": "From the automatic shortlist (Bad exam grade). Check the start and end times and that the AI summary matches what is said.",
+    "transcript_excerpt": "First, because it's an interesting story, I was this chill and have fun kind of guy in 11th grade. And in 12th grade, I had a sort of eye opening moment. I got my act right, I studied and got into the best medical school in my state. And second reason is, I'm also making this video in hopes of inspiring someone to get into medicine if that's what they want. Let's start at 11th grade. I was told to work hard in 10th grade. So I did as to top of class and I got into the college that I wanted. Now if you guys don't know, we call 11th and 12th grade as pre-university college here. And because I got into the college, I wanted, I thought I had made it in life and I could now just chill. So I chilled. I was in the college cricket team. I was in the college mad at Steve. We won quite a few competitions. I was a singer for my college band. The memories of me singing still gives me nightmares. So don't worry, I'm not going to make you listen to me sing. I also bought two musical instruments in the hopes of getting more of opposite gender attention. I didn't learn to play either if you're curious. I would go on stage every chance I got and I had awesome friends and there was a McDonald's nearby. I would hang out there after classes and get high on fries and coke. This coke. So I would bunk my classes in the pretext of cricket practice or some other practice and I would go out and chill with my friends. Like any other 16 year old guy who has suddenly got a lot of freedom would do. As you can see, I did everything else other than studying. And at this rate, I could have never become a doctor. But one day, it all changed. Another doctor, Sri Ram Gubi. In the beginning of 12th grade, my entrance coaching classes, which had not taken seriously till then, conducted an award ceremony for my senior batch. A lot of my seniors had scored entrance ranks below 10, below 20 etc. A lot of high achievers basically. On the same day, they had arranged for old students who were now really successful to come back and you know, talk to us about their life and experience and all that stuff. And Sri Ram was one of them.",
+    "transcript_lines": [
+      [
+        34,
+        "I love you to the stars and back."
+      ],
+      [
+        35,
+        "There are two reasons I'm making this video."
+      ],
+      [
+        37,
+        "First, because it's an interesting story, I was this chill and have fun kind of guy in"
+      ],
+      [
+        42,
+        "11th grade."
+      ],
+      [
+        43,
+        "And in 12th grade, I had a sort of eye opening moment."
+      ],
+      [
+        47,
+        "I got my act right, I studied and got into the best medical school in my state."
+      ],
+      [
+        52,
+        "And second reason is, I'm also making this video in hopes of inspiring someone to get"
+      ],
+      [
+        57,
+        "into medicine if that's what they want."
+      ],
+      [
+        59,
+        "Let's start at 11th grade."
+      ],
+      [
+        61,
+        "I was told to work hard in 10th grade."
+      ],
+      [
+        63,
+        "So I did as to top of class and I got into the college that I wanted."
+      ],
+      [
+        68,
+        "Now if you guys don't know, we call 11th and 12th grade as pre-university college here."
+      ],
+      [
+        72,
+        "And because I got into the college, I wanted, I thought I had made it in life and I could"
+      ],
+      [
+        76,
+        "now just chill."
+      ],
+      [
+        78,
+        "So I chilled."
+      ],
+      [
+        79,
+        "I was in the college cricket team."
+      ],
+      [
+        80,
+        "I was in the college mad at Steve."
+      ],
+      [
+        82,
+        "We won quite a few competitions."
+      ],
+      [
+        84,
+        "I was a singer for my college band."
+      ],
+      [
+        86,
+        "The memories of me singing still gives me nightmares."
+      ],
+      [
+        89,
+        "So don't worry, I'm not going to make you listen to me sing."
+      ],
+      [
+        91,
+        "I also bought two musical instruments in the hopes of getting more of opposite gender"
+      ],
+      [
+        97,
+        "attention."
+      ],
+      [
+        98,
+        "I didn't learn to play either if you're curious."
+      ],
+      [
+        100,
+        "I would go on stage every chance I got and I had awesome friends and there was a McDonald's"
+      ],
+      [
+        105,
+        "nearby."
+      ],
+      [
+        106,
+        "I would hang out there after classes and get high on fries and coke."
+      ],
+      [
+        110,
+        "This coke."
+      ],
+      [
+        111,
+        "So I would bunk my classes in the pretext of cricket practice or some other practice"
+      ],
+      [
+        117,
+        "and I would go out and chill with my friends."
+      ],
+      [
+        120,
+        "Like any other 16 year old guy who has suddenly got a lot of freedom would do."
+      ],
+      [
+        124,
+        "As you can see, I did everything else other than studying."
+      ],
+      [
+        129,
+        "And at this rate, I could have never become a doctor."
+      ],
+      [
+        131,
+        "But one day, it all changed."
+      ],
+      [
+        134,
+        "Another doctor, Sri Ram Gubi."
+      ],
+      [
+        136,
+        "In the beginning of 12th grade, my entrance coaching classes, which had not taken seriously"
+      ],
+      [
+        140,
+        "till then, conducted an award ceremony for my senior batch."
+      ],
+      [
+        144,
+        "A lot of my seniors had scored entrance ranks below 10, below 20 etc."
+      ],
+      [
+        149,
+        "A lot of high achievers basically."
+      ],
+      [
+        151,
+        "On the same day, they had arranged for old students who were now really successful to"
+      ],
+      [
+        155,
+        "come back and you know, talk to us about their life and experience and all that stuff."
+      ],
+      [
+        160,
+        "And Sri Ram was one of them."
+      ]
+    ],
+    "verified": true
+  },
+  {
+    "id": "yt_sJMec-s0MCE_173",
+    "video_id": "sJMec-s0MCE",
+    "channel": "BiancaReneeToday",
+    "title": "How I Became A Wedding Planner! | BiancaReneeToday",
+    "start_seconds": 173,
+    "end_seconds": 264,
+    "speaker_context": "Speaker describing their job application and interview experience in wedding planning",
+    "challenge": "Applied to many wedding companies but never got hired through an interview; only one company responded and after an interview, did not get the job.",
+    "how_they_coped": "Accepted a role assisting on the day of weddings, which led to gaining experience and loving that part of the work.",
+    "summary": "The speaker applied to many wedding companies but never succeeded in getting hired through an interview, only through referrals previously. Despite not getting the main job after an interview, they were offered a chance to assist on wedding days, which they enjoyed and which started their career in wedding planning.",
+    "themes": [
+      "rejection",
+      "career uncertainty / job loss",
+      "starting over"
+    ],
+    "thinking_traps": [
+      "negative feeling or emotion"
+    ],
+    "content_warnings": [],
+    "review_note": "From the automatic shortlist (Internship rejection). Check the start and end times and that the AI summary matches what is said.",
+    "transcript_excerpt": "So I was looking in like a certain type of radius that I didn't mind driving to and I applied to a bunch of different wedding Companies now here's a little fun fact for you guys as many jobs as I've had in my life I don't think I've ever Went into an interview and actually got hired Sadly enough every job I've ever had has been by referral or Because I knew somebody which is kind of same thing as referral, but That's always how I've got my job just because of Connections and even though that is a good thing It kind of sucks to know that like I've never just gone into an interview and got the job But I did not let that discourage me I continued to apply and there was all out of all the places that I applied for Only one company actually wrote me back and even let me get an interview So I then went to the interview. I thought everything went well That's my normal questions about my planning experience and turned out I still didn't get the job So although I did not get the job she did email me saying that it was very close between me and another girl She was surprised because so many great candidates But she still wanted to know if I'd be interested in working in The field like the day of the wedding if she needed some extra assistance and I was like sure So that is how I got into wedding planning by working with this company So although I didn't get the consistency type of job",
+    "transcript_lines": [
+      [
+        173,
+        "So I was looking in like a certain type of radius that I didn't mind driving to and I applied to a bunch of different wedding"
+      ],
+      [
+        179,
+        "Companies now here's a little fun fact for you guys as many jobs as I've had in my life"
+      ],
+      [
+        186,
+        "I don't think I've ever"
+      ],
+      [
+        188,
+        "Went into an interview and actually got hired"
+      ],
+      [
+        192,
+        "Sadly enough every job I've ever had has been by referral or"
+      ],
+      [
+        198,
+        "Because I knew somebody which is kind of same thing as referral, but"
+      ],
+      [
+        203,
+        "That's always how I've got my job just because of"
+      ],
+      [
+        207,
+        "Connections and even though that is a good thing"
+      ],
+      [
+        209,
+        "It kind of sucks to know that like I've never just gone into an interview and got the job"
+      ],
+      [
+        214,
+        "But I did not let that discourage me"
+      ],
+      [
+        217,
+        "I continued to apply and there was all out of all the places that I applied for"
+      ],
+      [
+        223,
+        "Only one company actually wrote me back and even let me get an interview"
+      ],
+      [
+        228,
+        "So I then went to the interview. I thought everything went well"
+      ],
+      [
+        231,
+        "That's my normal questions about my planning experience and turned out I still didn't get the job"
+      ],
+      [
+        240,
+        "So although I did not get the job she did email me saying that it was very close between me and another girl"
+      ],
+      [
+        247,
+        "She was surprised because so many great candidates"
+      ],
+      [
+        249,
+        "But she still wanted to know if I'd be interested in working in"
+      ],
+      [
+        253,
+        "The field like the day of the wedding if she needed some extra assistance and I was like sure"
+      ],
+      [
+        257,
+        "So that is how I got into wedding planning by working with this company"
+      ],
+      [
+        261,
+        "So although I didn't get the consistency type of job"
+      ]
+    ],
+    "verified": true
+  },
+  {
+    "id": "yt_EyrfQwmFCvE_365",
+    "video_id": "EyrfQwmFCvE",
+    "channel": "cynthia lei",
+    "title": "IVY DAY ROULETTE 🌿 | COLLEGE DECISION REACTION 2021 (Cornell, Harvard, Yale, Columbia, UPenn, Brown)",
+    "start_seconds": 365,
+    "end_seconds": 432,
+    "speaker_context": "Student sharing their college application experience",
+    "challenge": "The speaker was rejected from several colleges and waitlisted at one, causing emotional distress and fear about their future.",
+    "how_they_coped": "They reframed the situation by focusing on their acceptance to Cornell, a dream school, and feeling excited about starting that journey.",
+    "summary": "The speaker describes the emotional roller coaster of college acceptances, rejections, and waitlists. Despite initial fear and frustration, they found hope and excitement upon being accepted to Cornell, which they see as a dream school.",
+    "themes": [
+      "rejection",
+      "failure/setbacks",
+      "starting over"
+    ],
+    "thinking_traps": [
+      "catastrophizing",
+      "negative feeling or emotion"
+    ],
+    "content_warnings": [],
+    "review_note": "From the automatic shortlist (Internship rejection). Check the start and end times and that the AI summary matches what is said.",
+    "transcript_excerpt": "Rejected. Yale? No way. No, no, you pen. You pen? You pen? Yeah, I don't even open the last one. That's pretty nice. No, I already opened, I already opened all. Wait, what? Oh, wait, you're done? I'm done. Okay, before you guys go running in the comments saying, oh, she only applied to the IVs or whatever. I applied to other schools like, safeties and matches because I think that's the, that's just the safest way to guarantee that you'll get a college education. I got into some cunees and soonies and I got rejected from a college honours so that was kind of disheartening to hear. I got rejected from Tufts and Johns Hopkins and I got waitlisted at NYU. Yeah, I think the whole acceptance rejection wait list has really been an emotional roller coaster, especially since like in the beginning, I got accepted and rejected from some of my safeties. So yeah, it was really frustrating and I was really scared that meant that I couldn't go, I couldn't get accepted to other schools, but it's just that's not the case. I got accepted to Cornell and it's one of my dream school.",
+    "transcript_lines": [
+      [
+        365,
+        "Rejected."
+      ],
+      [
+        366,
+        "Yale?"
+      ],
+      [
+        366,
+        "No way."
+      ],
+      [
+        367,
+        "No, no, you pen."
+      ],
+      [
+        368,
+        "You pen?"
+      ],
+      [
+        369,
+        "You pen?"
+      ],
+      [
+        370,
+        "Yeah, I don't even open the last one."
+      ],
+      [
+        372,
+        "That's pretty nice."
+      ],
+      [
+        373,
+        "No, I already opened, I already opened all."
+      ],
+      [
+        375,
+        "Wait, what?"
+      ],
+      [
+        376,
+        "Oh, wait, you're done?"
+      ],
+      [
+        377,
+        "I'm done."
+      ],
+      [
+        378,
+        "Okay, before you guys go running in the comments saying,"
+      ],
+      [
+        381,
+        "oh, she only applied to the IVs or whatever."
+      ],
+      [
+        384,
+        "I applied to other schools like,"
+      ],
+      [
+        386,
+        "safeties and matches because I think that's the,"
+      ],
+      [
+        388,
+        "that's just the safest way to guarantee that you'll get a college education."
+      ],
+      [
+        391,
+        "I got into some cunees and soonies and I got rejected from a college"
+      ],
+      [
+        397,
+        "honours so that was kind of disheartening to hear."
+      ],
+      [
+        399,
+        "I got rejected from Tufts and Johns Hopkins"
+      ],
+      [
+        402,
+        "and I got waitlisted at NYU."
+      ],
+      [
+        404,
+        "Yeah, I think the whole acceptance rejection wait list has really"
+      ],
+      [
+        411,
+        "been an emotional roller coaster, especially since like in the beginning,"
+      ],
+      [
+        414,
+        "I got accepted and rejected from some of my safeties."
+      ],
+      [
+        417,
+        "So yeah, it was really frustrating and I was really scared that meant that I couldn't go,"
+      ],
+      [
+        423,
+        "I couldn't get accepted to other schools,"
+      ],
+      [
+        426,
+        "but it's just that's not the case."
+      ],
+      [
+        428,
+        "I got accepted to Cornell and it's one of my dream school."
+      ]
+    ],
+    "verified": true
+  },
+  {
+    "id": "yt_6psbLJ1gjRQ_75",
+    "video_id": "6psbLJ1gjRQ",
+    "channel": "Emily Saxton",
+    "title": "I was fired by McJuggerNuggets.",
+    "start_seconds": 75,
+    "end_seconds": 223,
+    "speaker_context": "Person recently fired from a job filming for a YouTube channel",
+    "challenge": "They were fired from their job filming for a YouTube channel after leaving a stable government job to follow their passion.",
+    "how_they_coped": "They acknowledge the pain but avoid trash talking their former employer and recognize the business reasons behind the firing.",
+    "summary": "The speaker describes being fired from their job filming for a YouTube channel, which they loved and had left a good government job to pursue. They express emotional pain and uncertainty about their future but also show understanding of the business decision and maintain respect for their former employer.",
+    "themes": [
+      "career uncertainty / job loss",
+      "failure/setbacks"
+    ],
+    "thinking_traps": [
+      "emotional reasoning"
+    ],
+    "content_warnings": [],
+    "review_note": "From the automatic shortlist (Laid off). Check the start and end times and that the AI summary matches what is said.",
+    "transcript_excerpt": "Which absolutely stinks and you know I'm here right now at my parents house And I've yet to tell them that I've been fired by Jesse and and no longer working for rigid studios and I Don't know how I'm gonna break it to my parents that I've been basically let go for my job Because I know in like a month or two when I'm not gonna be able to afford to actually pay my rent I'm gonna need a place to stay this is honestly gonna be a very difficult video for me to make today Due to the fact that the wounds are still open for me with just everything that has transpired the past few days By now most of you are probably seeing the video on Jesse's channel You know exactly what I'm talking about and that is well I currently no longer have a job. I am no longer an employee of rigid studios I've been terminated or a different word fired from Macjargonuggets channel and rigid studios and It absolutely sucks because I Absolutely love that job and I loved always holding a camera my hand and filming for the man that that somebody I looked up to and What what makes it worse was I just came up on a year anniversary since I left a very good government job making very good money To follow a dream and a passion for working for Jesse That was a dream and then also doing my passion of YouTube and the only thing I got left now is just YouTube itself and I don't I don't know honestly what to say Because you know I gave I gave that up To follow my heart and my dreams. I'm also going to try my best not to cry if you guys saw the video on Jesse's channel You know that I was a complete emotional wreck especially just getting the news. I was let go and It's hard to think about somebody that I considered my best friend for the past year Let me go it just it honestly hurts and I can see from a business standpoint of why he did it Other than that it just it just sucks But no way am I gonna trash talk Jesse at all in this video I mean he always treated me like gold and he would tell me from time to time again that I would It became his best cameraman. He told me my camera skills were better than corn They were better than Parker with no in my opinion no disrespect to them. They were both very talented at what they did and You know he just always told me like hey, you're the best cameraman. I've actually ever had even though",
+    "transcript_lines": [
+      [
+        75,
+        "Which absolutely stinks and you know I'm here right now at my parents house"
+      ],
+      [
+        81,
+        "And I've yet to tell them that I've been fired by Jesse and and no longer working for rigid studios and I"
+      ],
+      [
+        88,
+        "Don't know how I'm gonna break it to my parents that I've been basically let go for my job"
+      ],
+      [
+        93,
+        "Because I know in like a month or two when I'm not gonna be able to afford to actually pay my rent"
+      ],
+      [
+        98,
+        "I'm gonna need a place to stay this is honestly gonna be a very difficult video for me to make today"
+      ],
+      [
+        102,
+        "Due to the fact that the wounds are still open for me with just everything that has transpired the past few days"
+      ],
+      [
+        108,
+        "By now most of you are probably seeing the video on Jesse's channel"
+      ],
+      [
+        111,
+        "You know exactly what I'm talking about and that is well"
+      ],
+      [
+        114,
+        "I currently no longer have a job. I am no longer an employee of rigid studios"
+      ],
+      [
+        118,
+        "I've been terminated or a different word fired from Macjargonuggets channel and rigid studios and"
+      ],
+      [
+        126,
+        "It"
+      ],
+      [
+        127,
+        "absolutely sucks because I"
+      ],
+      [
+        129,
+        "Absolutely love that job and I loved always holding a camera my hand and filming for the man that that somebody I looked up to and"
+      ],
+      [
+        136,
+        "What what makes it worse was I just came up on a year anniversary since I left a very good government job making very good money"
+      ],
+      [
+        145,
+        "To follow a dream and a passion for working for Jesse"
+      ],
+      [
+        149,
+        "That was a dream and then also doing my passion of YouTube and the only thing I got left now is just YouTube itself and"
+      ],
+      [
+        157,
+        "I don't I don't know honestly what to say"
+      ],
+      [
+        160,
+        "Because you know I gave I gave that up"
+      ],
+      [
+        163,
+        "To follow my heart and my dreams. I'm also going to try my best not to cry if you guys saw the video on Jesse's channel"
+      ],
+      [
+        170,
+        "You know that I was a complete emotional wreck especially just getting the news. I was let go and"
+      ],
+      [
+        176,
+        "It's hard to think about somebody that I considered my best friend for the past year"
+      ],
+      [
+        183,
+        "Let me go it just it honestly hurts and I can see from a business standpoint of why he did it"
+      ],
+      [
+        193,
+        "Other than that it just it just sucks"
+      ],
+      [
+        196,
+        "But no way am I gonna trash talk Jesse at all in this video"
+      ],
+      [
+        201,
+        "I mean he always treated me like gold and he would tell me from time to time again that I would"
+      ],
+      [
+        206,
+        "It became his best cameraman. He told me my camera skills were better than corn"
+      ],
+      [
+        210,
+        "They were better than Parker with no in my opinion no disrespect to them. They were both very talented at what they did and"
+      ],
+      [
+        218,
+        "You know he just always told me like hey, you're the best cameraman. I've actually ever had even though"
+      ]
+    ],
+    "verified": true
+  },
+  {
+    "id": "yt_5Mzr4hT-8ks_76",
+    "video_id": "5Mzr4hT-8ks",
+    "channel": "Ultimate Guitar",
+    "title": "George Lynch Remembers His Brutal Ozzy Firing",
+    "start_seconds": 76,
+    "end_seconds": 184,
+    "speaker_context": "Musician recalling being fired from a band",
+    "challenge": "He was fired abruptly from a music role without compensation or warning, causing emotional distress.",
+    "how_they_coped": "He took a union delivery driver job to support his family after the layoff.",
+    "summary": "The speaker describes being fired on the spot from a music gig after quitting a stable job, which left him devastated and without compensation. He had a family to support and had to find a new job delivering liquor in tough neighborhoods. The firing was abrupt and uncaring, leading to a very dark time emotionally.",
+    "themes": [
+      "career uncertainty / job loss",
+      "failure/setbacks"
+    ],
+    "thinking_traps": [
+      "negative feeling or emotion"
+    ],
+    "content_warnings": [],
+    "review_note": "From the automatic shortlist (Laid off). Check the start and end times and that the AI summary matches what is said.",
+    "transcript_excerpt": "they wouldn't be needing my services in the 11th hour. After I'd been working with them for, you know, a couple of months. Yeah. But oh well. According to what Jake said, you were fired on the spot in front of Jake. Is that story true? Yes. Yes, completely true. Yeah. I was very devastated. My wife was with me. I had quit my job. We had two little kids. We had an apartment. We didn't really have much money. And so it was a great opportunity for me. And I was a delivery driver for a liquor company. Yeah. And I would kind of deliver booze into the not so good areas. Nobody else wanted to drive into those areas. So I took that job. And it was a good union job. And so I made enough money to support us. And I had to quit that job to go do the Aussie thing. Yeah. And when they fired me like that. And it didn't pay me and it didn't give me any compensation. It didn't ask me if I was okay or anything. They just didn't care. They just said it was literally like it took like a minute. Aussie just said, you know, hey, you know, it's not going to be working out. Thanks a lot for your time and see you later. Bye. I might, yeah, my job drop. I couldn't believe it. My just heart dropped. And yeah, I think I cried on the way home. That's my, it was very depth.",
+    "transcript_lines": [
+      [
+        76,
+        "they wouldn't be needing my services in the 11th hour."
+      ],
+      [
+        79,
+        "After I'd been working with them for, you know, a couple of months."
+      ],
+      [
+        85,
+        "Yeah."
+      ],
+      [
+        86,
+        "But oh well."
+      ],
+      [
+        109,
+        "According to what Jake said, you were fired on the spot in front of Jake."
+      ],
+      [
+        114,
+        "Is that story true?"
+      ],
+      [
+        116,
+        "Yes."
+      ],
+      [
+        116,
+        "Yes, completely true."
+      ],
+      [
+        118,
+        "Yeah."
+      ],
+      [
+        119,
+        "I was very devastated."
+      ],
+      [
+        120,
+        "My wife was with me."
+      ],
+      [
+        123,
+        "I had quit my job."
+      ],
+      [
+        125,
+        "We had two little kids."
+      ],
+      [
+        126,
+        "We had an apartment."
+      ],
+      [
+        127,
+        "We didn't really have much money."
+      ],
+      [
+        130,
+        "And so it was a great opportunity for me."
+      ],
+      [
+        132,
+        "And I was a delivery driver for a liquor company."
+      ],
+      [
+        137,
+        "Yeah."
+      ],
+      [
+        137,
+        "And I would kind of deliver booze into the not so good areas."
+      ],
+      [
+        141,
+        "Nobody else wanted to drive into those areas."
+      ],
+      [
+        143,
+        "So I took that job."
+      ],
+      [
+        144,
+        "And it was a good union job."
+      ],
+      [
+        147,
+        "And so I made enough money to support us."
+      ],
+      [
+        149,
+        "And I had to quit that job to go do the Aussie thing."
+      ],
+      [
+        152,
+        "Yeah."
+      ],
+      [
+        153,
+        "And when they fired me like that."
+      ],
+      [
+        157,
+        "And it didn't pay me and it didn't give me any compensation."
+      ],
+      [
+        159,
+        "It didn't ask me if I was okay or anything."
+      ],
+      [
+        162,
+        "They just didn't care."
+      ],
+      [
+        162,
+        "They just said it was literally like it took like a minute."
+      ],
+      [
+        166,
+        "Aussie just said, you know, hey, you know,"
+      ],
+      [
+        168,
+        "it's not going to be working out."
+      ],
+      [
+        169,
+        "Thanks a lot for your time and see you later."
+      ],
+      [
+        172,
+        "Bye."
+      ],
+      [
+        174,
+        "I might, yeah, my job drop."
+      ],
+      [
+        176,
+        "I couldn't believe it."
+      ],
+      [
+        176,
+        "My just heart dropped."
+      ],
+      [
+        177,
+        "And yeah, I think I cried on the way home."
+      ],
+      [
+        181,
+        "That's my, it was very depth."
+      ]
+    ],
+    "verified": true
+  },
+  {
+    "id": "yt_HHh40CHFEMU_126",
+    "video_id": "HHh40CHFEMU",
+    "channel": "My Pretty Everything",
+    "title": "LIVING IN TURKEY Q&A🇹🇷FOREIGNER IN TURKEY | My Pretty Everything",
+    "start_seconds": 126,
+    "end_seconds": 169,
+    "speaker_context": "Foreigner living in Turkey describing her experience",
+    "challenge": "Feeling lonely and experiencing culture shock after moving from the Netherlands to Turkey and leaving family and friends behind.",
+    "how_they_coped": "Made her home her own by decorating it to feel like home and embraced the local culture and friendliness.",
+    "summary": "The speaker moved from the Netherlands to Turkey and initially felt lonely due to leaving family and friends behind and experiencing culture shock. She acknowledges that feeling lonely is a normal reaction to such a big change. She coped by making her home feel personal and embracing the welcoming nature of Turkish people.",
+    "themes": [
+      "starting over"
+    ],
+    "thinking_traps": [
+      "emotional reasoning"
+    ],
+    "content_warnings": [],
+    "review_note": "From the automatic shortlist (Lonely in a new place). Check the start and end times and that the AI summary matches what is said.",
+    "transcript_excerpt": "it feel to live in another country? I think if you move to another country sometimes you can feel quite lonely maybe because of course you don't know any people of course I knew my husband obviously but I mean my friends and of course your family you live everything behind but because you move from one country to another it can be so how do I say this? It can be quite a culture shock and just that you live everything behind that can feel quite weird. I made my home really my own I decorated it the way I wanted so that makes me also feel like this is my home now so I feel really happy here in Turkey now but I understand that sometimes people feel a little lonely here because yeah you",
+    "transcript_lines": [
+      [
+        126,
+        "it feel to live in another country? I think if you move to another country sometimes you can feel"
+      ],
+      [
+        131,
+        "quite lonely maybe because of course you don't know any people of course I knew my husband obviously"
+      ],
+      [
+        137,
+        "but I mean my friends and of course your family you live everything behind but because you move from"
+      ],
+      [
+        143,
+        "one country to another it can be so how do I say this? It can be quite a culture shock and just"
+      ],
+      [
+        150,
+        "that you live everything behind that can feel quite weird. I made my home really my own I decorated it"
+      ],
+      [
+        158,
+        "the way I wanted so that makes me also feel like this is my home now so I feel really happy here"
+      ],
+      [
+        164,
+        "in Turkey now but I understand that sometimes people feel a little lonely here because yeah you"
+      ]
+    ],
+    "verified": true
+  },
+  {
+    "id": "yt_b27zlDTIMsg_320",
+    "video_id": "b27zlDTIMsg",
+    "channel": "Oscar Morales",
+    "title": "The story of the broken me.",
+    "start_seconds": 320,
+    "end_seconds": 462,
+    "speaker_context": "Speaker describing their emotional struggles and recovery journey",
+    "challenge": "Feeling intense loneliness, anxiety, and loss after losing everything last year",
+    "how_they_coped": "Reached out for help, realized the need for self-love and confidence, and started a new career in real estate which gave hope",
+    "summary": "The speaker describes feeling isolated, anxious, and like a failure after losing everything. They struggled with self-hate and comparison to their past self. Eventually, they sought help, recognized the need for self-love, and began a new career path that helped restore their confidence.",
+    "themes": [
+      "loneliness",
+      "failure/setbacks",
+      "starting over"
+    ],
+    "thinking_traps": [
+      "negative feeling or emotion",
+      "comparing and despairing"
+    ],
+    "content_warnings": [],
+    "review_note": "From the automatic shortlist (Lonely in a new place). Check the start and end times and that the AI summary matches what is said.",
+    "transcript_excerpt": "Because I literally just been doing that sitting questioning everything feeling like I'm in this dark Like place man, and it's funny because I look red and I see color, but I've been feeling like I'm living through black and white You began waking up in the middle of the night with this feeling of anxiety and panic as if someone had Hold you you're about to lose a love The pain was becoming overwhelming you started considering Leading and moving to California to reinvent yourself, but you didn't You couldn't bear the idea of Potentially putting your little ones through the same pain you were going through the same loneliness and same feeling of isolation Feeling desperate you finally reached out for some help And just those 10 minutes of having someone over the phone to come for you Help the time Losing everything last year shattered your confidence and Made you kept believing that you were a giant failure You were constantly comparing yourself to the old you who was more successful and had it all figured out And because of that you hated your current self because you weren't living up to your past self One day you realized that the root of your problem wasn't just being alone It was the lack of self love Confidence and belief in yourself that made you not be able to stand your presence You weren't happy with who you were You needed to change And you weren't quite sure what that change needed to be But you decided to dive right into real estate But I'm trying to do this fast so that I can doorknack and let all the neighbors know as well that we're doing an open house Okay, so I'm here to do my first showing all alone. I'm excited. We have to today My goodness. I can't believe I'm actually doing this. So yes, it was scary and Challenging but it gave you that glimmer of hope that you needed in order to believe in yourself again",
+    "transcript_lines": [
+      [
+        320,
+        "Because I literally just been doing that sitting questioning everything feeling like I'm in this dark"
+      ],
+      [
+        328,
+        "Like place man, and it's funny because I look red and I see color, but I've been feeling like I'm living through black and white"
+      ],
+      [
+        340,
+        "You began waking up in the middle of the night with this feeling of anxiety and panic as if someone had"
+      ],
+      [
+        348,
+        "Hold you you're about to lose a love"
+      ],
+      [
+        351,
+        "The pain was becoming overwhelming you started considering"
+      ],
+      [
+        355,
+        "Leading and moving to California to reinvent yourself, but you didn't"
+      ],
+      [
+        360,
+        "You couldn't bear the idea of"
+      ],
+      [
+        363,
+        "Potentially putting your little ones through the same pain you were going through the same loneliness and same feeling of isolation"
+      ],
+      [
+        372,
+        "Feeling desperate you finally reached out for some help"
+      ],
+      [
+        377,
+        "And just those 10 minutes of having someone over the phone to come for you"
+      ],
+      [
+        383,
+        "Help the time"
+      ],
+      [
+        386,
+        "Losing everything last year shattered your confidence and"
+      ],
+      [
+        390,
+        "Made you kept believing that you were a giant failure"
+      ],
+      [
+        395,
+        "You were constantly comparing yourself to the old you who was more successful and had it all figured out"
+      ],
+      [
+        402,
+        "And because of that you hated your current self because you weren't living up to your past self"
+      ],
+      [
+        409,
+        "One day you realized that the root of your problem wasn't just being alone"
+      ],
+      [
+        414,
+        "It was the lack of self love"
+      ],
+      [
+        417,
+        "Confidence and belief in yourself that made you not be able to stand your presence"
+      ],
+      [
+        424,
+        "You weren't happy with who you were"
+      ],
+      [
+        427,
+        "You needed to change"
+      ],
+      [
+        430,
+        "And you weren't quite sure what that change needed to be"
+      ],
+      [
+        434,
+        "But you decided to dive right into real estate"
+      ],
+      [
+        437,
+        "But I'm trying to do this fast so that I can doorknack and let all the neighbors know as well that we're doing an open house"
+      ],
+      [
+        443,
+        "Okay, so I'm here to do my first showing all alone. I'm excited. We have to today"
+      ],
+      [
+        450,
+        "My goodness. I can't believe I'm actually doing this. So yes, it was scary and"
+      ],
+      [
+        456,
+        "Challenging but it gave you that glimmer of hope that you needed in order to believe in yourself again"
+      ]
+    ],
+    "verified": true
+  },
+  {
+    "id": "yt_N5una_WE6V4_240",
+    "video_id": "N5una_WE6V4",
+    "channel": "Drinkin' Bros Studios",
+    "title": "Mat Best On Relationships",
+    "start_seconds": 240,
+    "end_seconds": 320,
+    "speaker_context": "Speaker discussing his own divorce experience",
+    "challenge": "He went through a difficult divorce that did not end well.",
+    "how_they_coped": "He reflected on his own faults, accepted responsibility, and sought to learn from the experience to improve future relationships.",
+    "summary": "The speaker shares about his divorce, acknowledging that while there were issues on his ex-partner's side, he also made many mistakes. He emphasizes the importance of self-reflection rather than blaming the other person. After the divorce, they even discussed what each could improve for future relationships.",
+    "themes": [
+      "breakups"
+    ],
+    "thinking_traps": [
+      "blaming",
+      "personalizing"
+    ],
+    "content_warnings": [
+      "strong language"
+    ],
+    "review_note": "From the automatic shortlist (Relationship ended). Check the start and end times and that the AI summary matches what is said. Contains strong language (several swear words); decide whether it suits the study.",
+    "transcript_excerpt": "What 100% because I'll be honest myself when I got a divorce and it didn't end great and while there was a lot of issues on his end Right like kind of why some things that end it and I could totally be bitter with him about it later on I had to look back at myself and go dude. I fucked up a lot of shit. Yeah, it wasn't just him It was both of us there was so many things that I could do better and later on like we know we're fine We should tell her well whatever, but it happens. Well, that's a that's a good point I think the best thing with all of this it's like when you walk away no matter how bad someone is like why break them down because They're essentially winning that fight if anything you should take away the things you could have done better even if they're small and Microscopic you could still go, you know, I guess I could have been a little more transparent for I went to bed and like let them know I would say or whatever the fucking stupid cases and bed yourself because guess what you're gonna Rads land someone way more fucking rad down the road absolutely. Well, that's actually what we did after the divorce We sat down and then we both went hey, what are some things you think I can bring into my next relationship? No joke That's the image her though. I mean we did because yeah, we we knew it was coming for a bit And it was one of those things where he was like hey, I'm just gonna let you know and I'm saying it for myself too That he's like I'm just he did the white lie thing and then it turned into huge lies and the major lies, right? And he's like I'm not gonna lie. I was like don't because like you are amazing guy And that was like the biggest reason why we couldn't really be together anymore and then for me I was like I'm gonna control like my anger and try to be more loving towards men",
+    "transcript_lines": [
+      [
+        238,
+        "You're the fucking problem and I'm gonna tell the whole world about it"
+      ],
+      [
+        240,
+        "What 100% because I'll be honest myself when I got a divorce and it didn't end great and while there was a lot of issues on his end"
+      ],
+      [
+        248,
+        "Right like kind of why some things that end it and I could totally be bitter with him about it later on"
+      ],
+      [
+        253,
+        "I had to look back at myself and go dude. I fucked up a lot of shit. Yeah, it wasn't just him"
+      ],
+      [
+        257,
+        "It was both of us there was so many things that I could do better and later on like we know we're fine"
+      ],
+      [
+        262,
+        "We should tell her well whatever, but it happens. Well, that's a that's a good point"
+      ],
+      [
+        266,
+        "I think the best thing with all of this it's like when you walk away no matter how bad someone is like why break them down because"
+      ],
+      [
+        272,
+        "They're essentially winning that fight if anything you should take away the things you could have done better even if they're small and"
+      ],
+      [
+        277,
+        "Microscopic you could still go, you know, I guess I could have been a little more transparent for I went to bed and like let them know"
+      ],
+      [
+        282,
+        "I would say or whatever the fucking stupid cases and bed yourself because guess what you're gonna"
+      ],
+      [
+        286,
+        "Rads land someone way more fucking rad down the road absolutely. Well, that's actually what we did after the divorce"
+      ],
+      [
+        290,
+        "We sat down and then we both went hey, what are some things you think I can bring into my next relationship? No joke"
+      ],
+      [
+        295,
+        "That's the image her though. I mean we did because yeah, we we knew it was coming for a bit"
+      ],
+      [
+        301,
+        "And it was one of those things where he was like hey, I'm just gonna let you know and I'm saying it for myself too"
+      ],
+      [
+        305,
+        "That he's like I'm just he did the white lie thing and then it turned into huge lies and the major lies, right?"
+      ],
+      [
+        309,
+        "And he's like I'm not gonna lie. I was like don't because like you are amazing guy"
+      ],
+      [
+        313,
+        "And that was like the biggest reason why we couldn't really be together anymore and then for me"
+      ],
+      [
+        316,
+        "I was like I'm gonna control like my anger and try to be more loving towards men"
+      ]
+    ],
+    "verified": true
+  },
+  {
+    "id": "yt_G2sgl5wKDOk_359",
+    "video_id": "G2sgl5wKDOk",
+    "channel": "FlyQuest League of Legends",
+    "title": "The superfan that became a League of Legends pro | INVENTORY",
+    "start_seconds": 359,
+    "end_seconds": 434,
+    "speaker_context": "League of Legends player discussing career decisions",
+    "challenge": "Not being hired to play in the LCS and having to decide on his career path after quitting school and trying to go pro.",
+    "how_they_coped": "Committed to playing in North America despite personal and logistical challenges, valuing personal life and making a deliberate choice to move.",
+    "summary": "The speaker describes a tough year where he had to decide what to do with his life after quitting school and trying to go pro for two years without success. He did not get hired in the LCS and had offers to play in Europe but chose to move to America for personal reasons and to pursue his career there.",
+    "themes": [
+      "career uncertainty / job loss",
+      "starting over"
+    ],
+    "thinking_traps": [
+      "all-or-nothing thinking",
+      "emotional reasoning"
+    ],
+    "content_warnings": [],
+    "review_note": "From the automatic shortlist (Didn't make the team). Check the start and end times and that the AI summary matches what is said.",
+    "transcript_excerpt": "Was tough for me because it was like The first time I had to kind of decide what I wanted to do with my life because um, you know, I was like 17 quit school Kind of tried to go pro for two years didn't really If it had to give me an offer the rest is history From that point until the year I took off Well, I didn't really take off intentionally. I just I wanted to commit to playing in an A and I guess it's important for people to understand Why that is but I felt like if I stay in Europe I wouldn't really be able to distinguish myself much more than I already had I'd never be considered one of the greats. I'd always just be you know a great personality that people love watching But I never really do something that hadn't been done before and Playing in an A always appeal to me because I felt like maybe that could be something other people hadn't done before You know, maybe we could go so much further Obviously, I didn't make it the world so blows And then the year after that I also um didn't get hired in the LCS I did get offers to play in Europe but for me you know, my personal life is very important My partner matches a lot to me and us moving all our stuff to America was a commitment It's not just me in my suitcase like in 2018, you know That's why for me it was not an easy decision to leave Europe",
+    "transcript_lines": [
+      [
+        357,
+        "Tough year I"
+      ],
+      [
+        359,
+        "Was tough for me because it was like"
+      ],
+      [
+        361,
+        "The first time I had to kind of decide what I wanted to do with my life because um, you know, I was like 17 quit school"
+      ],
+      [
+        367,
+        "Kind of tried to go pro for two years didn't really"
+      ],
+      [
+        370,
+        "If it had to give me an offer"
+      ],
+      [
+        372,
+        "the rest is history"
+      ],
+      [
+        374,
+        "From that point until the year I took off"
+      ],
+      [
+        377,
+        "Well, I didn't really take off intentionally. I just I wanted to commit to playing in an A and I guess it's important for people to understand"
+      ],
+      [
+        383,
+        "Why that is but I felt like if I stay in Europe"
+      ],
+      [
+        385,
+        "I wouldn't really be able to distinguish myself much more than I already had"
+      ],
+      [
+        389,
+        "I'd never be considered one of the greats. I'd always just be you know a great personality that people love watching"
+      ],
+      [
+        395,
+        "But I never really do"
+      ],
+      [
+        397,
+        "something that hadn't been done before and"
+      ],
+      [
+        401,
+        "Playing in an A always appeal to me because I felt like maybe that could be something other people hadn't done before"
+      ],
+      [
+        406,
+        "You know, maybe we could go so much further"
+      ],
+      [
+        409,
+        "Obviously, I didn't make it the world so"
+      ],
+      [
+        411,
+        "blows"
+      ],
+      [
+        413,
+        "And then the year after that I also"
+      ],
+      [
+        415,
+        "um didn't get hired in the LCS"
+      ],
+      [
+        418,
+        "I did get offers to play in Europe but for me you know, my personal life is very important"
+      ],
+      [
+        422,
+        "My partner matches a lot to me and us moving all our stuff to America was a commitment"
+      ],
+      [
+        428,
+        "It's not just me in my suitcase like in 2018, you know"
+      ],
+      [
+        431,
+        "That's why for me it was not an easy decision to leave Europe"
+      ]
+    ],
+    "verified": true
   }
 ]
