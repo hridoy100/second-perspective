@@ -44,7 +44,7 @@ const EXAMPLES = [
     thought: "Everyone thinks I'm incompetent now.",
     traps: ["mind reading", "catastrophizing", "labeling"],
     reframe:
-      "Stumbling in front of people feels awful in the moment. Your classmates are probably far more focused on their own presentations than on one slip in yours. One mistake doesn't erase the work you put in. Next time, note what tripped you up and rehearse that part once more.",
+      "Stumbling in front of people feels awful in the moment. Your classmates are probably far more focused on their own presentations than on one slip in yours. Is one slip really enough to judge someone's whole ability? Next time, note what tripped you up and rehearse that part once more.",
   },
 ];
 
@@ -61,7 +61,12 @@ Return ONLY a JSON object with these keys:
 - "summary": one sentence describing the person's challenge in neutral words (no names).
 - "themes": 1-3 short life-challenge themes (e.g. "rejection", "academic pressure", "loneliness", "career uncertainty").
 - "thinking_traps": 1-3 items chosen ONLY from this list: ${THINKING_TRAPS.join(", ")}.
-- "reframe": 3-5 sentences that (1) acknowledge the feeling with empathy, (2) gently question the unhelpful part of the thought and offer a balanced alternative, specific to their situation, (3) suggest one small, concrete next step. Use plain, warm language and avoid toxic positivity.`;
+- "reframe": 3-5 sentences that (1) acknowledge the feeling with empathy, (2) gently question the unhelpful part of the thought and offer a balanced alternative, specific to their situation, (3) suggest one small, concrete next step. Use plain, warm language and avoid toxic positivity.
+
+Stay grounded in what the person actually wrote:
+- Never invent facts about them: no past successes, strengths, effort, preparation, grades, friendships or support they did not mention.
+- If evidence against the thought would help, invite them to look for it themselves with a question (e.g. "Can you think of a time when...?") instead of asserting it.
+- General truths about people are fine (e.g. "most people face rejection several times"); claims about this specific person are not.`;
 
   const shots = EXAMPLES.flatMap((e) => [
     { role: "user" as const, content: `Situation: ${e.situation}\nThought: ${e.thought}` },
