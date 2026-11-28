@@ -1,9 +1,14 @@
 # Minimal Supabase CLI config. `npx supabase link --project-ref <ref>` fills in the rest.
 project_id = "second-perspective"
 
+# start-session verifies the study code. Model functions verify its participant-bound token.
+[functions.start-session]
+verify_jwt = false
+
 [functions.reframe]
-# Public endpoint (there's no login). JWT check is off so it works with both the legacy
-# anon key and the newer sb_publishable_ keys; the public key gives no real protection anyway.
+verify_jwt = false
+
+[functions.rewrite]
 verify_jwt = false
 
 [functions.index-segments]

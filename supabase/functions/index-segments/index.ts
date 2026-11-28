@@ -1,7 +1,9 @@
-// POST /functions/v1/index-segments   (researchers only; called by scripts/seed.mjs)
+// POST /functions/v1/index-segments   (researchers only; called by scripts/seed.mjs and scripts/shortlist.py)
 // header: x-admin-token: <ADMIN_TOKEN secret>
-// body:   { "target": "segments" | "examples", "limit"?: number }
-// Embeds up to `limit` rows that have no embedding yet and returns how many are left.
+// body:   { "target": "segments" | "windows" | "examples" | "chunks", "limit"?: number }
+//         Embeds up to `limit` rows that have no embedding yet and returns how many are left.
+// body:   { "action": "search", "query": "...", "match_count"?: number }
+//         Semantic search over the transcript corpus (transcript_chunks); returns the closest chunks.
 // Small batches keep each call well inside Edge Function time limits; the seed script loops.
 // Uses the same gte-small model as `reframe`, so query and stored vectors match.
 
@@ -31,6 +33,16 @@ const TARGETS = {
         .filter(Boolean)
         .join("\n"),
   },
+  windows: {
+    table: "segment_windows",
+    columns: "id, text",
+    text: (r: Row) => String(r.text),
+  },
+  chunks: {
+    table: "transcript_chunks",
+    columns: "id, text",
+    text: (r: Row) => String(r.text),
+  },
   examples: {
     table: "reframing_examples",
     columns: "id, situation, thought",
@@ -46,7 +58,21 @@ Deno.serve(async (req) => {
   if (!adminToken || req.headers.get("x-admin-token") !== adminToken) return json({ error: "Forbidden" }, 403);
 
   const body = await req.json().catch(() => ({}));
-  const target = TARGETS[body.target === "examples" ? "examples" : "segments"];
+
+  if (body.action === "search") {
+    const query = String(body.query ?? "").trim().slice(0, 2000);
+    if (!query) return json({ error: "Missing query" }, 400);
+    const { data, error } = await supabase.rpc("match_transcript_chunks", {
+      query_embedding: JSON.stringify(await embed(query)),
+      match_count: Math.min(Math.max(Number(body.match_count) || 20, 1), 100),
+    });
+    if (error) return json({ error: error.message }, 500);
+    return json({ matches: data ?? [] });
+  }
+
+  const target = TARGETS[
+    body.target === "examples" ? "examples" : body.target === "chunks" ? "chunks" : body.target === "windows" ? "windows" : "segments"
+  ];
   const limit = Math.min(Math.max(Number(body.limit) || 20, 1), 50);
 
   const { data: rows, error } = await supabase
@@ -57,7 +83,7 @@ Deno.serve(async (req) => {
   if (error) return json({ error: error.message }, 500);
 
   let indexed = 0;
-  for (const r of (rows ?? []) as Row[]) {
+  for (const r of (rows ?? []) as unknown as Row[]) {
     const vec = await embed(target.text(r));
     const { error: upErr } = await supabase
       .from(target.table)
