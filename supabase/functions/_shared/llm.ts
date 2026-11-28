@@ -8,7 +8,10 @@
 
 const BASE_URL = (Deno.env.get("LLM_BASE_URL") ?? "https://api.groq.com/openai/v1").replace(/\/$/, "");
 const API_KEY = Deno.env.get("LLM_API_KEY") ?? "";
-export const MODEL = Deno.env.get("LLM_MODEL") ?? "llama-3.3-70b-versatile";
+export const MODEL = Deno.env.get("LLM_MODEL") ?? "openai/gpt-oss-120b";
+// Reasoning models (gpt-oss, Qwen3) think before answering, and that thinking uses up max_tokens.
+// "low" keeps replies fast. Set LLM_REASONING_EFFORT=none for providers/models that reject the field.
+const REASONING_EFFORT = Deno.env.get("LLM_REASONING_EFFORT") ?? "low";
 
 type Msg = { role: "system" | "user" | "assistant"; content: string };
 
@@ -26,8 +29,9 @@ export async function chatJSON<T>(messages: Msg[], opts: { temperature?: number;
           model: MODEL,
           messages,
           temperature: opts.temperature ?? 0.6,
-          max_tokens: opts.maxTokens ?? 900,
+          max_tokens: opts.maxTokens ?? 1500,
           response_format: { type: "json_object" },
+          ...(REASONING_EFFORT !== "none" ? { reasoning_effort: REASONING_EFFORT } : {}),
         }),
       });
       if (!res.ok) {

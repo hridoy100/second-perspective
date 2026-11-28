@@ -31,7 +31,7 @@ every free tier below is enough. Free-tier limits change often, so check each pr
 
 | Option | Cost | Models (examples) | Notes |
 |---|---|---|---|
-| **Groq** (recommended) | Free tier, no card | Llama 3.x 8B/70B, Qwen, GPT-OSS, others | Very fast (often < 2 s), which matters for a live interview. Per-minute/day rate limits are generous for our scale. Get a key at console.groq.com and pick a current model from its models page. |
+| **Groq** (recommended) | Free tier, no card | GPT-OSS 20B/120B, Qwen3 (the Llama models have been retired) | Very fast (often < 2 s), which matters for a live interview. Per-minute/day rate limits are generous for our scale. Get a key at console.groq.com and pick a current model from its models page. |
 | **OpenRouter** `:free` models | Free (daily request cap; higher after a one-time $10 top-up) | Llama, Qwen, Mistral, DeepSeek, Gemma | One key, many models. Good fallback if Groq is down. Free models can be slower or queued. |
 | **GitHub Models** | Free with a GitHub account. The Student Developer Pack (free Copilot Pro) raises the limits. | Llama, Mistral, Phi, DeepSeek, others | Uses a GitHub personal access token with the `models` scope. Fits nicely since we're already on GitHub. Low daily caps on the free tier. |
 | **Cloudflare Workers AI** | Free daily allocation | Llama, Mistral, Qwen, Gemma | OpenAI-compatible endpoint. Needs a Cloudflare account ID in the URL. |
@@ -41,7 +41,7 @@ every free tier below is enough. Free-tier limits change often, so check each pr
 **Avoid for the live study:** Hugging Face free Spaces (CPU only, too slow for an LLM), Google Colab + ngrok
 (sessions time out mid-interview), running Ollama on a laptop behind a tunnel (works, but fragile).
 
-**Recommendation:** Groq as primary with a Llama 70B-class model. Keep an OpenRouter or GitHub Models key ready as a
+**Recommendation:** Groq as primary with `openai/gpt-oss-120b` (open-weight, Apache 2.0). Keep an OpenRouter or GitHub Models key ready as a
 backup: switching is one `supabase secrets set` command.
 
 ## 4. Schedule (compressed: about 1.5 weeks; map to the real due date)

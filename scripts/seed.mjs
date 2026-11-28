@@ -36,15 +36,28 @@ async function upsert(table, rows) {
   }
 }
 
+// Free-tier Edge Functions have a small CPU budget per call, so embed a few rows at a time
+// and retry when a call is cut off (HTTP 546 WORKER_RESOURCE_LIMIT).
+const BATCH = Number(process.env.EMBED_BATCH) || 5;
+
 async function embedAll(target) {
+  let failures = 0;
   for (;;) {
     const res = await fetch(`${SUPABASE_URL}/functions/v1/index-segments`, {
       method: "POST",
       headers: { ...headers, "x-admin-token": ADMIN_TOKEN },
-      body: JSON.stringify({ target, limit: 20 }),
+      body: JSON.stringify({ target, limit: BATCH }),
     });
     const body = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(`Embedding failed: ${res.status} ${JSON.stringify(body)}`);
+    if (!res.ok) {
+      if (res.status === 546 && ++failures <= 5) {
+        console.log(`  hit the compute limit, retrying (${failures}/5)…`);
+        await new Promise((r) => setTimeout(r, 2000));
+        continue;
+      }
+      throw new Error(`Embedding failed: ${res.status} ${JSON.stringify(body)}`);
+    }
+    failures = 0;
     console.log(`  embedded ${body.indexed}, ${body.remaining} left`);
     if (!body.remaining || !body.indexed) return;
   }

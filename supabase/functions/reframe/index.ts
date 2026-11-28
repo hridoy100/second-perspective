@@ -98,7 +98,7 @@ Deno.serve(async (req) => {
       if (candidates && candidates.length > 0) {
         const p = await chatJSON<Picks>(
           explainMessages(situation, thought, analysis.summary, candidates as Candidate[]),
-          { temperature: 0.3, maxTokens: 500 },
+          { temperature: 0.3, maxTokens: 1000 },
         );
         const byId = new Map((candidates as Record<string, unknown>[]).map((c) => [c.id as string, c]));
         const picks = (Array.isArray(p.picks) ? p.picks : [])
