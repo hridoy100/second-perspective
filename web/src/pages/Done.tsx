@@ -45,7 +45,7 @@ export default function Done() {
 
   return (
     <>
-      <section className="card">
+      <section className="card narrow">
         <div className="step-bar">
           <p className="step">Session complete</p>
         </div>
@@ -68,16 +68,14 @@ export default function Done() {
 
         <div className="row end" style={{ marginTop: 18 }}>
           <button type="button" onClick={startNewSession}>
-            Restart / Start a new session
+            Start a new session
           </button>
         </div>
       </section>
 
-      <section className="card">
+      <section className="researcher-tools">
         <details>
-          <summary style={{ cursor: "pointer", fontWeight: 600 }}>
-            Researcher tools: export session notes &amp; reset
-          </summary>
+          <summary>Researcher tools: export session notes &amp; reset</summary>
           <div style={{ marginTop: 14 }}>
             <p className="muted small">
               Export a Markdown summary containing this participant's scenario choices, baseline/after ratings,

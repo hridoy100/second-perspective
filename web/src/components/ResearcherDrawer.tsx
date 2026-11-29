@@ -44,7 +44,7 @@ const PROBES_BY_PATH: Record<string, { title: string; probes: string[] }> = {
     title: "5. Comparison Probes (5 min)",
     probes: [
       "Which version would you rather use, and why? Would you use either outside this study?",
-      "Did seeing a real person change how much you trusted the reframe?",
+      "Did seeing someone on video change how much you trusted the reframe?",
       "What could make a video story feel inappropriate or harmful?",
     ],
   },
@@ -124,9 +124,14 @@ export default function ResearcherDrawer({ open, onClose }: { open: boolean; onC
           <strong>Researcher Companion</strong>
           <span className="muted small"> · Study telemetry &amp; interview guide</span>
         </div>
-        <button type="button" className="secondary btn-sm" onClick={onClose}>
-          Close
-        </button>
+        <div className="row" style={{ gap: 8 }}>
+          <a className="btn-sm drawer-link" href="#/analysis" target="_blank" rel="noreferrer">
+            Narrative analysis ↗
+          </a>
+          <button type="button" className="secondary btn-sm" onClick={onClose}>
+            Close
+          </button>
+        </div>
       </div>
 
       <div className="drawer-grid">

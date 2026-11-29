@@ -20,7 +20,7 @@ export default function LoadingTips({ isVideo = false }: { isVideo?: boolean }) 
       <span className="spinner" aria-hidden="true" />
       <div>
         <p className="callout-title">
-          {isVideo ? "Generating a reframe & matching real-life stories…" : "Generating a balanced reframe…"}
+          {isVideo ? "Generating a reframe & matching video clips…" : "Generating a balanced reframe…"}
         </p>
         <p className="tip-text">“{TIPS[i]}”</p>
         <p className="muted small">Usually takes 5–15 seconds.</p>

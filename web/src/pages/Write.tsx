@@ -48,42 +48,54 @@ export default function Write() {
   );
 }
 
+// Display groups for the picker (the scenario categories stay as they are in scenarios.ts).
+const SCENARIO_GROUPS: { title: string; categories: string[] }[] = [
+  { title: "Work & career", categories: ["Work & Career"] },
+  { title: "School", categories: ["Academics"] },
+  { title: "Higher studies", categories: ["Higher Studies"] },
+  { title: "People & life", categories: ["Social", "Relationships", "Activities"] },
+];
+
 function PickScenario({ used, onPick }: { used: string[]; onPick: (id: string) => void }) {
   const p = getParticipant()!;
   return (
-    <section className="card">
-      <div className="step-bar">
+    <>
+      <header className="page-head">
         <p className="step">Part {p.round} of 2 · {versionLabel(p.round)}</p>
+        <h1>{p.round === 1 ? `Hi ${p.name.split(" ")[0]}, pick a situation` : "Pick a situation for Version B"}</h1>
+      </header>
+      <section className="card">
+      <div className="scenario-groups">
+        {SCENARIO_GROUPS.map((g) => (
+          <section key={g.title} className="scenario-group" aria-label={g.title}>
+            <h2>{g.title}</h2>
+            <ul className="scenario-list">
+              {SCENARIOS.filter((s) => g.categories.includes(s.category)).map((s) => (
+                // A situation can be used again in Version B (e.g. to compare both versions on the same moment);
+                // the tag only shows it was picked before.
+                <li key={s.id}>
+                  <button type="button" className="scenario-card" onClick={() => onPick(s.id)}>
+                    <span className="scenario-top">
+                      <span className="scenario-label">{s.label}</span>
+                      {used.includes(s.id) && <span className="scenario-used">Used in A</span>}
+                    </span>
+                    <span className="scenario-teaser">{s.teaser}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
       </div>
-      <h1>{p.round === 1 ? `Hi ${p.name.split(" ")[0]}, pick a situation` : "Pick a situation for Version B"}</h1>
-
-      <div className="scenario-grid">
-        {SCENARIOS.map((s) => {
-          const done = used.includes(s.id);
-          return (
-            // A situation can be used again in Version B (e.g. to compare both versions on the same moment); the tag
-            // only shows it was picked before.
-            <button type="button" key={s.id} className="scenario-card" onClick={() => onPick(s.id)}>
-              <div className="scenario-top">
-                <span className="scenario-cat">{s.category}</span>
-                {done && <span className="scenario-used">Used in Version A</span>}
-              </div>
-              <span className="scenario-label">{s.label}</span>
-              <span className="scenario-teaser">{s.teaser}</span>
-            </button>
-          );
-        })}
-        <button type="button" className="scenario-card own" onClick={() => onPick(OWN_SCENARIO)}>
-          <div className="scenario-top">
-            <span className="scenario-cat">Your own experience</span>
-          </div>
+      <button type="button" className="scenario-card own" onClick={() => onPick(OWN_SCENARIO)}>
+        <span className="own-plus" aria-hidden="true">+</span>
+        <span>
           <span className="scenario-label">Something from my own life</span>
-          <span className="scenario-teaser">
-            Describe a real, everyday moment instead.
-          </span>
-        </button>
-      </div>
-    </section>
+          <span className="scenario-teaser">Describe a real, everyday moment instead.</span>
+        </span>
+      </button>
+      </section>
+    </>
   );
 }
 

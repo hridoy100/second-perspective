@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { EmotionRating, FocusPart, FocusPartKind, Segment } from "../types";
 import { logEvent } from "../lib/api";
 import ClipPlayer from "./ClipPlayer";
+import { chaptersOf, fmtTime } from "../lib/chapters";
 
 function fmt(s: number) {
   const m = Math.floor(s / 60);
@@ -23,7 +24,7 @@ type Props = {
 
 export default function StoryCard({ segment: s, participantId, entryId, userEmotions = [] }: Props) {
   const [open, setOpen] = useState(false);
-  const [activePart, setActivePart] = useState<FocusPart | null>(null);
+  const [chapterNow, setChapterNow] = useState(-1);
   const [hidden, setHidden] = useState(false);
   const [seek, setSeek] = useState<{ t: number; n: number } | null>(null);
   const [notRelevant, setNotRelevant] = useState(false);
@@ -36,19 +37,19 @@ export default function StoryCard({ segment: s, participantId, entryId, userEmot
   const link = `https://www.youtube.com/watch?v=${encodeURIComponent(s.video_id)}&t=${s.start_seconds}s`;
 
   const focusParts = s.focus_parts ?? [];
+  // Same chapters as the player's timeline, so the list and the bar match (times shown relative to the clip).
+  const chapters = chaptersOf(focusParts, s.start_seconds, s.end_seconds);
   const severityLookup = new Map(userEmotions.map((e) => [e.emotion.toLowerCase(), e.intensity]));
 
   function playFullClip() {
-    setActivePart(null);
     setOpen(true);
     setSeek({ t: s.start_seconds, n: Date.now() });
     log("story_play");
   }
 
-  function playPart(part: FocusPart) {
-    setActivePart(part);
+  function playPart(part: FocusPart, from: number) {
     setOpen(true);
-    setSeek({ t: part.start_seconds, n: Date.now() });
+    setSeek({ t: from, n: Date.now() });
     log("story_part_play", {
       kind: part.kind,
       target_emotion: part.target_emotion,
@@ -145,6 +146,8 @@ export default function StoryCard({ segment: s, participantId, entryId, userEmot
                 parts={focusParts}
                 seek={seek}
                 onEvent={(type, extra) => log(type, extra)}
+                onChapter={setChapterNow}
+                arc={s.arc}
               />
             </>
           ) : (
@@ -225,44 +228,38 @@ export default function StoryCard({ segment: s, participantId, entryId, userEmot
 
       {focusParts.length > 0 && (
         <div className="focus-parts">
-          <div className="focus-parts-head">
-            <strong>Key moments</strong>
-          </div>
-          <div className="focus-parts-grid">
-            {focusParts.map((part, idx) => {
-              const isPlaying =
-                open &&
-                activePart?.kind === part.kind &&
-                activePart?.start_seconds === part.start_seconds;
-              const matchedSeverity = part.target_emotion
-                ? severityLookup.get(part.target_emotion.toLowerCase())
-                : undefined;
-
+          <h4 className="focus-parts-head">Key moments</h4>
+          <ol className="focus-parts-grid">
+            {chapters.map((c, i) => {
+              const part = c.part;
+              if (!part) return null;
+              const isPlaying = open && chapterNow === i;
+              const severity = part.target_emotion ? severityLookup.get(part.target_emotion.toLowerCase()) : undefined;
               return (
-                <div key={`${part.kind}-${idx}`} className={isPlaying ? "focus-part active" : "focus-part"}>
-                  <div className="focus-part-top">
-                    <span className={`focus-badge ${part.kind}`}>{KIND_LABEL[part.kind]}</span>
-                    <span className="muted small">{fmt(part.start_seconds)}–{fmt(part.end_seconds)}</span>
-                  </div>
-                  <div className="focus-part-title">{part.title}</div>
-                  {part.target_emotion && (
-                    <div className="focus-emotion">
-                      For feeling <strong>{part.target_emotion}</strong>
-                      {matchedSeverity ? ` (${matchedSeverity}/10)` : ""}
-                    </div>
-                  )}
-                  <p className="focus-part-text">{part.takeaway}</p>
+                <li key={c.from}>
                   <button
                     type="button"
-                    className={isPlaying ? "btn-sm" : "secondary btn-sm"}
-                    onClick={() => playPart(part)}
+                    className={isPlaying ? "focus-part active" : "focus-part"}
+                    aria-current={isPlaying ? "true" : undefined}
+                    onClick={() => playPart(part, c.from)}
                   >
-                    {isPlaying ? "▶ Playing this part" : `▶ Watch ${KIND_LABEL[part.kind].toLowerCase()}`}
+                    <span className="focus-part-top">
+                      <span className="focus-time">{isPlaying ? "▶ Playing" : fmtTime(c.from - s.start_seconds)}</span>
+                      <span className={`focus-badge ${part.kind}`}>{KIND_LABEL[part.kind]}</span>
+                    </span>
+                    <span className="focus-part-title">{part.title}</span>
+                    {part.target_emotion && (
+                      <span className="focus-emotion">
+                        For feeling {part.target_emotion}
+                        {severity ? ` (${severity}/10)` : ""}
+                      </span>
+                    )}
+                    <span className="focus-part-text">{part.takeaway}</span>
                   </button>
-                </div>
+                </li>
               );
             })}
-          </div>
+          </ol>
         </div>
       )}
 

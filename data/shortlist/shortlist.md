@@ -4,22 +4,12 @@ Found automatically from transcripts. **Nothing here has been watched yet.** For
 watch from the start time to the end time, and if it's suitable run
 `python3 scripts/shortlist.py approve CANDIDATE_ID` (several ids at once is fine). Adjust times later in segments.json.
 
-## Laid off (5)
+## Laid off (3)
 
-- **yt_5Mzr4hT-8ks_76** · score 4/5 · 1:16–3:04 (108 s) ⚠️ **mentions: alcohol**  
-  [Ultimate Guitar: George Lynch Remembers His Brutal Ozzy Firing](https://www.youtube.com/watch?v=5Mzr4hT-8ks&t=76s)  
-  The speaker describes being fired on the spot from a music gig after quitting a stable job, which left him devastated and without compensation. He had a family to support and had to find a new job delivering liquor in tough neighborhoods. The firing was abrupt and uncaring, leading to a very dark time emotionally.  
-  _Why: The speaker shares a clear first-person story of being laid off and how he managed the aftermath, fitting the layoff scenario well. · found by RAG search “I got fired from my job and felt like a failure” (similarity 0.891)_
-
-- **yt_6psbLJ1gjRQ_75** · score 4/5 · 1:15–3:43 (148 s)  
-  [Emily Saxton: I was fired by McJuggerNuggets.](https://www.youtube.com/watch?v=6psbLJ1gjRQ&t=75s)  
-  The speaker describes being fired from their job filming for a YouTube channel, which they loved and had left a good government job to pursue. They express emotional pain and uncertainty about their future but also show understanding of the business decision and maintain respect for their former employer.  
-  _Why: The speaker shares a personal story of being fired and their emotional response, fitting the layoff scenario well. · found by RAG search “losing my job made me question my worth” (similarity 0.86)_
-
-- **yt_MkeaYh4uIE0_919** · score 4/5 · 15:19–16:12 (53 s)  
-  [TEDx Talks: Why Getting Laid Off can be a Good Thing | Chetan Mahajan | TEDxFIIB](https://www.youtube.com/watch?v=MkeaYh4uIE0&t=919s)  
-  The speaker reflects on life changes after being laid off, emphasizing that it is not the end but a potential new beginning. They advise not to waste energy trying to get back immediately but to step back, reassess priorities, and pursue bigger dreams.  
-  _Why: The speaker describes a personal setback of being laid off and how they reframed it positively, offering coping advice. · found by RAG search “I was laid off and didn't know what to do next” (similarity 0.861)_
+- **yt_MkeaYh4uIE0_530** · score 4/5 · 8:50–9:09 (19 s)  
+  [TEDx Talks: Why Getting Laid Off can be a Good Thing | Chetan Mahajan | TEDxFIIB](https://www.youtube.com/watch?v=MkeaYh4uIE0&t=530s)  
+  The speaker describes how going to jail led him to discover a passion for writing and reevaluate his life priorities, especially valuing family over career. After reintegrating into the corporate world and achieving success, he faced being laid off again but felt prepared to handle it due to his changed perspective and resilience.  
+  _Why: The speaker shares a personal story of being laid off and how previous setbacks helped him cope and reframe the experience. · found by RAG search “my PhD was going nowhere and I wanted to quit” (similarity 0.854)_
 
 - **yt_y49evTLXT8Y_273** · score 4/5 · 4:33–5:38 (65 s)  
   [PBS North Carolina: Rebuilding After Job Loss | Black Issues Forum](https://www.youtube.com/watch?v=y49evTLXT8Y&t=273s)  
@@ -38,32 +28,234 @@ watch from the start time to the end time, and if it's suitable run
   The speaker recounts his experience attending casting calls in New York with a group of other models, where there was a strong pack mentality. He never felt he fit in and instead chose to approach the process differently by going against the group and seeking opportunities individually. This strategy helped him gain an advantage in a competitive environment.  
   _Why: The speaker shares a personal story about facing rejection and competition in his early career and how he reframed his approach to succeed. · found by RAG search “after the rejection I thought I would never make it” (similarity 0.847)_
 
-- **yt_EyrfQwmFCvE_365** · score 4/5 · 6:05–7:12 (67 s)  
-  [cynthia lei: IVY DAY ROULETTE 🌿 | COLLEGE DECISION REACTION 2021 (Cornell, Harvard, Yale, Columbia, UPenn, Brown)](https://www.youtube.com/watch?v=EyrfQwmFCvE&t=365s)  
-  The speaker describes the emotional roller coaster of college acceptances, rejections, and waitlists. Despite initial fear and frustration, they found hope and excitement upon being accepted to Cornell, which they see as a dream school.  
-  _Why: The speaker shares a personal story of rejection and coping related to college admissions, which parallels internship/job rejection setbacks. · found by RAG search “I applied everywhere and got rejected again and again” (similarity 0.883)_
+- **yt_ZReUzZMk2t4_231** · score 4/5 · 3:51–6:14 (143 s)  
+  [Randy Ly: My bad internship experiences - GRADUATE STUDENT EXPLAINS](https://www.youtube.com/watch?v=ZReUzZMk2t4&t=231s)  
+  The speaker describes the negative aspects of an unpaid internship where they were exploited by doing small, meaningless tasks without pay or recognition. They explain how interns often support the professional team without gaining meaningful skills or credit, leading to feelings of being undervalued.  
+  _Why: The speaker shares a personal story of an internship setback involving exploitation and lack of recognition, fitting the internship scenario well._
 
-- **yt_sJMec-s0MCE_173** · score 4/5 · 2:53–4:24 (91 s)  
-  [BiancaReneeToday: How I Became A Wedding Planner! | BiancaReneeToday](https://www.youtube.com/watch?v=sJMec-s0MCE&t=173s)  
-  The speaker applied to many wedding companies but never succeeded in getting hired through an interview, only through referrals previously. Despite not getting the main job after an interview, they were offered a chance to assist on wedding days, which they enjoyed and which started their career in wedding planning.  
-  _Why: The speaker shares a personal story of job application rejection and how they reframed the situation by taking a different role that led to a positive outcome. · found by RAG search “I got rejected from a job I really wanted” (similarity 0.88)_
+- **yt_ZReUzZMk2t4_382** · score 4/5 · 6:22–8:15 (113 s)  
+  [Randy Ly: My bad internship experiences - GRADUATE STUDENT EXPLAINS](https://www.youtube.com/watch?v=ZReUzZMk2t4&t=382s)  
+  The speaker describes feeling bitter about their internship experience where their contributions were unrecognized and the employer took all the credit. They express frustration about the exploitation of interns and suggest that paid jobs might be more valuable than unpaid internships. They advise others to be aware of these issues to avoid disappointment.  
+  _Why: The speaker shares a first-person story about a negative internship experience and how they reframed their perspective to advise others._
 
-## Bad exam grade (3)
-
-- **yt_Cn3WPb6GJlI_118** · score 4/5 · 1:58–3:41 (103 s)  
-  [Smile 2 Jannah: WHEN I FAILED MY A-LEVEL EXAMS](https://www.youtube.com/watch?v=Cn3WPb6GJlI&t=118s)  
-  The speaker describes failing to get the grades they needed in one subject after retaking their A-levels. They felt disappointment and questioned their future but avoided blaming God or reacting negatively. Eventually, they discovered they were accepted to university despite the setback, which helped reframe their perspective.  
-  _Why: The speaker shares a personal story about exam failure and how they coped, fitting the 'exam' scenario well. · found by RAG search “my grades were terrible in school and I thought I wasn't smart” (similarity 0.874)_
-
-- **yt_j_zo2uVc75E_37** · score 4/5 · 0:37–2:41 (124 s)  
-  [Doctor A: How I Got Into My Dream Medical School](https://www.youtube.com/watch?v=j_zo2uVc75E&t=37s)  
-  Ajay describes how he was a carefree student in 11th grade, enjoying extracurricular activities and neglecting studies. He realized that this approach would prevent him from becoming a doctor. An inspiring event in 12th grade motivated him to change his attitude and focus on his studies, leading to his acceptance into the best medical school in his state.  
-  _Why: The speaker shares a personal story about academic setbacks and how he changed his mindset to succeed in exams and get into medical school. · found by RAG search “I dropped out because I was failing my classes” (similarity 0.863)_
+## Bad exam grade (1)
 
 - **yt_j_zo2uVc75E_276** · score 4/5 · 4:36–6:21 (105 s)  
   [Doctor A: How I Got Into My Dream Medical School](https://www.youtube.com/watch?v=j_zo2uVc75E&t=276s)  
   The speaker describes starting with no foundation and facing a difficult challenge to get into medical school. They committed fully to studying, dropped other activities, and gradually improved their performance on practice exams, which boosted their confidence and helped them succeed.  
   _Why: The speaker shares a personal story about overcoming academic challenges and how they coped by focusing and persevering. · found by RAG search “I failed my exams and felt stupid” (similarity 0.853)_
+
+## Grad school rejections (7)
+
+- **yt_8D4TvaF54T4_0** · score 5/5 · 0:00–2:28 (148 s)  
+  [TaLynn Mitchell: I Got Rejected From Grad School at 22. At 32, I Finally Understand Why.](https://www.youtube.com/watch?v=8D4TvaF54T4&t=0s)  
+  The speaker applied to their dream graduate program at 22 and was rejected, which was devastating. Over the next 10 years, they continued working as a teacher and studying, eventually getting accepted into grad school at 32. They reflect that the rejection was ultimately beneficial.  
+  _Why: The speaker shares a clear first-person story about being rejected from grad school and how their perspective changed over time. · found by RAG search “I got rejected from every grad school I applied to” (similarity 0.892)_
+
+- **yt_F9yxwWgQ71g_202** · score 5/5 · 3:22–5:43 (141 s)  
+  [Jessica Jane: Dealing with Grad School Rejection 😭 (My story and tips for next time)](https://www.youtube.com/watch?v=F9yxwWgQ71g&t=202s)  
+  Jessica describes the emotional impact of being rejected from all the graduate schools she applied to, feeling humiliated and uncertain about her future. She then shares how she reapplied, got into a funded master's program, succeeded academically, and eventually got into a PhD program. She emphasizes the importance of giving oneself time to relax and process the rejection.  
+  _Why: The speaker shares a clear first-person story about graduate school rejection and how she coped by finding alternative paths and managing her emotions. · found by RAG search “I got rejected from every grad school I applied to” (similarity 0.905)_
+
+- **yt_JInr4OVQaJU_110** · score 5/5 · 1:50–4:13 (143 s)  
+  [ExpatStudentEdu: From a PhD failure to a PhD success](https://www.youtube.com/watch?v=JInr4OVQaJU&t=110s)  
+  The speaker struggled for over two years with motivation and interest in their PhD research, feeling guilty and like a failure. They eventually sought help from a professor who reassured them and helped facilitate a change to a new advisor and research topic that suited them better.  
+  _Why: The speaker shares a personal story of academic struggle and how they coped by seeking support and changing advisors, fitting the grad_reject scenario well. · found by RAG search “the PhD rejections made me feel I wasn't good enough” (similarity 0.918)_
+
+- **yt_r1jLIQ-EueQ_15** · score 5/5 · 0:15–2:14 (119 s)  
+  [Georga in Grad School : All the PhD programs I got Rejected From](https://www.youtube.com/watch?v=r1jLIQ-EueQ&t=15s)  
+  The speaker discusses their experience with PhD program rejections, the emotional impact of waiting for admissions decisions, and how they came to understand that rejections were often due to factors beyond their control. They emphasize that despite multiple rejections, they were accepted to a program that met their needs and that this outcome was ultimately positive.  
+  _Why: The speaker shares a personal story about being rejected from graduate programs and how they reframed the experience to cope. · found by RAG search “the PhD rejections made me feel I wasn't good enough” (similarity 0.907)_
+
+- **yt_0nE0Fb4AcAs_343** · score 4/5 · 5:43–7:13 (90 s)  
+  [PhD Clinicus: I Almost QUIT My PhD! Experience Sharing as a PhD Student, Dr. Wong Xin Yi](https://www.youtube.com/watch?v=0nE0Fb4AcAs&t=343s)  
+  During her third year of PhD, the speaker experienced confusion about her research objectives, lack of progress compared to peers, and low self-esteem. A serious meeting with her supervisor after a lab mistake triggered feelings of humiliation and the urge to quit. She called her father, who encouraged her to take time to decide, helping her cope with the situation.  
+  _Why: The speaker shares a personal story of academic struggle and near quitting, fitting the grad_reject scenario well. · found by RAG search “the PhD rejections made me feel I wasn't good enough” (similarity 0.889)_
+
+- **yt_3Om5khZwLdg_149** · score 4/5 · 2:29–4:42 (133 s)  
+  [Dr. Kelly Diggs: What Failing My PhD Exam Taught Me](https://www.youtube.com/watch?v=3Om5khZwLdg&t=149s)  
+  The speaker describes their history as a high-achieving student who struggled with the culture shock and isolation of graduate school. They highlight being one of only four African American students in a large incoming class and feeling out of place.  
+  _Why: The speaker shares a personal story about their graduate school struggles, fitting the grad_reject scenario due to the implied academic and cultural challenges faced. · found by RAG search “I got rejected from every grad school I applied to” (similarity 0.847)_
+
+- **yt_r1jLIQ-EueQ_527** · score 4/5 · 8:47–10:47 (120 s)  
+  [Georga in Grad School : All the PhD programs I got Rejected From](https://www.youtube.com/watch?v=r1jLIQ-EueQ&t=527s)  
+  The speaker applied to nine PhD programs and was rejected by five. They describe the process of managing their feelings about rejection, acknowledging that it stings but emphasizing the importance of moving on. They also explain their criteria for choosing schools and how they prepared for the application process.  
+  _Why: The speaker shares a personal story of being rejected by multiple graduate programs and how they emotionally processed and reframed the experience. · found by RAG search “the PhD rejections made me feel I wasn't good enough” (similarity 0.899)_
+
+## Low test score (6)
+
+- **yt_ymYxJuNiVVQ_831** · score 5/5 · 13:51–16:13 (142 s)  
+  [Becoming Dr. Baker: From being Rejected to EVERY Clinical Psych PhD Program to Accepted to an Ivy League in ONE YEAR!](https://www.youtube.com/watch?v=ymYxJuNiVVQ&t=831s)  
+  The speaker describes their journey of retaking the GRE after moving to a new city and facing distractions. They committed to a rigorous study plan, sacrificing social time to improve their scores. This effort paid off with a dramatic increase in their GRE results, enabling them to apply more selectively to PhD programs.  
+  _Why: The speaker shares a personal story about overcoming a low test score setback with disciplined effort, fitting the 'test_score' scenario well. · found by RAG search “my GRE score was terrible and I thought my plans were over” (similarity 0.88)_
+
+- **yt_6Uu9CGczvI4_50** · score 4/5 · 0:50–2:44 (114 s)  
+  [Estefany V: Accepted To PA School With A LOW GRE Score](https://www.youtube.com/watch?v=6Uu9CGczvI4&t=50s)  
+  The speaker explains that she scored below the national average on the GRE and believes this contributed to her initial rejection from PA school. She retook the GRE, studied intermittently while managing a full-time research job and two other jobs, and improved her score slightly. Although demotivated by the small score increase, she advises others to study as much as possible and to take the GRE earlier.  
+  _Why: The speaker shares a personal story about struggling with a low GRE score and how she managed to get accepted to PA school despite it. · found by RAG search “my test score was too low for the programs I wanted” (similarity 0.869)_
+
+- **yt_6Uu9CGczvI4_229** · score 4/5 · 3:49–6:14 (145 s)  
+  [Estefany V: Accepted To PA School With A LOW GRE Score](https://www.youtube.com/watch?v=6Uu9CGczvI4&t=229s)  
+  The speaker had a low GRE score but was still accepted into PA school because schools consider the overall candidate, not just test scores. She regrets not studying more but recommends the Magoosh study program for preparation.  
+  _Why: The speaker shares a personal setback (low GRE score) and how she coped by applying anyway and recommending study resources. · found by RAG search “my test score was too low for the programs I wanted” (similarity 0.868)_
+
+- **yt_LyMUAxQ3AC0_20** · score 4/5 · 0:20–2:17 (117 s)  
+  [Jazmine Harris: I took the GRE AGAIN (Without Studying).... Here's what happened.](https://www.youtube.com/watch?v=LyMUAxQ3AC0&t=20s)  
+  Jazmine took the GRE twice without studying. The second time, she improved her verbal score by completing all questions, even though her overall scores were similar. She reflects on her experience and what contributed to the score change.  
+  _Why: The speaker shares a personal story about retaking a test and how she managed her approach to improve her score, fitting the test_score scenario well. · found by RAG search “my GRE score was terrible and I thought my plans were over” (similarity 0.88)_
+
+- **yt_nlEPrfO-VME_363** · score 4/5 · 6:03–7:41 (98 s)  
+  [Hidden Stories at the Bench: “I Thought I Messed Up… But It Changed My Entire PhD”](https://www.youtube.com/watch?v=nlEPrfO-VME&t=363s)  
+  The speaker describes their decisiveness in applying to only two graduate programs and not getting into UC Berkeley but being accepted to Johns Hopkins. They prepared thoroughly by completing the GRE and gathering letters of recommendation as a backup plan. Excited by their acceptance, they chose to start their PhD immediately.  
+  _Why: The speaker shares a personal story about graduate school application setbacks related to test scores and acceptance, including how they coped and reframed the situation. · found by RAG search “my GRE score was terrible and I thought my plans were over” (similarity 0.859)_
+
+- **yt_oydnpeuRRdA_160** · score 4/5 · 2:40–4:57 (137 s)  
+  [Adanna The PA: How an Average Student can score HIGH on the GRE || Revealing my GRE Score and Detailed Study Plan](https://www.youtube.com/watch?v=oydnpeuRRdA&t=160s)  
+  The speaker explains how they created a detailed study schedule combining different prep materials for the GRE. They used library books and handwritten flashcards due to financial constraints and tailored their study times for different sections of the test. They also related some GRE math content to previous MCAT study experience.  
+  _Why: The speaker shares a personal story about preparing for a challenging test with limited resources and how they managed their study plan._
+
+## No funding offer (7)
+
+- **yt_Fadnp8XSWio_289** · score 5/5 · 4:49–7:13 (144 s)  
+  [Simply_MoMo: Is a PhD Worth It ? | Why I Almost Quit 5 Times (My Honest Story)](https://www.youtube.com/watch?v=Fadnp8XSWio&t=289s)  
+  The speaker describes a period during their PhD when funding was cut off due to changes in leadership and priorities. They had no stipend or research funds, had to use personal savings, and faced the destruction or disappearance of research materials. This led to emotional distress and multiple decisions to quit, but they persevered.  
+  _Why: The speaker shares a personal story of losing funding and struggling emotionally, fitting the funding scenario well. · found by RAG search “I had no funding and had to find another way to pay for my studies” (similarity 0.888)_
+
+- **yt_dSj1T8QYr9I_0** · score 5/5 · 0:00–2:29 (149 s)  
+  [Ouside Tales: My guidance counselor said I didn’t qualify for the scholarship, so I called them myself](https://www.youtube.com/watch?v=dSj1T8QYr9I&t=0s)  
+  The speaker was initially encouraged by their guidance counselor to apply for a full-ride scholarship for low-income, first-generation college students. After submitting a strong application, the counselor told them they were ineligible due to GPA, despite the speaker meeting the requirement. The scholarship was awarded to another student who did not meet the criteria. The speaker called the scholarship office, provided their application, and triggered an investigation that led to consequences for the counselor.  
+  _Why: The speaker shares a personal story about a funding setback and how they actively challenged the unfair rejection, fitting the funding scenario well. · found by RAG search “I didn't get the scholarship and felt worthless” (similarity 0.888)_
+
+- **yt_0nE0Fb4AcAs_180** · score 4/5 · 3:00–4:43 (103 s)  
+  [PhD Clinicus: I Almost QUIT My PhD! Experience Sharing as a PhD Student, Dr. Wong Xin Yi](https://www.youtube.com/watch?v=0nE0Fb4AcAs&t=180s)  
+  The speaker describes how her initial PhD project was not feasible and caused her significant stress, insomnia, and emotional breakdown. After discussing her concerns with her supervisor and facing a strained relationship, she started a new collaboration on a different project that reignited her passion for research.  
+  _Why: The speaker shares a personal story of research setbacks and emotional struggle, followed by coping through collaboration and renewed passion, fitting the funding/research challenge context. · found by RAG search “I had no funding and had to find another way to pay for my studies” (similarity 0.857)_
+
+- **doac_4mmLOoloH3E_739** · score 4/5 · 12:19–13:43 (84 s)  
+  [The Diary Of A CEO: Francis Ngannou Breaks Down Sharing Heartbreaking Story: “I Don’t Know How To Deal With This!”](https://www.youtube.com/watch?v=4mmLOoloH3E&t=739s)  
+  Francis Ngannou explains that he was kicked out of school at 13 due to unpaid fees, which was a recurring issue. This hardship motivated him to prove others wrong and choose a career in professional fighting that would both fulfill his passion and provide financial support.  
+  _Why: The speaker shares a personal story about being excluded from school due to lack of funding and how he reframed the setback into motivation for his future career. · found by RAG search “I didn't get the scholarship and felt worthless” (similarity 0.872)_
+
+- **yt_BkaILIT_jwE_768** · score 4/5 · 12:48–14:39 (111 s)  
+  [Glowin Éraa: How I won the Erasmus Mundus scholarship on my 4th try || Story time  || Get To Know Me](https://www.youtube.com/watch?v=BkaILIT_jwE&t=768s)  
+  The speaker describes their uncertainty about graduate school and the pressure to secure funding. They had decided to stop applying for scholarships after previous disappointments but were drawn back into the process when helping a friend with their application. This experience challenged their faith and made them reflect on their own situation.  
+  _Why: The speaker shares a personal story about struggling with funding for graduate school and how their perspective was challenged, fitting the funding scenario well. · found by RAG search “I didn't get the scholarship and felt worthless” (similarity 0.881)_
+
+- **yt_Fadnp8XSWio_1533** · score 4/5 · 25:33–27:01 (88 s)  
+  [Simply_MoMo: Is a PhD Worth It ? | Why I Almost Quit 5 Times (My Honest Story)](https://www.youtube.com/watch?v=Fadnp8XSWio&t=1533s)  
+  The speaker highlights the importance of understanding the financial demands of a PhD, emphasizing that scholarships may not cover all expenses. They share from personal experience that financial struggles during a PhD are particularly difficult because unlike technical problems, financial help is not readily available. They stress the need to plan finances carefully to avoid avoidable stress.  
+  _Why: The speaker shares a personal setback related to funding during their PhD and how they coped by advising careful financial planning. · found by RAG search “I had no funding and had to find another way to pay for my studies” (similarity 0.864)_
+
+- **yt_ue_PDn6yRIE_87** · score 4/5 · 1:27–3:44 (137 s)  
+  [Sasha Asanova: If you did not get scholarship](https://www.youtube.com/watch?v=ue_PDn6yRIE&t=87s)  
+  The speaker shares their experience of not receiving a scholarship despite being admitted to three top universities. They explain the option to defer admission for one year to reapply for scholarships without reapplying to the universities, which saves time and effort and can improve their application.  
+  _Why: The speaker describes a personal setback related to funding and how they reframed the situation by deferring admission to reapply for scholarships. · found by RAG search “I got in but couldn't afford it without a scholarship” (similarity 0.87)_
+
+## Research going nowhere (8)
+
+- **yt_0nE0Fb4AcAs_500** · score 5/5 · 8:20–10:42 (142 s)  
+  [PhD Clinicus: I Almost QUIT My PhD! Experience Sharing as a PhD Student, Dr. Wong Xin Yi](https://www.youtube.com/watch?v=0nE0Fb4AcAs&t=500s)  
+  The speaker describes how she overcame difficulties in her PhD research by shifting her perspective from seeking perfection to making steady progress. She adapted her research focus, accepted failures as normal, and managed to complete her thesis and publish papers despite challenges including lab closures during the pandemic.  
+  _Why: The speaker recounts a personal story of research setbacks and how she reframed her approach to successfully complete her PhD. · found by RAG search “my experiments kept failing and I thought I wasn't cut out for research” (similarity 0.892)_
+
+- **yt_IQZIFzqmUQE_354** · score 5/5 · 5:54–8:14 (140 s)  
+  [Ideas That Helped: Why I Quit My PhD — And What It Taught Me About Self-Worth](https://www.youtube.com/watch?v=IQZIFzqmUQE&t=354s)  
+  The speaker describes their struggle halfway through their PhD with physical symptoms like migraines and anxiety, caused by feeling their research was not meaningful. They wrestled with the fear of losing their identity tied to the PhD but eventually sought counseling which helped them understand their emotional state and cope with the uncertainty.  
+  _Why: The speaker shares a personal story about struggling with their PhD research and how they coped by seeking counseling, fitting the 'research' scenario well. · found by RAG search “my PhD was going nowhere and I wanted to quit” (similarity 0.91)_
+
+- **yt_IQZIFzqmUQE_616** · score 5/5 · 10:16–11:56 (100 s)  
+  [Ideas That Helped: Why I Quit My PhD — And What It Taught Me About Self-Worth](https://www.youtube.com/watch?v=IQZIFzqmUQE&t=616s)  
+  The speaker realized that their value is intrinsic and not dependent on completing their PhD. They made the decision to quit the program and felt liberated rather than diminished, allowing them to focus on what they truly care about.  
+  _Why: The speaker shares a personal story about quitting their PhD and how they reframed their self-worth, fitting the 'research' setback scenario well. · found by RAG search “my PhD was going nowhere and I wanted to quit” (similarity 0.906)_
+
+- **yt_yQxgl0n03QM_438** · score 5/5 · 7:18–9:43 (145 s)  
+  [evlady: My PhD Application Story from Rejection to Acceptance | Grad School Journey](https://www.youtube.com/watch?v=yQxgl0n03QM&t=438s)  
+  The speaker describes being crushed after being rejected from all PhD programs in 2013. They worked part-time and then full-time research assistant jobs to gain experience and improve their resume. Over time, they reconsidered their career direction and ultimately secured their dream full-time research position in 2015.  
+  _Why: The speaker shares a personal story of research-related setbacks and how they coped by gaining experience and eventually succeeding. · found by RAG search “my PhD was going nowhere and I wanted to quit” (similarity 0.876)_
+
+- **yt_0nE0Fb4AcAs_12** · score 4/5 · 0:12–2:27 (135 s)  
+  [PhD Clinicus: I Almost QUIT My PhD! Experience Sharing as a PhD Student, Dr. Wong Xin Yi](https://www.youtube.com/watch?v=0nE0Fb4AcAs&t=12s)  
+  The speaker describes her PhD journey as an emotional roller coaster. Initially, she felt confident and optimistic about her research project on gold nanoclusters for theranostic applications, supported by good supervisors and colleagues. She recounts her first year as smooth and productive, but hints at upcoming challenges.  
+  _Why: The speaker shares a personal story about her PhD research progress and emotional challenges, fitting the research setback scenario. · found by RAG search “my PhD was going nowhere and I wanted to quit” (similarity 0.895)_
+
+- **yt_XtGZae7JIqY_46** · score 4/5 · 0:46–3:11 (145 s)  
+  [EHPlabs - Creators of OxyShred: Be Empowered | Episode 4 | Jazmine Garcia](https://www.youtube.com/watch?v=XtGZae7JIqY&t=46s)  
+  The speaker describes how they controlled their life through an eating disorder while working long hours in a cosmetology job that exacerbated their condition. After realizing the health risks, they moved back home and began recovery by reconnecting with a friend and adopting healthier eating habits.  
+  _Why: The speaker shares a first-person story about a personal health setback linked to their job and how they began to recover, fitting the research challenge of coping with difficult situations. · found by RAG search “my PhD was going nowhere and I wanted to quit” (similarity 0.852)_
+
+- **yt_fRrdz54oH8g_63** · score 4/5 · 1:03–2:41 (98 s)  
+  [Tibees: I quit my PhD a year ago. This is what happened.](https://www.youtube.com/watch?v=fRrdz54oH8g&t=63s)  
+  The speaker quit their PhD over a year ago and does not regret the decision. They acknowledge ups and downs but emphasize the freedom they now have to work on their own terms. They also address misconceptions about their decision and clarify they are not against PhD programs in general.  
+  _Why: The speaker shares a personal story about quitting a PhD and how they have coped with the aftermath, fitting the research setback scenario. · found by RAG search “my PhD was going nowhere and I wanted to quit” (similarity 0.911)_
+
+- **yt_nlEPrfO-VME_1487** · score 4/5 · 24:47–27:10 (143 s)  
+  [Hidden Stories at the Bench: “I Thought I Messed Up… But It Changed My Entire PhD”](https://www.youtube.com/watch?v=nlEPrfO-VME&t=1487s)  
+  The speaker describes experiencing many research setbacks, including projects that did not result in publications. They emphasize the importance of having a supportive PI and lab environment, which helped them avoid feelings of quitting despite difficulties. They also highlight the significance of choosing a lab with a positive atmosphere for mental health during long research periods.  
+  _Why: The speaker shares a personal story about research setbacks and how a supportive environment helped them cope, fitting the research scenario well. · found by RAG search “my experiments kept failing and I thought I wasn't cut out for research” (similarity 0.898)_
+
+## Paper rejected (5)
+
+- **yt_Pnto3S8oOHU_33** · score 5/5 · 0:33–1:27 (54 s)  
+  [Bruno Arcanjo: dealing with academic rejection | phd student diaries #1](https://www.youtube.com/watch?v=Pnto3S8oOHU&t=33s)  
+  The speaker shares their experience of having a paper rejected by an academic journal, which was particularly hard because they felt proud of the work. They discuss how rejection triggers imposter syndrome and negative self-beliefs but remind themselves that rejection is a critique of the work, not a personal failure, and part of the peer review process.  
+  _Why: The speaker tells a first-person story about a paper rejection, their feelings, and how they reframed the experience. · found by RAG search “I got rejection after rejection from journals” (similarity 0.907)_
+
+- **yt_dcr0NLxrmRQ_138** · score 5/5 · 2:18–4:43 (145 s)  
+  [Angela Brown Cleaning: House Cleaners Hit Rock Bottom and Do This to Bounce Back](https://www.youtube.com/watch?v=dcr0NLxrmRQ&t=138s)  
+  The speaker describes hitting rock bottom after business struggles and feeling like a victim. They began writing daily to express their anger and frustrations, which helped them release negative emotions. After several weeks, they shifted their writing to focus on constructive questions to find solutions and improve their situation.  
+  _Why: The speaker shares a first-person story of a personal setback related to business failure and how they coped by writing, fitting the 'paper' scenario as it involves processing rejection and setbacks through writing. · found by RAG search “the reviewers tore my work apart and I took it personally” (similarity 0.84)_
+
+- **yt_h_wO_U0AYsk_421** · score 5/5 · 7:01–7:58 (57 s)  
+  [Emelia Kusi: "How I won an Early career award after a rejected paper" LEST Talk S1 Ep1](https://www.youtube.com/watch?v=h_wO_U0AYsk&t=421s)  
+  The speaker recounts how their research paper was rejected multiple times but they received valuable feedback from reviewers. Instead of resubmitting the same version, they improved the paper based on the critiques, resulting in a highly cited and well-regarded publication.  
+  _Why: The speaker shares a clear personal story of paper rejection and how they reframed the experience to improve and succeed. · found by RAG search “my paper got rejected and the reviews were brutal” (similarity 0.907)_
+
+- **yt_v6S1i6pirCY_10** · score 4/5 · 0:10–1:56 (106 s)  
+  [Dr. Kishalay Das KD: My Paper got REJECTED !! Sharing full experience | Life @ PhD | CSE Research | AI/ML](https://www.youtube.com/watch?v=v6S1i6pirCY&t=10s)  
+  The speaker describes the experience of having their research paper rejected by a conference. They explain that rejection is a frequent and difficult part of a researcher's life, involving extensive work from problem formulation to writing and review. The speaker aims to share this story to prepare and encourage aspiring PhD students.  
+  _Why: The speaker tells a first-person story about their paper rejection and how it affected them, fitting the 'paper' scenario well. · found by RAG search “my paper got rejected and the reviews were brutal” (similarity 0.909)_
+
+- **yt_v6S1i6pirCY_795** · score 4/5 · 13:15–15:44 (149 s)  
+  [Dr. Kishalay Das KD: My Paper got REJECTED !! Sharing full experience | Life @ PhD | CSE Research | AI/ML](https://www.youtube.com/watch?v=v6S1i6pirCY&t=795s)  
+  The speaker describes the process of their research paper being reviewed and ultimately rejected due to lack of response from some reviewers. They express initial hope and disappointment but later acceptance of the outcome. They then addressed the flaws pointed out and resubmitted the paper elsewhere.  
+  _Why: The speaker shares a personal story about their paper rejection and how they coped by revising and resubmitting, fitting the 'paper' scenario well. · found by RAG search “my paper got rejected and the reviews were brutal” (similarity 0.902)_
+
+## Failed a qualifying exam (7)
+
+- **yt_3Om5khZwLdg_1102** · score 5/5 · 18:22–20:13 (111 s)  
+  [Dr. Kelly Diggs: What Failing My PhD Exam Taught Me](https://www.youtube.com/watch?v=3Om5khZwLdg&t=1102s)  
+  The speaker describes failing their qualification exams and initially feeling despair and shame. They did not communicate their struggles to mentors at first, but later found support and encouragement from them. This support helped normalize failure and restore their confidence as a scientist.  
+  _Why: The speaker shares a personal story about failing a qualifier exam and how mentor support helped them cope, fitting the 'qualifier' card well. · found by RAG search “I failed my qualifying exam and thought I would be kicked out” (similarity 0.883)_
+
+- **yt_5Paw6dhD2pU_204** · score 5/5 · 3:24–5:30 (126 s)  
+  [Dr. Shareece: I failed my PsyD doctoral oral comprehensive exam 😞](https://www.youtube.com/watch?v=5Paw6dhD2pU&t=204s)  
+  The speaker describes failing her PsyD oral comprehensive exam because she did not prepare adequately, driven by fear of failure and self-sabotage. Initially, she was in denial and disbelief about failing. Later, she confided in a professor who helped her see the situation differently and challenged her self-image as someone who always gets what she wants.  
+  _Why: The speaker shares a personal story about failing a key exam and how she coped by seeking support and reframing her experience. · found by RAG search “I failed my qualifying exam and thought I would be kicked out” (similarity 0.886)_
+
+- **yt_To3YU4x7LME_167** · score 5/5 · 2:47–4:39 (112 s) · warnings: strong language ⚠️ **mentions: strong language**  
+  [TeAmoAaron: I Failed My Doctoral Candidacy Exam | normalizing failure](https://www.youtube.com/watch?v=To3YU4x7LME&t=167s)  
+  The speaker describes failing one of two preliminary essays necessary for doctoral candidacy, expressing devastation and disbelief. Despite a strong academic record, they emphasize the emotional impact and their resolve to overcome the setback. They encourage showing failures openly rather than only successes.  
+  _Why: The speaker shares a personal story of failing a key academic exam and how they are coping with it, fitting the 'qualifier' scenario well. · found by RAG search “I failed my defense the first time” (similarity 0.88)_
+
+- **yt_hG3gkUSdn6M_563** · score 5/5 · 9:23–11:44 (141 s)  
+  [Tom Mullaney: I Failed Orals: Let's Be Honest about the PhD Process](https://www.youtube.com/watch?v=hG3gkUSdn6M&t=563s)  
+  The speaker describes the emotional impact of failing their PhD orals exam, feeling devastated and isolated. They reflect on their confidence before the exam and how they had to cancel a celebration with friends. They take responsibility for the failure but also highlight that many students are unprepared due to misconceptions about the exam, and they want to be honest about the process to help others.  
+  _Why: The speaker shares a personal story of failing a qualifying exam and how they processed the experience, fitting the qualifier card well. · found by RAG search “I failed my qualifying exam and thought I would be kicked out” (similarity 0.89)_
+
+- **yt_zhwsqwyqgOM_286** · score 5/5 · 4:46–7:13 (147 s)  
+  [Courageously Encouraged: Testimony Time: I Failed My PhD Qualification Exams...](https://www.youtube.com/watch?v=zhwsqwyqgOM&t=286s)  
+  The speaker describes taking two qualification exams, feeling confident about one and doubtful about the other. They passed the structures exam but failed the fluid dynamics exam despite hard studying. The speaker reflects on the difficulty of failing after so much effort but shares that the advisors encouraged them to strengthen their fundamentals and try again.  
+  _Why: The speaker shares a personal story of failing a key exam and how they are coping with it, fitting the qualifier scenario well. · found by RAG search “I failed the IELTS and had to retake it” (similarity 0.882)_
+
+- **yt_5Paw6dhD2pU_0** · score 4/5 · 0:00–2:06 (126 s)  
+  [Dr. Shareece: I failed my PsyD doctoral oral comprehensive exam 😞](https://www.youtube.com/watch?v=5Paw6dhD2pU&t=0s)  
+  The speaker recounts failing her PsyD oral comprehensive exam, particularly the ethics section which focused on geriatrics, an area she neglected due to her specialization in children. She reflects on the failure as a perception issue and a learning opportunity, emphasizing the importance of learning from mistakes.  
+  _Why: The speaker describes a clear personal setback (failing a qualifier exam) and reflects on how she coped by learning from the experience. · found by RAG search “I failed my defense the first time” (similarity 0.853)_
+
+- **yt_xsg3e0CFp9Q_228** · score 4/5 · 3:48–5:28 (100 s)  
+  [Turing Awardee Clips: “I Hate Harvard” – how Robert Metcalfe failed his Ph.D. defense](https://www.youtube.com/watch?v=xsg3e0CFp9Q&t=228s)  
+  The speaker expected to receive his PhD in June 1972 after completing his master's degree two years earlier. He drafted his thesis, recruited a committee, and went job hunting, receiving nine job offers based on the assumption he would graduate. However, during his thesis defense, he failed because the committee felt his dissertation lacked originality and was too engineering-focused rather than theoretical. He acknowledges the committee was right but refuses to admit it to Harvard.  
+  _Why: The speaker shares a personal story about failing a key academic milestone (PhD defense), fitting the 'qualifier' scenario well. · found by RAG search “I failed my defense the first time” (similarity 0.863)_
 
 ## Friend didn't reply (0)
 
@@ -108,12 +300,9 @@ _No candidates yet._
   James Bay describes feeling imposter syndrome while touring with Ed Sheeran, feeling like he is not as big an artist as others perceive him to be. He struggles with self-doubt and a critical inner voice questioning why he isn't headlining stadiums himself. Despite these feelings, he admits to being ambitious and driven.  
   _Why: The speaker shares a personal story of feeling like an imposter while touring, which fits the peers scenario and includes how he coped with these feelings. · found by RAG search “I felt like an imposter who didn't belong there” (similarity 0.875)_
 
-## Didn't make the team (1)
+## Didn't make the team (0)
 
-- **yt_G2sgl5wKDOk_359** · score 4/5 · 5:59–7:14 (75 s)  
-  [FlyQuest League of Legends: The superfan that became a League of Legends pro | INVENTORY](https://www.youtube.com/watch?v=G2sgl5wKDOk&t=359s)  
-  The speaker describes a tough year where he had to decide what to do with his life after quitting school and trying to go pro for two years without success. He did not get hired in the LCS and had offers to play in Europe but chose to move to America for personal reasons and to pursue his career there.  
-  _Why: The speaker shares a personal story about not being selected for a top team and how he coped by making a significant life decision to continue pursuing his career elsewhere. · found by RAG search “I didn't make the team and was devastated” (similarity 0.843)_
+_No candidates yet._
 
 ## Feeling like a fraud (2)
 
@@ -163,22 +352,12 @@ _No candidates yet._
   The speaker describes a period of poor gaming performance and excessive gaming. They analyzed their issues, created a structured routine including social time and learning, and found that taking breaks and diversions actually improved their performance and mental well-being.  
   _Why: The speaker shares a personal story about struggling with procrastination and poor performance, and how they reframed their approach to improve, fitting the deadline scenario. · found by RAG search “I had no discipline and kept putting things off” (similarity 0.87)_
 
-## Lonely in a new place (5)
-
-- **yt_b27zlDTIMsg_320** · score 5/5 · 5:20–7:42 (142 s)  
-  [Oscar Morales: The story of the broken me.](https://www.youtube.com/watch?v=b27zlDTIMsg&t=320s)  
-  The speaker describes feeling isolated, anxious, and like a failure after losing everything. They struggled with self-hate and comparison to their past self. Eventually, they sought help, recognized the need for self-love, and began a new career path that helped restore their confidence.  
-  _Why: The speaker shares a personal story of loneliness and how they coped by seeking help and starting anew, fitting the 'lonely' card well. · found by RAG search “I was lonely and didn't have anyone to talk to” (similarity 0.865)_
+## Lonely in a new place (3)
 
 - **yt_8jNuBgSqYks_141** · score 4/5 · 2:21–4:42 (141 s)  
   [The Daily Reminder: ATHEISM TO ISLAM BECAUSE OF JINN!](https://www.youtube.com/watch?v=8jNuBgSqYks&t=141s)  
   The speaker describes living alone in a house where strange and frightening events occurred, leading to feelings of fear and isolation. Initially dismissing these events, the fear escalated until the speaker, despite previous disbelief, called on Allah for help. This marked a significant moment of coping with loneliness and fear.  
   _Why: The speaker shares a personal story of feeling isolated and scared, fitting the 'lonely' scenario with a clear coping moment. · found by RAG search “I spent evenings alone and wondered what was wrong with me” (similarity 0.858)_
-
-- **yt_HHh40CHFEMU_126** · score 4/5 · 2:06–2:49 (43 s)  
-  [My Pretty Everything: LIVING IN TURKEY Q&A🇹🇷FOREIGNER IN TURKEY | My Pretty Everything](https://www.youtube.com/watch?v=HHh40CHFEMU&t=126s)  
-  The speaker moved from the Netherlands to Turkey and initially felt lonely due to leaving family and friends behind and experiencing culture shock. She acknowledges that feeling lonely is a normal reaction to such a big change. She coped by making her home feel personal and embracing the welcoming nature of Turkish people.  
-  _Why: The speaker shares a personal story about feeling lonely after moving countries and how she adjusted, fitting the 'lonely' card well. · found by RAG search “I moved to a new city and felt completely alone” (similarity 0.848)_
 
 - **doac_SUot-AQ2cp8_165** · score 4/5 · 2:45–5:13 (148 s) · warnings: drug use, alcohol ⚠️ **mentions: alcohol, drugs**  
   [The Diary Of A CEO Clips: How The Editor Of Vogue Used Imposter Syndrome To His Advantage](https://www.youtube.com/watch?v=SUot-AQ2cp8&t=165s)  
@@ -190,17 +369,12 @@ _No candidates yet._
   The speaker describes a period of feeling empty and lonely despite having achieved significant career success and recognition. He explains how he coped by giving up alcohol, joining AA, and doing service work with homeless people, which helped him reconnect with reality and find meaning beyond his career.  
   _Why: The speaker shares a first-person story of feeling lonely and disconnected despite success and how he coped by changing his lifestyle and engaging in service. · found by RAG search “I felt so lonely, I had no friends” (similarity 0.873)_
 
-## Relationship ended (5)
+## Relationship ended (4)
 
 - **yt_4ZHD5EZrhyw_69** · score 5/5 · 1:09–3:11 (122 s)  
   [Agnes Vivarelli : Curing Anxiety & Depression](https://www.youtube.com/watch?v=4ZHD5EZrhyw&t=69s)  
   The speaker describes struggling with depression and insecurity that negatively impacted their relationship, resulting in a breakup. After the breakup, they committed to changing their mindset through meditation and self-forgiveness. Over several months, they made significant progress in managing their mental health and improving their outlook.  
   _Why: The speaker shares a personal story of a breakup caused by mental health struggles and how they actively worked to improve their situation. · found by RAG search “my relationship ended and I was heartbroken” (similarity 0.858)_
-
-- **yt_N5una_WE6V4_240** · score 5/5 · 4:00–5:20 (80 s) ⚠️ **mentions: strong language**  
-  [Drinkin' Bros Studios: Mat Best On Relationships](https://www.youtube.com/watch?v=N5una_WE6V4&t=240s)  
-  The speaker shares about his divorce, acknowledging that while there were issues on his ex-partner's side, he also made many mistakes. He emphasizes the importance of self-reflection rather than blaming the other person. After the divorce, they even discussed what each could improve for future relationships.  
-  _Why: The speaker tells a first-person story about a breakup and how he coped by self-reflection and learning from mistakes. · found by RAG search “my relationship ended and I was heartbroken” (similarity 0.844)_
 
 - **yt_N5una_WE6V4_92** · score 4/5 · 1:32–2:40 (68 s) ⚠️ **mentions: strong language**  
   [Drinkin' Bros Studios: Mat Best On Relationships](https://www.youtube.com/watch?v=N5una_WE6V4&t=92s)  

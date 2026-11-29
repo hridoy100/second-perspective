@@ -5,7 +5,7 @@
 export type Scenario = {
   id: string;
   label: string;
-  category: "Work & Career" | "Academics" | "Social" | "Relationships" | "Activities";
+  category: "Work & Career" | "Academics" | "Higher Studies" | "Social" | "Relationships" | "Activities";
   teaser: string; // one line on the card
   vignette: string; // shown after picking, and sent to the AI as the situation
   exampleThought: string; // placeholder only, never pre-filled
@@ -94,6 +94,60 @@ export const SCENARIOS: Scenario[] = [
     vignette:
       "You had two weeks for a major assignment but kept putting it off. The night before it was due you realised how much was left, stayed up late, and still submitted it a day late with a grade penalty. Your groupmates submitted their parts on time.",
     exampleThought: "I'm lazy and I'll never get my life together.",
+  },
+  {
+    id: "grad_reject",
+    label: "Grad school rejections",
+    category: "Higher Studies",
+    teaser: "The first replies from graduate programs are all no.",
+    vignette:
+      "You applied to six master's and PhD programs and spent months on your statements and letters. This week the first three decisions arrive, and all three are rejections. A friend who applied at the same time posts that they got into their top choice.",
+    exampleThought: "I'm not good enough for grad school. I should give up on it.",
+  },
+  {
+    id: "test_score",
+    label: "Low test score",
+    category: "Higher Studies",
+    teaser: "Your GRE or IELTS score is below what your programs ask for.",
+    vignette:
+      "You studied for two months for a standardised test that the programs you want require, such as the GRE or IELTS. The score report arrives today, and it's below the minimum several of your target programs list. Application deadlines are six weeks away.",
+    exampleThought: "All that studying was for nothing. I'm just not smart enough.",
+  },
+  {
+    id: "funding",
+    label: "No funding offer",
+    category: "Higher Studies",
+    teaser: "You're admitted, but without the scholarship you need.",
+    vignette:
+      "You get an admission letter from a program you were excited about. Reading further, you see there's no scholarship or assistantship, and you can't afford the fees without one. You hear that two other admitted students did get funding.",
+    exampleThought: "They didn't think I was worth investing in.",
+  },
+  {
+    id: "research",
+    label: "Research going nowhere",
+    category: "Higher Studies",
+    teaser: "Months of work, no results, and a meeting with your advisor.",
+    vignette:
+      "For four months you've been running experiments for your thesis, and none of them work the way you expected. Your advisor asks you to present your progress at next week's lab meeting. Other students in the lab seem to be getting results.",
+    exampleThought: "I'm not cut out for research. Everyone else can do this but me.",
+  },
+  {
+    id: "paper",
+    label: "Paper rejected",
+    category: "Higher Studies",
+    teaser: "Your first paper comes back rejected with harsh reviews.",
+    vignette:
+      "You submitted your first research paper to a conference after months of work. Today the decision arrives: rejected. One reviewer writes that the contribution is unclear and the evaluation is weak. Your advisor says this happens to everyone and to revise it.",
+    exampleThought: "My work is worthless, and the reviewers saw right through me.",
+  },
+  {
+    id: "qualifier",
+    label: "Failed a qualifying exam",
+    category: "Higher Studies",
+    teaser: "You have to retake a qualifying exam in your program.",
+    vignette:
+      "Your graduate program requires a qualifying exam in the first year. You studied for weeks, but today the committee tells you that you didn't pass and will need to retake it next term. Most of your cohort passed.",
+    exampleThought: "Everyone will know I failed. I don't belong in this program.",
   },
   {
     id: "friend",

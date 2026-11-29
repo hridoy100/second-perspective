@@ -33,7 +33,22 @@ type RawFocusPart = {
   quote?: string;
 };
 type TrapHint = { trap?: string; words?: string; question?: string };
-type Analysis = { summary: string; themes: string[]; thinking_traps: string[]; trap_hints?: TrapHint[]; reframe: string };
+type StoryBeats = { setback: string; low_point: string; turning_point: string; next_step: string };
+type Analysis = {
+  summary: string; themes: string[]; thinking_traps: string[]; trap_hints?: TrapHint[]; reframe: string; story?: Partial<StoryBeats>;
+};
+
+/** The four story labels for the participant's story picture, or null if the model skipped a required one. */
+function storyBeats(s: Partial<StoryBeats> | undefined): StoryBeats | null {
+  const clean = (v: unknown) => String(v ?? "").replace(/\s+/g, " ").trim().replace(/[.。]+$/, "").slice(0, 70);
+  const out = {
+    setback: clean(s?.setback),
+    low_point: clean(s?.low_point).replace(/^["“'‘]|["”'’]$/g, ""),
+    turning_point: clean(s?.turning_point),
+    next_step: clean(s?.next_step),
+  };
+  return out.setback && out.low_point && out.turning_point ? out : null;
+}
 type Picks = { picks: { id: string; why: string; focus_parts?: RawFocusPart[] }[] };
 // Cosine similarity (gte-small) above which the closest verified clip is shown even if the model picked none.
 const FALLBACK_SIMILARITY = 0.85;
@@ -67,7 +82,7 @@ const MAX_CANDIDATES = 6;
 const MAX_SHOWN = 3;
 const SEGMENT_COLUMNS =
   "id, video_id, channel, title, start_seconds, end_seconds, speaker_context, challenge, how_they_coped, summary, " +
-  "themes, thinking_traps, content_warnings, transcript_excerpt, transcript_lines, embedding";
+  "themes, thinking_traps, content_warnings, transcript_excerpt, transcript_lines, arc, embedding";
 
 type Moment = { start_seconds: number; end_seconds: number; text: string; similarity: number };
 type WindowRow = { segment_id: string; start_seconds: number; end_seconds: number; text: string; similarity: number };
@@ -402,12 +417,17 @@ Deno.serve(async (req) => {
         .slice(0, 2),
       ...(emotions.length ? { emotions } : {}),
     };
+    // Labels for the story picture under the reframe (thought stops at the low point; the reframe continues it).
+    const story = storyBeats(a.story);
+    if (story) Object.assign(analysis, { story });
     const reframe = String(a.reframe ?? "").trim();
     if (!reframe) throw new Error("Empty reframe from model");
 
     // 5. Video condition: retrieve + explain + highlight reflection/learning/improvement focus parts
     let segments: unknown[] = [];
     let segments_shown: unknown[] = [];
+    // Every verified clip in ranking order, so the page can list the ones not recommended (to check the ranking).
+    let ranking: unknown[] = [];
     let retrieval: Record<string, unknown> | null = null;
     if (condition === "video") {
       // Topic: situation + thought (without the emotion list). Words: what the participant themselves wrote. For a
@@ -502,6 +522,25 @@ Deno.serve(async (req) => {
           shown: picks.map((x) => x.id),
           fallback,
         };
+        const shownIds = new Set(picks.map((x) => x.id));
+        const candidateIds = new Set(cands.map((c) => c.id));
+        ranking = ranked.map((r, i) => ({
+          rank: i + 1,
+          id: r.id,
+          video_id: r.video_id,
+          channel: r.channel,
+          title: r.title,
+          start_seconds: r.start_seconds,
+          end_seconds: r.end_seconds,
+          speaker_context: r.speaker_context,
+          summary: r.summary,
+          relevance: Math.round(r.relevance * 1000) / 1000,
+          seen: r.seen,
+          shown: shownIds.has(r.id),
+          // Sent to the AI as one of the top candidates (and not picked, unless shown).
+          candidate: candidateIds.has(r.id),
+          best_match: r.best_match && { start_seconds: r.best_match.start_seconds, text: r.best_match.text.slice(0, 240) },
+        }));
       } else {
         retrieval = { candidates: [], picked: [] };
       }
@@ -522,7 +561,7 @@ Deno.serve(async (req) => {
       .select("id")
       .single();
 
-    return json({ entry_id: entry?.id ?? null, crisis: false, condition, analysis, reframe, segments });
+    return json({ entry_id: entry?.id ?? null, crisis: false, condition, analysis, reframe, segments, ranking });
   } catch (e) {
     const message = e instanceof Error ? e.message : String(e);
     console.error(message);

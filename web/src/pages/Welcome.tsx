@@ -49,43 +49,28 @@ export default function Welcome() {
   }
 
   return (
-    <form onSubmit={start}>
-      <section className="card">
-        <h1>Second Perspective</h1>
-        <p className="tagline">Another way to see a hard moment.</p>
-        <p>Try two versions of a guided reflection and tell us what helped.</p>
+    <form onSubmit={start} className="welcome">
+      <div className="welcome-intro">
+        <p className="eyebrow">HCI research study</p>
+        <h1>Another way to see a hard moment.</h1>
+        <p className="lead">Try two versions of a guided reflection and tell us which one helped.</p>
 
-        <div className="study-flow-grid" aria-label="Session overview">
-          <div className="flow-step">
-            <span className="flow-num">1</span>
-            <div className="flow-title">Pick a situation</div>
-          </div>
-          <div className="flow-step">
-            <span className="flow-num">2</span>
-            <div className="flow-title">See a reframe</div>
-          </div>
-          <div className="flow-step">
-            <span className="flow-num">3</span>
-            <div className="flow-title">Rewrite it yourself</div>
-          </div>
-          <div className="flow-step">
-            <span className="flow-num">4</span>
-            <div className="flow-title">Compare &amp; reflect</div>
-          </div>
-        </div>
-      </section>
+        <ol className="welcome-steps" aria-label="Session overview">
+          <li><strong>Pick a situation</strong> and write the thought it brings up.</li>
+          <li><strong>See a reframe</strong>, in one version with short video clips.</li>
+          <li><strong>Rewrite the thought</strong> in your own words.</li>
+          <li><strong>Compare</strong> the two versions.</li>
+        </ol>
 
-      <div className="two-col">
-        <section className="card">
-          <h2>What to expect</h2>
-          <ul className="key-points">
-            <li><strong>20–30 minutes.</strong> Skip anything or stop any time.</li>
-            <li><strong>Saved for research:</strong> what you type, your ratings and clicks.</li>
-            <li><strong>Not therapy</strong> or medical advice.</li>
-          </ul>
-        </section>
+        <p className="welcome-facts">
+          <span>20–30 minutes</span>
+          <span>Skip anything, stop any time</span>
+          <span>Your answers are saved for research</span>
+          <span>Not therapy or medical advice</span>
+        </p>
+      </div>
 
-        <section className="card">
+        <section className="card welcome-form">
           <h2>Begin your session</h2>
           <label className="field">
             <span>First name or study alias</span>
@@ -157,10 +142,12 @@ export default function Welcome() {
                 </button>
                 {copiedLink && <span className="small muted">{copiedLink}</span>}
               </div>
+              <p className="small" style={{ margin: "12px 0 0" }}>
+                <a href="#/analysis">Narrative analysis</a> <span className="muted">(admin token needed)</span>
+              </p>
             </div>
           </details>
         </section>
-      </div>
     </form>
   );
 }

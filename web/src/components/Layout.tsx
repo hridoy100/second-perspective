@@ -123,13 +123,20 @@ export default function Layout({ children }: { children: ReactNode }) {
 
       {hasSession && <ResearcherDrawer open={researcherOpen} onClose={toggleResearcher} />}
 
-      <div className="workspace">
-        <aside className="sidebar" aria-label="Study navigation and information">
-          <Progress />
-        </aside>
+      {pathname === "/analysis" ? (
+        // Researcher page: no participant session needed (the admin token guards the data), no study sidebar.
+        <div className="workspace workspace-full">
+          <main className="main-content">{children}</main>
+        </div>
+      ) : (
+        <div className="workspace">
+          <aside className="sidebar" aria-label="Study navigation and information">
+            <Progress />
+          </aside>
 
-        <main className="main-content">{pathname !== "/" && !hasSession ? <Navigate to="/" replace /> : children}</main>
-      </div>
+          <main className="main-content">{pathname !== "/" && !hasSession ? <Navigate to="/" replace /> : children}</main>
+        </div>
+      )}
     </div>
   );
 }

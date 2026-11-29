@@ -125,3 +125,47 @@ export async function saveStudyResponse(
   const { error } = await supabase.from("study_responses").insert({ participant_id, section, answers });
   if (error) throw new Error(error.message);
 }
+
+// ---------------------------------------------------------------- researcher analysis
+
+export type NarrativeCodes = { permanence: number; self_blame: number; agency: number; absolutes: number; note: string | null };
+export type NarrativeRow = {
+  entry_id: string;
+  participant_id: string | null;
+  participant: string | null;
+  condition: "text" | "video";
+  round: number | null;
+  scenario: string | null;
+  created_at: string;
+  thought: string;
+  rewrite: string | null;
+  rewrite_assessment: string | null;
+  belief_before: number | null;
+  belief_after: number | null;
+  belief_rewrite: number | null;
+  traps_before: number;
+  traps_after: number | null;
+  thought_codes: NarrativeCodes | null;
+  rewrite_codes: NarrativeCodes | null;
+};
+export type NarrativeData = { rows: NarrativeRow[]; pending: number; coded: number; coder: string };
+
+/** Researchers only: every entry with its final rewrite and narrative codes (codes new texts as it goes). */
+export async function fetchNarrative(adminToken: string): Promise<NarrativeData> {
+  if (!supabase) throw new Error("Supabase is not configured.");
+  const { data, error } = await supabase.functions.invoke("analysis", { body: { limit: 40 }, headers: { "x-admin-token": adminToken } });
+  if (error) {
+    let msg = "Could not load the analysis.";
+    if (error instanceof FunctionsHttpError) {
+      if (error.context.status === 403) msg = "Forbidden: that admin token isn't right.";
+      try {
+        const b = await error.context.json();
+        if (typeof b?.error === "string" && error.context.status !== 403) msg = b.error;
+      } catch {
+        /* keep default */
+      }
+    }
+    throw new Error(msg);
+  }
+  return data as NarrativeData;
+}

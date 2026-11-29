@@ -50,15 +50,41 @@ export type Segment = {
   content_warnings: string[];
   why: string;
   focus_parts?: FocusPart[];
+  /** Story arc (scripts/arcs.py): stages in time order and a tone value per transcript line. */
+  arc?: StoryArc | null;
 };
+
+export type ArcStage = "setback" | "low_point" | "turning_point" | "coping" | "now" | "advice";
+export type StoryArc = { stages: { stage: ArcStage; start: number }[]; tone: [number, number][] };
 
 export type ReframeResult = {
   entry_id: string | null;
   crisis: boolean;
   condition?: Condition;
-  analysis?: { summary: string; themes: string[]; thinking_traps: string[]; trap_hints?: TrapHint[] };
+  analysis?: { summary: string; themes: string[]; thinking_traps: string[]; trap_hints?: TrapHint[]; story?: StoryBeats };
   reframe?: string;
   segments?: Segment[];
+  /** Every verified clip in the order retrieval ranked them (video condition). */
+  ranking?: RankedClip[];
+};
+
+export type RankedClip = {
+  rank: number;
+  id: string;
+  video_id: string;
+  channel: string;
+  title: string;
+  start_seconds: number;
+  end_seconds: number;
+  speaker_context: string | null;
+  summary: string;
+  /** 0-1 relevance to what the participant wrote. */
+  relevance: number;
+  seen: boolean;
+  shown: boolean;
+  /** One of the top candidates sent to the AI. */
+  candidate: boolean;
+  best_match: { start_seconds: number; text: string } | null;
 };
 
 export type Ratings = {
@@ -90,3 +116,7 @@ export type RewriteResult = {
 
 /** A thinking trap the AI spotted: the exact words in the thought that show it, and a question to rethink them. */
 export type TrapHint = { trap: string; words: string; question: string };
+
+/** Short labels for the story picture under the reframe: the thought falls from the setback to its low point and
+ *  stops; the reframe carries it through a turning point to a next step ("" when the reframe gives none). */
+export type StoryBeats = { setback: string; low_point: string; turning_point: string; next_step: string };

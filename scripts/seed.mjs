@@ -129,6 +129,7 @@ if (examplesMode) {
       content_warnings: s.content_warnings ?? [],
       transcript_excerpt: s.transcript_excerpt ?? null,
       transcript_lines: s.transcript_lines ?? null, // [[seconds, text], ...] for exact moment timing
+      arc: s.arc ?? null, // story stages + tone line for the player (scripts/arcs.py)
       verified,
       embedding: null, // re-embed so vectors always match the current text
       updated_at: new Date().toISOString(),

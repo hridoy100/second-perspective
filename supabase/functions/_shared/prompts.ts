@@ -35,6 +35,12 @@ const EXAMPLES = [
     ],
     reframe:
       "It makes sense this stings. You cared about this one. A single rejection tells you about one decision on one day, not about your whole future. Most people collect several noes before a yes. You could ask the recruiter for feedback and apply to two more roles this week.",
+    story: {
+      setback: "Rejected from the internship",
+      low_point: "I will never succeed",
+      turning_point: "One decision on one day",
+      next_step: "Ask for feedback, apply to two more",
+    },
   },
   {
     situation: "My friend didn't reply to my message for two days.",
@@ -45,6 +51,12 @@ const EXAMPLES = [
     ],
     reframe:
       "Silence can feel personal, especially from someone you care about. There are many reasons people go quiet: busy weeks, stress, or simply forgetting. You don't actually know it's about you yet. A light check-in like \"Hope your week's going okay!\" can tell you more than guessing.",
+    story: {
+      setback: "No reply for two days",
+      low_point: "They must be annoyed with me",
+      turning_point: "Many reasons people go quiet",
+      next_step: "Send a light check-in",
+    },
   },
   {
     situation: "I made a mistake in my class presentation.",
@@ -56,6 +68,12 @@ const EXAMPLES = [
     ],
     reframe:
       "Stumbling in front of people feels awful in the moment. Your classmates are probably far more focused on their own presentations than on one slip in yours. Is one slip really enough to judge someone's whole ability? Next time, note what tripped you up and rehearse that part once more.",
+    story: {
+      setback: "A mistake in my presentation",
+      low_point: "Everyone thinks I'm incompetent",
+      turning_point: "One slip, not my whole ability",
+      next_step: "Rehearse the tricky part once more",
+    },
   },
 ];
 
@@ -75,6 +93,12 @@ Return ONLY a JSON object with these keys:
 - "thinking_traps": 1-3 items chosen ONLY from this list: ${THINKING_TRAPS.join(", ")}.
 - "trap_hints": for 1-2 of those traps, {"trap": "<trap>", "words": "<the exact words from their thought that show it, copied verbatim, 1-6 words>", "question": "<one short question addressed to them that helps them rethink those words; no advice, no invented facts>"}. The words must be the part of the thought where that specific trap shows (e.g. for labeling, the label itself). The question must be about those exact words; quote them if it reads naturally, and never introduce labels or facts they didn't use.
 - "reframe": 3-5 sentences that (1) acknowledge the feeling with empathy, (2) gently question the unhelpful part of the thought and offer a balanced alternative, specific to their situation, (3) suggest one small, concrete next step. Use plain, warm language and avoid toxic positivity.
+- "story": four short labels for a picture that shows their thought as a story stopping at its hardest moment, and the reframe carrying it further. Each label is 2-7 plain words, first person where natural, no ending period:
+  - "setback": what happened, from their situation (e.g. "Laid off from my job").
+  - "low_point": the harshest conclusion in their thought, in their own words where possible (copy the key words verbatim). It must make sense read on its own (not "I wasn't one of them" but "I wasn't one of the good people").
+  - "turning_point": the reframe's main shift in view, taken from the reframe (e.g. "One decision on one day").
+  - "next_step": the reframe's concrete next step (e.g. "Ask the recruiter for feedback"), or "" if the reframe gives none.
+  Use only what they wrote and what the reframe says; never add new facts or advice.
 
 Stay grounded in what the person actually wrote:
 - Never invent facts about them: no past successes, strengths, effort, preparation, grades, friendships or support they did not mention.
@@ -85,7 +109,7 @@ Stay grounded in what the person actually wrote:
     { role: "user" as const, content: `Situation: ${e.situation}\nThought: ${e.thought}` },
     {
       role: "assistant" as const,
-      content: JSON.stringify({ summary: e.situation, themes: [], thinking_traps: e.traps, trap_hints: e.hints, reframe: e.reframe }),
+      content: JSON.stringify({ summary: e.situation, themes: [], thinking_traps: e.traps, trap_hints: e.hints, reframe: e.reframe, story: e.story }),
     },
   ]);
 
@@ -139,7 +163,8 @@ export function explainMessages(
   const choose = mustPick
     ? "Pick the single candidate below; it was retrieved as the closest match to their situation."
     : "Pick the 1-3 candidates whose challenge and emotional arc most genuinely resemble the person's situation and highest-severity emotions. They are listed in order of how closely the speaker's own words match what the person wrote (plus their emotions, weighted by severity), so prefer earlier ones unless a later one is clearly more helpful. Judge the fit by the person's specific thought, not just the general topic. Pick several only if each adds something different that may help; when two fit equally well, prefer clips from different people (different video ids). Pick none only if every candidate is about a clearly different kind of setback.";
-  const system = `You select real-life video stories and specific reframe-helpful parts within them for someone working through a hard thought.
+  const system = `You select video clips and specific reframe-helpful parts within them for someone working through a hard thought.
+Most clips are people telling their own story; some are advice talks or film scenes. Say which honestly in "why" (for example "in this film scene…" or "this speaker's advice…"), and never present advice or fiction as someone's own experience.
 ${choose}
 Focus on parts of each clip that show the speaker's:
 - "reflection": stepping back from a harsh assumption or seeing the setback differently
@@ -255,6 +280,8 @@ wrote already reads as complete and balanced, return an empty suggestion.`;
 ${task}
 The rewrite should be balanced and believable, not just positive; about this situation; free of words like "never",
 "always" or harsh labels.
+Follow normal sentence rules: if their text ends with ".", "?" or "!", start a new sentence with a capital letter;
+otherwise continue their sentence in lower case (except "I" and names). End the suggestion with a full stop.
 Use ONLY what is in the situation and their thought. Do NOT mention their skills, experience, strengths, talents,
 past successes or support from others unless they wrote about them. Do not use the words "skills", "experience",
 "abilities", "strengths", "talents", "capable" or "qualified" at all. Good moves instead: separate the event from their

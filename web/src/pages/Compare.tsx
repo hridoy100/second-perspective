@@ -66,17 +66,17 @@ export default function Compare() {
 
   return (
     <>
-      <section className="card">
+      <header className="page-head">
         <div className="step-bar">
           <p className="step">{SHOW_DIARY ? "Final questions · 1 of 2" : "Final questions"}</p>
           <span className="step-pill">{answeredCount} of {questionCount} answered · All optional</span>
         </div>
         <h1>Comparing the two versions</h1>
-        <p className="muted">
+        <p className="lead">
           <strong>Version {textV}</strong> showed only a written reframe. <strong>Version {videoV}</strong> also included
-          real-life video stories.
+          short video clips.
         </p>
-      </section>
+      </header>
 
       <section className="card">
         <h2>1. Overall preference</h2>

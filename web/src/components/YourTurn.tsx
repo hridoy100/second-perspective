@@ -18,7 +18,9 @@ const MAX_TRIES = 3;
 const MAX_SUGGESTION_CALLS = 25; // per rewrite step; the free AI tier is shared by everyone in the study
 const TYPING_PAUSE_MS = 900;
 
-type Suggestion = { text: string; kind: AcceptedSuggestion["kind"]; forText: string };
+// `text` is what the AI suggested (logged when accepted); `ghost` is what is shown and inserted after `forText`, already
+// spaced, capitalised and punctuated (joinSuggestion). Typing over the ghost shortens `ghost`, not `text`.
+type Suggestion = { text: string; ghost: string; kind: AcceptedSuggestion["kind"]; forText: string };
 const ASSESSMENT_LABEL: Record<string, string> = {
   balanced: "Balanced",
   partly: "Getting there",
@@ -47,6 +49,7 @@ export default function YourTurn(props: {
   const [attempts, setAttempts] = useState<Attempt[]>([]);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
+  const [trapFocus, setTrapFocus] = useState<number | null>(null); // hint being pointed at: its words light up
   const [suggestion, setSuggestion] = useState<Suggestion | null>(null);
   const suggestionRef = useRef<Suggestion | null>(null);
   suggestionRef.current = suggestion;
@@ -99,7 +102,7 @@ export default function YourTurn(props: {
     if (dismissedFor.current === text) return;
     const kind: Suggestion["kind"] = text.trim() ? "continue" : "start";
     if (kind === "start" && startCache.current) {
-      setSuggestion({ text: startCache.current, kind, forText: text });
+      setSuggestion({ text: startCache.current, ghost: joinSuggestion(text, startCache.current), kind, forText: text });
       return;
     }
     if (kind === "continue" && (text.trim().length < 4 || calls.current >= MAX_SUGGESTION_CALLS)) return;
@@ -110,7 +113,7 @@ export default function YourTurn(props: {
       if (cancelled || !s.trim()) return;
       if (kind === "start") startCache.current = s;
       shown.current++;
-      setSuggestion({ text: s, kind, forText: text });
+      setSuggestion({ text: s, ghost: joinSuggestion(text, s), kind, forText: text });
     }, kind === "start" ? 0 : TYPING_PAUSE_MS);
     return () => {
       cancelled = true;
@@ -122,11 +125,10 @@ export default function YourTurn(props: {
     // Typing the same letters as the suggestion keeps the rest of it visible; anything else hides it.
     const sug = suggestion;
     if (sug && sug.forText === text && v.length > text.length && v.startsWith(text)) {
-      const ghost = joinSuggestion(text, sug.text);
       const typed = v.slice(text.length);
-      if (ghost.startsWith(typed)) {
-        const rest = ghost.slice(typed.length);
-        setSuggestion(rest.trim() ? { ...sug, text: rest, forText: v } : null);
+      if (sug.ghost.startsWith(typed)) {
+        const rest = sug.ghost.slice(typed.length);
+        setSuggestion(rest.trim() ? { ...sug, ghost: rest, forText: v } : null);
         setText(v);
         return;
       }
@@ -137,7 +139,7 @@ export default function YourTurn(props: {
 
   function acceptSuggestion() {
     if (!suggestion) return;
-    const next = (text + joinSuggestion(text, suggestion.text)).slice(0, 1000);
+    const next = (text + suggestion.ghost).slice(0, 1000);
     accepted.current.push({ kind: suggestion.kind, text: suggestion.text });
     logEvent(participantId, entryId, "suggestion_accepted", { kind: suggestion.kind, text: suggestion.text });
     setSuggestion(null);
@@ -169,62 +171,30 @@ export default function YourTurn(props: {
 
   return (
     <section className="card your-turn">
-      <div className="step-bar">
-        <p className="step">Your turn</p>
-        <span className="step-pill">{triesLeft} of {MAX_TRIES} feedback tries left</span>
-      </div>
-
-      <h2>Rewrite the thought in your own words</h2>
-      <blockquote className="quoted-thought">“{highlight(thought, hints)}”</blockquote>
-      <p className="muted small">Make it fairer and more realistic: something you could actually believe.</p>
-
-      {/* Wide screens: writing area on the left, the trap hints beside it (see .your-turn-grid). */}
-      <div className={hints.length > 0 ? "your-turn-grid" : undefined}>
-      {hints.length > 0 && (
-        <div className="trap-hints">
-          <p className="trap-hints-title">Where your thought may be harsher than the facts</p>
-          {hints.map((h, i) => (
-            <div key={i} className="trap-hint">
-              <div className="trap-hint-top">
-                <span className="trap-name">{TRAP_INFO[h.trap].name}</span>
-                {h.words && <span className="trap-words">“{h.words}”</span>}
-              </div>
-              <p className="trap-question">{h.question}</p>
-            </div>
-          ))}
-          <details
-            className="trap-explain"
-            onToggle={(e) => {
-              if ((e.currentTarget as HTMLDetailsElement).open) logEvent(participantId, entryId, "trap_explain_open");
-            }}
-          >
-            <summary>What are thinking traps?</summary>
-            <p>
-              Thinking traps are common patterns that make a thought harsher than the facts, such as predicting the
-              worst or judging yourself by one event. Spotting one gives you a specific part of the thought to rethink,
-              which makes rewriting easier.
-            </p>
-            <ul>
-              {hints.map((h) => (
-                <li key={h.trap}>
-                  <strong>{TRAP_INFO[h.trap].name}:</strong> {TRAP_INFO[h.trap].meaning}{" "}
-                  <span className="muted">e.g. “{TRAP_INFO[h.trap].example}”</span>
-                </li>
-              ))}
-            </ul>
-          </details>
+      <header className="your-turn-head">
+        <div>
+          <p className="step">Your turn</p>
+          <h2>Rewrite the thought in your own words</h2>
         </div>
-      )}
+        <span className="step-pill">{triesLeft} of {MAX_TRIES} feedback tries left</span>
+      </header>
 
+      {/* Wide screens: writing on the left, the thinking traps beside it for the whole height (see .your-turn-grid). */}
+      <div className={hints.length > 0 ? "your-turn-grid" : undefined}>
         <div className="your-turn-write">
+          <p className="field-label">Your original thought</p>
+          <blockquote className="quoted-thought">“{highlight(thought, hints, trapFocus)}”</blockquote>
+
           <div className="field">
+            <p className="field-label">Your rewrite</p>
+            <p className="field-hint">Make it fairer and more realistic: something you could actually believe.</p>
             <GhostTextarea
               label="Your rewritten thought"
-              rows={3}
+              rows={4}
               maxLength={1000}
               value={text}
               onChange={onType}
-              suggestion={suggestion && suggestion.forText === text ? suggestion.text : null}
+              ghost={suggestion && suggestion.forText === text ? suggestion.ghost : null}
               onAccept={acceptSuggestion}
               onDismiss={dismissSuggestion}
               placeholder="e.g. This was disappointing, but one setback doesn't define my whole ability…"
@@ -262,7 +232,10 @@ export default function YourTurn(props: {
           )}
 
           {err && <p className="error">{err}</p>}
-          <div className="row end" style={{ marginTop: 14 }}>
+          <div className="your-turn-actions">
+            {last && !changedSinceLast && triesLeft > 0 && (
+              <p className="muted small">Edit your rewrite to try another draft, or keep this version.</p>
+            )}
             {!last && (
               <button type="button" className="secondary" onClick={skip}>
                 Skip this part
@@ -279,12 +252,45 @@ export default function YourTurn(props: {
               </button>
             )}
           </div>
-          {last && !changedSinceLast && triesLeft > 0 && (
-            <p className="muted small" style={{ marginTop: 8 }}>
-              Edit your rewrite above to try another draft, or keep this version to proceed to ratings.
-            </p>
-          )}
         </div>
+
+        {hints.length > 0 && (
+          <aside className="trap-hints" aria-labelledby="trap-hints-title">
+            <h3 id="trap-hints-title" className="trap-hints-title">Where your thought may be harsher than the facts</h3>
+            <p className="trap-hints-intro">
+              These are <strong>thinking traps</strong>: common habits that make a thought sound harsher than what
+              happened. Use the question under each one to rethink that part.
+            </p>
+            <ol className="trap-list">
+              {hints.map((h, i) => {
+                const info = TRAP_INFO[h.trap];
+                return (
+                  <li
+                    key={`${h.trap}-${i}`}
+                    className={trapFocus === i ? "trap-hint focused" : "trap-hint"}
+                    onMouseEnter={() => setTrapFocus(i)}
+                    onMouseLeave={() => setTrapFocus(null)}
+                  >
+                    <div className="trap-hint-top">
+                      <span className="trap-num" aria-hidden="true">{i + 1}</span>
+                      <span className="trap-name">{info.name}</span>
+                    </div>
+                    <p className="trap-meaning">{info.meaning}</p>
+                    {h.words && (
+                      <p className="trap-in-thought">
+                        In your thought: <q>{h.words}</q>
+                      </p>
+                    )}
+                    <div className="trap-ask">
+                      <span className="trap-ask-label">Ask yourself</span>
+                      <p className="trap-question">{h.question}</p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+          </aside>
+        )}
       </div>
     </section>
   );
@@ -304,10 +310,9 @@ function trapHintsFor(tailored: TrapHint[], traps: string[]): TrapHint[] {
 }
 
 /** The thought with the words that show each trap highlighted. */
-function highlight(thought: string, hints: TrapHint[]) {
+function highlight(thought: string, hints: TrapHint[], focus: number | null) {
   const spans = hints
-    .filter((h) => h.words)
-    .map((h) => ({ start: thought.toLowerCase().indexOf(h.words.toLowerCase()), len: h.words.length, trap: h.trap }))
+    .map((h, n) => ({ start: h.words ? thought.toLowerCase().indexOf(h.words.toLowerCase()) : -1, len: h.words.length, trap: h.trap, n }))
     .filter((x) => x.start >= 0)
     .sort((a, b) => a.start - b.start);
   const out: ReactNode[] = [];
@@ -316,8 +321,9 @@ function highlight(thought: string, hints: TrapHint[]) {
     if (x.start < pos) continue; // overlapping highlight: keep the first
     out.push(thought.slice(pos, x.start));
     out.push(
-      <mark key={x.start} className="trap-mark" title={TRAP_INFO[x.trap].name}>
+      <mark key={x.start} className={focus === x.n ? "trap-mark focused" : "trap-mark"} title={TRAP_INFO[x.trap].name}>
         {thought.slice(x.start, x.start + x.len)}
+        <sup className="trap-num" aria-hidden="true">{x.n + 1}</sup>
       </mark>,
     );
     pos = x.start + x.len;

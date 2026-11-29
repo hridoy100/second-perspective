@@ -65,6 +65,42 @@ SCENARIOS = {
         "keywords": r"\bexams?\b|grades?\b|\bfail(ed|ing)? (the|my|an?)\b|\btests?\b|marks|gpa|dropped out|university|college|school|not smart",
         "queries": ["failed my exams", "bad grades at school story"],
     },
+    "grad_reject": {
+        "label": "Grad school rejections",
+        "about": "being rejected by graduate schools: master's, PhD or other higher-study programmes",
+        "keywords": r"grad(uate)? school|master.?s|\bphd\b|doctora|admission|admit|rejected from|didn.t get in|application|program(me)?s?\b",
+        "queries": ["rejected from grad school story", "phd rejections what I learned"],
+    },
+    "test_score": {
+        "label": "Low test score",
+        "about": "a low score on an entrance or language test (GRE, GMAT, IELTS, TOEFL) needed for higher studies",
+        "keywords": r"\bgre\b|gmat|ielts|toefl|\bsat\b|entrance exam|test score|retake|score was|low score",
+        "queries": ["low GRE score still got in", "failed IELTS story"],
+    },
+    "funding": {
+        "label": "No funding offer",
+        "about": "missing out on a scholarship, assistantship or funding, or not being able to afford studies",
+        "keywords": r"scholarship|funding|funded|stipend|assistantship|fellowship|tuition|afford|student loan|financial aid",
+        "queries": ["didn't get the scholarship story", "couldn't afford university what I did"],
+    },
+    "research": {
+        "label": "Research going nowhere",
+        "about": "research or thesis work that isn't working, slow progress, or a hard time with an advisor",
+        "keywords": r"research|thesis|dissertation|experiments?|advis[oe]r|supervisor|\blab\b|grad student|no results|phd",
+        "queries": ["phd struggles experiments failing", "my thesis was going nowhere"],
+    },
+    "paper": {
+        "label": "Paper rejected",
+        "about": "a research paper, article or thesis rejected or harshly reviewed",
+        "keywords": r"paper|reviewers?|journal|conference|publish|rejected|reject|manuscript|peer review",
+        "queries": ["my paper got rejected academia", "reviewer 2 rejection story"],
+    },
+    "qualifier": {
+        "label": "Failed a qualifying exam",
+        "about": "failing a qualifying, comprehensive or defence exam in a graduate programme",
+        "keywords": r"qualif|quals\b|comprehensive exam|comps\b|defen[cs]e|candidacy|committee|retake|failed",
+        "queries": ["failed my phd qualifying exam", "failed thesis defense story"],
+    },
     "friend": {
         "label": "Friend didn't reply",
         "about": "feeling ignored or left out by friends, or lonely",
@@ -151,14 +187,16 @@ THEMES = ["rejection", "failure/setbacks", "academic pressure", "career uncertai
           "family expectations", "starting over"]
 
 WINDOW = 150   # seconds of transcript per AI call
-JUDGE_VERSION = "j3"  # bump when the judge prompt or the card list changes, so cached judgments are redone
+JUDGE_VERSION = "j4"  # bump when the judge prompt or the card list changes, so cached judgments are redone
 STEP = 75      # windows overlap by half, so a story isn't cut in two
 
 
 # ---------------------------------------------------------------- videos list
 
 def read_videos():
-    """videos.tsv: video_id <tab> channel <tab> duration <tab> title <tab> scenario. Only the id is required."""
+    """videos.tsv: video_id <tab> channel <tab> duration <tab> title <tab> scenarios. Only the id is required.
+    A video often fits several situations, so `scenarios` is a comma-separated list of situation ids (e.g.
+    "layoff,feedback"). It is a label for people and for focusing the AI judge, not a filter on what participants see."""
     rows = {}
     if VIDEOS.exists():
         for line in VIDEOS.read_text().splitlines():
@@ -174,7 +212,7 @@ def read_videos():
 
 def write_videos(rows):
     OUT.mkdir(parents=True, exist_ok=True)
-    lines = ["# video_id\tchannel\tduration\ttitle\tscenario   (add your own: one video id or link per line)"]
+    lines = ["# video_id\tchannel\tduration\ttitle\tscenarios (comma-separated)   (add your own: one video id or link per line)"]
     for r in rows.values():
         lines.append("\t".join([r["id"], r["channel"], r["duration"], r["title"], r["scenario"]]))
     VIDEOS.write_text("\n".join(lines) + "\n")
@@ -592,6 +630,18 @@ STORY_QUERIES = {
                    "after the rejection I thought I would never make it"],
     "exam": ["I failed my exams and felt stupid", "my grades were terrible in school and I thought I wasn't smart",
              "I dropped out because I was failing my classes"],
+    "grad_reject": ["I got rejected from every grad school I applied to", "the PhD rejections made me feel I wasn't good enough",
+                    "I didn't get into the program I wanted and had to reapply"],
+    "test_score": ["my GRE score was terrible and I thought my plans were over", "I failed the IELTS and had to retake it",
+                   "my test score was too low for the programs I wanted"],
+    "funding": ["I got in but couldn't afford it without a scholarship", "I didn't get the scholarship and felt worthless",
+                "I had no funding and had to find another way to pay for my studies"],
+    "research": ["my experiments kept failing and I thought I wasn't cut out for research",
+                 "my PhD was going nowhere and I wanted to quit", "I dreaded meetings with my advisor because I had no results"],
+    "paper": ["my paper got rejected and the reviews were brutal", "I got rejection after rejection from journals",
+              "the reviewers tore my work apart and I took it personally"],
+    "qualifier": ["I failed my qualifying exam and thought I would be kicked out", "I failed my defense the first time",
+                  "everyone in my cohort passed except me"],
     "friend": ["I felt so lonely, I had no friends", "my friends stopped talking to me and I felt left out",
                "I thought nobody wanted to be my friend"],
     "presentation": ["I froze on stage and was so embarrassed", "my first speech was a disaster and everyone saw it",

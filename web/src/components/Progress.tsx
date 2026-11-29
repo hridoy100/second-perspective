@@ -20,7 +20,7 @@ function currentIndex(path: string): number {
 function subStepLabel(path: string): string | null {
   if (path === "/write") return "Choosing & writing";
   if (path === "/result") return "Reframe, rewrite & rate";
-  if (path === "/compare") return SHOW_DIARY ? "1 of 2 · Comparison" : "Comparison";
+  if (path === "/compare") return SHOW_DIARY ? "1 of 2 · Comparison" : "Final questions";
   if (SHOW_DIARY && path === "/diary") return "2 of 2 · Future idea";
   return null;
 }

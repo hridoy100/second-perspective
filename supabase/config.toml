@@ -14,3 +14,7 @@ verify_jwt = false
 [functions.index-segments]
 # Protected by the x-admin-token header instead.
 verify_jwt = false
+
+[functions.analysis]
+# Researchers only: protected by the x-admin-token header.
+verify_jwt = false

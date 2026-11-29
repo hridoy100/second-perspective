@@ -75,6 +75,22 @@ The scripts get the Supabase service key from the Supabase CLI (`npx supabase lo
 At runtime, Version B retrieves only verified segments; their embedding and the "Why this story?" explanation both
 use the transcript excerpt, so the explanation can refer to what the speaker actually said.
 
+## Story arcs (clip player)
+`SHORTLIST_LLM=openai python3 scripts/arcs.py` labels each verified clip's story stages (setback, low point, turning
+point, coping, where they are now, or advice) and the emotional tone of every transcript line, and saves them as
+`arc` in `segments.json` (`--all` also labels drafts, `--redo ID` relabels one). Review them with
+`python3 scripts/arcs.py --show [ID]`, then run the seed. The player draws the stages as a coloured strip and the tone
+as a line above the progress bar, with "You are here" at the speaker's lowest moment. Stages shorter than 6 s are
+merged into their neighbour.
+
+## Narrative analysis (researchers)
+Open `#/analysis` on the study site (also linked from the researcher settings on the start page and the Researcher
+panel) and enter the `ADMIN_TOKEN`. The `analysis` edge function codes every original thought and final rewrite for
+permanence, self-blame and agency (0-3, one text at a time, blind to version and to original vs rewrite), counts
+absolute words, and stores the codes in `narrative_codes`. The page shows one line per thought from original to
+rewrite, text and video side by side, plus belief and thinking-trap changes, and exports a CSV. Hand-code a sample
+before reporting the AI codes.
+
 ## Manual workflow (≈10 min per clip)
 1. Find a candidate moment while watching (or search the transcript: `python3 scripts/fetch_transcript.py <id> --grep rejected`).
 2. `python3 scripts/fetch_transcript.py <video_id> --start 412 --end 498` prints the excerpt.

@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import ReframeCard from "../components/ReframeCard";
+import StoryShift from "../components/StoryShift";
 import StoryCard from "../components/StoryCard";
+import OtherVideos from "../components/OtherVideos";
 import RatingScale from "../components/RatingScale";
 import CrisisNotice from "../components/CrisisNotice";
 import YourTurn, { type YourTurnOutcome } from "../components/YourTurn";
@@ -120,10 +122,12 @@ export default function Result() {
             <ReframeCard reframe={result.reframe ?? ""} />
           </div>
 
+          {result.analysis?.story && <StoryShift story={result.analysis.story} thought={thought} />}
+
           {isVideo && (
             <section style={{ marginBottom: 20 }}>
               <div className="section-intro">
-                <h2>Stories from people who faced something similar</h2>
+                <h2>Videos about something similar</h2>
               </div>
               {segments.length > 0 ? (
                 segments.map((s) => (
@@ -139,6 +143,9 @@ export default function Result() {
                 <div className="card">
                   <p className="muted">We couldn't find a verified story that closely matches this situation yet.</p>
                 </div>
+              )}
+              {result.ranking && result.ranking.length > 0 && (
+                <OtherVideos ranking={result.ranking} participantId={p.id} entryId={result.entry_id} />
               )}
             </section>
           )}

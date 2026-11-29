@@ -6,7 +6,7 @@ export default function ReframeCard({ reframe, traps }: { reframe: string; traps
     <section className="card reframe">
       <div className="reframe-head">
         <h2>Another way to look at it</h2>
-        <span className="reframe-tag">AI Reframe</span>
+        <span className="reframe-tag">Written by AI</span>
       </div>
       <p className="reframe-text">{reframe}</p>
       {known.length > 0 && (
