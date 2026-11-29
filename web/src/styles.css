@@ -524,6 +524,19 @@ button.danger:hover:not(:disabled) { filter: brightness(0.92); }
 }
 .welcome-facts span:not(:last-child)::after { content: "·"; margin: 0 10px; color: var(--border-strong); }
 .welcome-form { margin-bottom: 0; }
+/* Phones and narrow tablets: the introduction stacks above the sign-in card. */
+@media (max-width: 900px) {
+  .welcome { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-top: 0; }
+  .welcome-intro { padding-top: 0; max-width: none; }
+  .welcome-intro h1 { font-size: 1.85rem; margin-bottom: 10px; }
+  .welcome-intro .lead { font-size: 1.05rem; margin-bottom: 20px; }
+  .welcome-steps { gap: 12px; margin-bottom: 20px; }
+  .welcome-steps li { font-size: 0.97rem; }
+}
+@media (max-width: 560px) {
+  .welcome-facts { flex-direction: column; gap: 4px; padding-top: 16px; }
+  .welcome-facts span:not(:last-child)::after { content: none; }
+}
 
 .reframe-explainer {
   margin-top: 14px;
