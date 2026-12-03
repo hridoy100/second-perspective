@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Navigate, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { localPreview } from "../lib/api";
 import { getAccess } from "../lib/studyAccess";
-import ModelControls from "./ModelSettings";
+import StudySettings from "./StudySettings";
 import { getParticipant, getResearcherMode, resetSession, setResearcherMode } from "../lib/session";
 import Progress from "./Progress";
 import ResearcherDrawer from "./ResearcherDrawer";
@@ -68,7 +68,7 @@ export default function Layout({ children }: { children: ReactNode }) {
             </div>
           </div>
           <div className="header-actions">
-            {hasSession && access && (
+            {(hasSession || pathname === "/") && (
               <button type="button" className={settingsOpen ? "header-btn active" : "header-btn"}
                 aria-expanded={settingsOpen} aria-controls="model-settings" onClick={() => setSettingsOpen(!settingsOpen)}>
                 Settings
@@ -97,7 +97,9 @@ export default function Layout({ children }: { children: ReactNode }) {
         </div>
       </header>
 
-      {settingsOpen && hasSession && access && <ModelControls key={access.id} access={access} />}
+      {settingsOpen && (hasSession || pathname === "/") && (
+        <StudySettings key={hasSession ? participant!.id : "new"} access={access} participant={hasSession ? participant : null} />
+      )}
 
       {hasSession && confirmRestart && (
         <div className="restart-bar" role="alert">

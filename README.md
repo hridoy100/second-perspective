@@ -169,8 +169,10 @@ Join on `participant_id` / `entry_id`.
 ## Safety notes
 - A keyword screen routes possible crisis messages to helpline info instead of a reframe (`_shared/safety.ts`).
 - Only `verified` clips are ever shown. Every clip shows its source, content note, and skip control.
-- Clip ranking: each verified clip's transcript is cut into 15–25 s windows (`segment_windows`, built by `scripts/seed.mjs`). 55% is how closely the clip's best windows match the participant's own words, 30% the best window for each rated emotion weighted by its severity, 15% the whole clip's match to the situation. The best window is passed to the AI so the highlighted moments start where the speaker says something closest to the thought. At most two clips per video reach the AI, so different people's stories come first, and clips a participant has already seen are ranked lower (`reframe/index.ts`, logged in `entries.retrieval`).
-  The transcript corpus is for researchers only; participants never see unreviewed moments.
+- Video retrieval ranks verified clips by the participant's words, emotions and situation. Enhanced sessions also
+  search for the specific concern and combine both rankings. The model sees one clip per source and returns up to two
+  complementary matches with transcript evidence. Previously shown sources receive a penalty. The researcher-only
+  review queue mines other transcript sources for coverage gaps. See [Checking video retrieval](data/README.md#checking-video-retrieval).
 - The browser can only *insert* rows; it can't read anyone's entries. The public key could still be used to insert junk rows.
   That's acceptable for a short course study, but take the site down (disable Pages) after the study.
 

@@ -1502,3 +1502,30 @@ button.other-toggle:hover:not(:disabled) { background: var(--surface); color: va
 @media (prefers-reduced-motion: reduce) {
   .story-line.rise, .story-shift .later { animation: none; }
 }
+
+/* Study settings panel (header): group choices, severity view and model settings in one row */
+.model-settings .settings-check { align-self: flex-end; margin: 0 0 10px; }
+.model-settings .settings-status { align-self: flex-end; margin: 0 0 12px; }
+
+/* Writing suggestions and the researcher's severity view under the thought box (WritingAssist) */
+.writing-assist { display: grid; gap: 8px; margin: -6px 0 18px; }
+.wa-suggestion {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 9px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-tint);
+  font-size: 0.93rem; line-height: 1.45;
+}
+.wa-label { font-weight: 600; color: var(--teal); margin-right: 4px; }
+.wa-from { text-decoration: line-through; text-decoration-color: var(--border-strong); color: var(--muted); }
+.wa-to { font-weight: 600; color: var(--text); }
+.wa-sev { font-size: 0.82rem; color: var(--muted); }
+.wa-actions { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+button.wa-dismiss { font-size: 1.15rem; line-height: 1; padding: 2px 6px; color: var(--muted); text-decoration: none; }
+.wa-severity { margin: 0; padding: 6px 10px; border-radius: 8px; background: var(--warn-bg); color: var(--warn-text); }
+.wa-dropped { display: block; margin-top: 3px; font-size: 0.82rem; }
+.wa-loading { display: inline-flex; align-items: center; gap: 8px; margin: 0; color: var(--muted); }
+.wa-spinner {
+  width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0;
+  border: 2px solid var(--border-strong); border-top-color: var(--teal); animation: wa-spin 0.8s linear infinite;
+}
+@keyframes wa-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .wa-spinner { animation-duration: 2.4s; } }

@@ -1,5 +1,5 @@
 import { clearAccess } from "./studyAccess";
-import type { Before, Condition, Participant, Ratings, ReframeResult } from "../types";
+import { DEFAULT_PACING, OFFERED_STYLES, type Before, type Condition, type EnhanceChoice, type Participant, type Ratings, type ReframeResult, type SuggestPacing, type WritingHelp } from "../types";
 
 // sessionStorage: survives a page refresh during a session, cleared when the tab closes.
 const P_KEY = "bt.participant";
@@ -152,6 +152,7 @@ export function formatSessionMarkdown(p: Participant | null): string {
     `# Interview Session Notes — ${p?.name ?? "Unknown Participant"}`,
     `- **Participant ID:** \`${p?.id ?? "n/a"}\``,
     `- **Condition Order:** \`${p?.order ?? "n/a"}\``,
+    `- **Search enhancement:** \`${p?.enhance ? "enhanced" : "original"}\` · **Writing suggestions:** \`${p?.writingHelp ?? "off"}\``,
     `- **Started:** ${p?.startedAt ?? "n/a"}`,
     `- **Exported:** ${new Date().toISOString()}`,
     "",
@@ -195,4 +196,74 @@ export function formatSessionMarkdown(p: Participant | null): string {
     lines.push(`- \`${ev.ts}\` **${ev.type}** ${ev.payload ? JSON.stringify(ev.payload) : ""}`);
   });
   return lines.join("\n");
+}
+
+// Researcher testing: show the severity score under the thought box while writing (this browser tab only).
+const SEVERITY_VIEW = "bt.showSeverity";
+export function showSeverity(): boolean {
+  try {
+    return sessionStorage.getItem(SEVERITY_VIEW) === "1";
+  } catch {
+    return false;
+  }
+}
+export function setShowSeverity(on: boolean) {
+  try {
+    if (on) sessionStorage.setItem(SEVERITY_VIEW, "1");
+    else sessionStorage.removeItem(SEVERITY_VIEW);
+  } catch {
+    /* ignore */
+  }
+  window.dispatchEvent(new Event(SETTINGS_EVENT));
+}
+
+/** Fired when a study setting changes, so open pages can follow (e.g. the severity view on the writing page). */
+export const SETTINGS_EVENT = "bt:settings";
+
+// Group choices for the next sign-in (Settings, or ?enhance= / ?help= on a study link). This browser tab only.
+const GROUPS = "bt.groups";
+export type GroupChoices = { enhance: EnhanceChoice; help: WritingHelp };
+export function getGroupChoices(): GroupChoices {
+  try {
+    const v = JSON.parse(sessionStorage.getItem(GROUPS) ?? "null");
+    return {
+      enhance: v?.enhance === "on" || v?.enhance === "off" ? v.enhance : "auto",
+      help: OFFERED_STYLES.includes(v?.help) ? v.help : "off",
+    };
+  } catch {
+    return { enhance: "auto", help: "off" };
+  }
+}
+export function setGroupChoices(next: GroupChoices) {
+  try {
+    sessionStorage.setItem(GROUPS, JSON.stringify(next));
+  } catch {
+    /* ignore */
+  }
+  window.dispatchEvent(new Event(SETTINGS_EVENT));
+}
+
+// Writing-suggestion pacing (researcher setting, this browser tab). Takes effect at once on an open writing page.
+const PACING = "bt.suggestPacing";
+export function getPacing(): SuggestPacing {
+  try {
+    const v = JSON.parse(sessionStorage.getItem(PACING) ?? "null");
+    const num = (x: unknown, lo: number, hi: number, d: number) => (typeof x === "number" && x >= lo && x <= hi ? x : d);
+    return {
+      delay: num(v?.delay, 0.5, 30, DEFAULT_PACING.delay),
+      cooldown: num(v?.cooldown, 0, 600, DEFAULT_PACING.cooldown),
+      max: v?.max === 1 ? 1 : 2,
+      minWords: num(v?.minWords, 1, 50, DEFAULT_PACING.minWords),
+    };
+  } catch {
+    return DEFAULT_PACING;
+  }
+}
+export function setPacing(next: SuggestPacing) {
+  try {
+    sessionStorage.setItem(PACING, JSON.stringify(next));
+  } catch {
+    /* ignore */
+  }
+  window.dispatchEvent(new Event(SETTINGS_EVENT));
 }

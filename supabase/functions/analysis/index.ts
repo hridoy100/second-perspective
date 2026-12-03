@@ -10,6 +10,7 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import { corsHeaders, json } from "../_shared/cors.ts";
 import { selectModels } from "../_shared/llm.ts";
+import { NARRATIVE_RUBRIC } from "../_shared/prompts.ts";
 
 const supabase = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 
@@ -28,21 +29,7 @@ const SYSTEM = `You code short first-person statements from a psychology study f
 Each statement is a thought someone had about a setback (some are rewritten, more balanced versions). Code each
 statement on its own, only from its words; do not guess what came before or after it.
 
-permanence (0-3): how lasting and global the setback is made to sound.
-  0 = clearly temporary, one-off or specific ("this time", "this interview")
-  1 = mostly temporary, with a little general language
-  2 = partly lasting or general ("usually", "I'm not great at this")
-  3 = permanent and global ("never", "always", "everything", a fixed trait or verdict on life)
-self_blame (0-3): how much the bad outcome is put down to the person's own flaws or worth.
-  0 = causes placed in circumstances, other people, chance, or shared and balanced
-  1 = mostly circumstances, some own part acknowledged without judging themself
-  2 = mostly about themself, with some outside causes
-  3 = entirely about their own inadequacy, worth or character ("I'm not good enough", "I'm a failure")
-agency (0-3): sense of control or a way forward.
-  0 = none: helpless, hopeless or no future step
-  1 = vague hope with no action ("maybe it will get better")
-  2 = some possible action or influence, stated generally ("I can keep trying")
-  3 = a clear, concrete next step or choice ("I'll ask for feedback and apply again in spring")
+${NARRATIVE_RUBRIC}
 
 Return ONLY JSON: {"codes": [{"id": "<id>", "permanence": n, "self_blame": n, "agency": n, "note": "<at most 15 words>"}]}
 with one item per statement, using the ids given.`;
@@ -112,18 +99,20 @@ Deno.serve(async (req) => {
   if (!models) return json({ error: "No model is configured." }, 500);
 
   try {
-    type P = { id: string; name: string; condition_order: string | null; created_at: string };
+    type P = { id: string; name: string; condition_order: string | null; enhance: boolean; writing_help: string; created_at: string };
     type E = {
       id: string; participant_id: string | null; condition: "text" | "video"; round: number | null; scenario: string | null;
       thought: string; belief_before: number | null; analysis: { thinking_traps?: string[] } | null; created_at: string;
+      writing: { help?: string; shown?: number; accepted?: unknown[]; severity_first?: number | null; severity_final?: number | null } | null;
+      enhance_group: string | null;
     };
     type R = { id: string; entry_id: string; attempt: number; rewrite: string; still_traps: string[]; assessment: string | null; created_at: string };
     type F = { entry_id: string; belief_after: number | null; belief_rewrite: number | null; created_at: string };
     type C = { kind: string; source_id: string; permanence: number; self_blame: number; agency: number; absolutes: number; note: string | null };
 
     const [participants, entries, rewrites, feedback, codes] = await Promise.all([
-      all<P>("participants", "id, name, condition_order, created_at"),
-      all<E>("entries", "id, participant_id, condition, round, scenario, thought, belief_before, analysis, created_at", (q) =>
+      all<P>("participants", "id, name, condition_order, enhance, writing_help, created_at"),
+      all<E>("entries", "id, participant_id, condition, round, scenario, thought, belief_before, analysis, writing, enhance_group:retrieval->enhance->>group, created_at", (q) =>
         q.is("error", null).eq("crisis_flagged", false).not("reframe", "is", null)),
       all<R>("rewrites", "id, entry_id, attempt, rewrite, still_traps, assessment, created_at", (q) =>
         q.is("error", null).eq("crisis_flagged", false)),
@@ -184,6 +173,14 @@ Deno.serve(async (req) => {
         entry_id: e.id,
         participant_id: e.participant_id,
         participant: p?.name ?? null,
+        // Between-subjects groups as each entry used them (they can be changed mid-session in Settings; entries saved
+        // before these were logged fall back to the participant's current group), and what happened while writing.
+        enhance: e.enhance_group ? e.enhance_group === "enhanced" : p ? p.enhance : null,
+        writing_help: e.writing?.help ?? p?.writing_help ?? null,
+        suggestions_shown: e.writing?.shown ?? 0,
+        suggestions_accepted: (e.writing?.accepted ?? []).length,
+        severity_first: e.writing?.severity_first ?? null,
+        severity_final: e.writing?.severity_final ?? null,
         condition: e.condition,
         round: e.round,
         scenario: e.scenario,

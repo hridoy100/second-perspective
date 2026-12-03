@@ -1,9 +1,10 @@
-import { useState, type FormEvent, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import RatingScale from "../components/RatingScale";
 import LoadingTips from "../components/LoadingTips";
+import WritingAssist, { newWritingTrack } from "../components/WritingAssist";
 import { Navigate, useNavigate } from "react-router-dom";
 import { logEvent, requestReframe } from "../lib/api";
-import { getParticipant, markScenarioUsed, recordRoundEntry, setLastResult } from "../lib/session";
+import { getPacing, getParticipant, markScenarioUsed, recordRoundEntry, setLastResult, SETTINGS_EVENT, showSeverity } from "../lib/session";
 import { OWN_SCENARIO, SCENARIOS, scenarioById } from "../scenarios";
 import { conditionFor, versionLabel, type EmotionRating } from "../types";
 
@@ -113,6 +114,20 @@ function WriteThought({ scenario, onBack }: { scenario: string; onBack: () => vo
   const [beliefBefore, setBeliefBefore] = useState<number>();
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
+  const writing = useRef(newWritingTrack());
+  const [severityView, setSeverityView] = useState(showSeverity);
+  // The writing-suggestion group can be changed in Settings mid-session.
+  const [help, setHelp] = useState(p.writingHelp ?? "off");
+  const [pacing, setPacingState] = useState(getPacing);
+  useEffect(() => {
+    const sync = () => {
+      setSeverityView(showSeverity());
+      setPacingState(getPacing());
+      setHelp(getParticipant()?.writingHelp ?? "off");
+    };
+    window.addEventListener(SETTINGS_EVENT, sync);
+    return () => window.removeEventListener(SETTINGS_EVENT, sync);
+  }, []);
 
   function toggleEmotion(item: string) {
     setSelectedEmotions((cur) => (cur.includes(item) ? cur.filter((x) => x !== item) : [...cur, item]));
@@ -172,6 +187,14 @@ function WriteThought({ scenario, onBack }: { scenario: string; onBack: () => vo
         emotions: emotions.length > 0 ? emotions : undefined,
         belief_before: beliefBefore,
         emotion_before: maxIntensity,
+        writing: {
+          pacing,
+          shown: writing.current.shown,
+          accepted: writing.current.accepted,
+          severity_first: writing.current.severity_first,
+          // Only if the last score is for the text they submitted.
+          severity_final: writing.current.scoredText === thought ? writing.current.severity_final : null,
+        },
       });
       if (preset) markScenarioUsed(scenario);
       const before = {
@@ -253,6 +276,17 @@ function WriteThought({ scenario, onBack }: { scenario: string; onBack: () => vo
             required
           />
         </label>
+        <WritingAssist
+          key={help}
+          participantId={p.id}
+          situation={situation}
+          text={thought}
+          help={help}
+          showSeverity={severityView}
+          pacing={pacing}
+          track={writing.current}
+          onApply={setThought}
+        />
 
         <RatingScale
           label={imagined ? "How strongly would you believe this thought right now?" : "How strongly do you believe this thought right now?"}

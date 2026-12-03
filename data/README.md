@@ -97,3 +97,16 @@ before reporting the AI codes.
 3. Add the entry to `segments.json` and fill in all fields.
 4. Second teammate watches it and flips `verified` to `true`.
 5. `node scripts/seed.mjs` uploads the clips and computes their embeddings.
+
+## Checking video retrieval
+
+From the repository root, run `node --env-file=web/.env.local --env-file=supabase/functions/.env scripts/video-retrieval.mjs replay`
+to replay six synthetic layoff drafts through the deployed video selector. Each draft uses the enhanced group and
+empty viewing history. The command prints the first source, its timestamp and supporting quote. Replay creates no study entries.
+
+Use the same command with `review` to read the timestamped research queue. It updates from the newest 100 video entries
+recorded by the concern-based retriever. A missing supported match flags a gap immediately. A first source recurring
+in at least three runs, across two classified concerns and at least half of that scenario's runs, flags a concentration.
+For each gap, the database retrieves up to three previously unverified source videos from the full transcript corpus,
+one indexed passage per source. These are leads for the existing clip review process. Older logs lack the concern labels
+and query vectors for this comparison.

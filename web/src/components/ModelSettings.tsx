@@ -26,7 +26,7 @@ export default function ModelControls({ access }: { access: StudyAccess }) {
     setSettings(next);
   }
   return (
-    <section className="model-settings" id="model-settings" aria-label="AI settings">
+    <>
       <label className="field">
         <span id="ai-provider-label">API provider</span>
         <select aria-labelledby="ai-provider-label" value={settings.provider} onChange={e => update({ provider: e.target.value as ModelSettings["provider"] })}>
@@ -48,6 +48,6 @@ export default function ModelControls({ access }: { access: StudyAccess }) {
         </select>
       </label>}
       {error && <p role="status">{error}</p>}
-    </section>
+    </>
   );
 }

@@ -1,8 +1,8 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { createParticipant, localPreview } from "../lib/api";
-import { clearSessionLog, setLastResult, setParticipant, setResearcherNotes } from "../lib/session";
-import type { Order } from "../types";
+import { clearSessionLog, getGroupChoices, setGroupChoices, setLastResult, setParticipant, setResearcherNotes } from "../lib/session";
+import { OFFERED_STYLES, type Order, type WritingHelp } from "../types";
 
 export default function Welcome() {
   const nav = useNavigate();
@@ -13,6 +13,17 @@ export default function Welcome() {
   const [agree, setAgree] = useState(false);
   // Researchers set the order via ?order=text-first / ?order=video-first, or the settings panel below.
   const [order, setOrder] = useState<Order>(params.get("order") === "video-first" ? "video-first" : "text-first");
+  // Between-subjects groups for this sign-in are chosen in Settings; a study link's ?enhance=on|off and
+  // ?help=clearer|gentler|negative set them too.
+  useEffect(() => {
+    const e = params.get("enhance"), h = params.get("help");
+    if (!e && !h) return;
+    const cur = getGroupChoices();
+    setGroupChoices({
+      enhance: e === "on" || e === "off" ? e : cur.enhance,
+      help: h === "off" || OFFERED_STYLES.includes(h as WritingHelp) ? (h as WritingHelp) : cur.help,
+    });
+  }, [params]);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   const [copiedLink, setCopiedLink] = useState<string>("");
@@ -23,10 +34,13 @@ export default function Welcome() {
     setBusy(true);
     setErr("");
     try {
-      const id = await createParticipant(name.trim(), order, code);
+      const groups = getGroupChoices();
+      const { id, enhance: enhanced, writingHelp } = await createParticipant(name.trim(), order, code, {
+        enhance: groups.enhance, writing_help: groups.help,
+      });
       clearSessionLog();
       setResearcherNotes("");
-      setParticipant({ id, name: name.trim(), order, round: 1, startedAt: new Date().toISOString() });
+      setParticipant({ id, name: name.trim(), order, round: 1, startedAt: new Date().toISOString(), enhance: enhanced, writingHelp });
       setLastResult(null);
       nav("/write");
     } catch (e) {
@@ -38,7 +52,9 @@ export default function Welcome() {
 
   async function copyStudyLink(linkOrder: Order) {
     const base = `${window.location.origin}${window.location.pathname}`;
-    const url = `${base}#/?order=${linkOrder}`;
+    const { enhance, help } = getGroupChoices();
+    const extra = (enhance !== "auto" ? `&enhance=${enhance}` : "") + (help !== "off" ? `&help=${help}` : "");
+    const url = `${base}#/?order=${linkOrder}${extra}`;
     try {
       await navigator.clipboard.writeText(url);
       setCopiedLink(linkOrder === "text-first" ? "Copied Text-first link" : "Copied Video-first link");
@@ -133,6 +149,7 @@ export default function Welcome() {
                   <span><strong>Video-first:</strong> A = video · B = text-only</span>
                 </label>
               </div>
+              <p className="small muted" style={{ margin: "12px 0 10px" }}>The links also carry the clip search and writing suggestion groups chosen in Settings.</p>
               <div className="copy-links">
                 <button type="button" className="secondary btn-sm" onClick={() => copyStudyLink("text-first")}>
                   Copy Text-first URL

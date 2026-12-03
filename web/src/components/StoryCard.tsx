@@ -173,6 +173,7 @@ export default function StoryCard({ segment: s, participantId, entryId, userEmot
           <div className="why">
             <span className="why-label">Why this story?</span>
             {s.why}
+            {s.evidence && <p><q>{s.evidence.quote}</q> · {fmt(s.evidence.start_seconds)}</p>}
           </div>
 
           {(s.challenge || s.how_they_coped) && (

@@ -11,6 +11,32 @@ export type Participant = {
   round: 1 | 2;
   used?: string[];
   startedAt?: string;
+  /** Between-subjects groups assigned at sign-in: clips searched with an AI-enhanced description, and the
+   *  writing suggestions shown while writing the thought. */
+  enhance?: boolean;
+  writingHelp?: WritingHelp;
+};
+
+export type WritingHelp = "off" | "clearer" | "gentler" | "negative";
+/** Styles that show suggestions (everything but "off"). */
+export const OFFERED_STYLES: readonly WritingHelp[] = ["clearer", "gentler", "negative"];
+export type EnhanceChoice = "auto" | "on" | "off";
+
+/** Severity of a draft thought: 0-10 from permanence + self-blame + (3 - agency); intensity = strength of the words. */
+export type Severity = { score: number; permanence: number; self_blame: number; agency: number; intensity: number };
+export type WritingSuggestion = { kind?: "append"; from: string; to: string; severity: number };
+/** Researcher view only: suggestions the server's guard dropped. */
+export type DroppedSuggestion = { kind?: "append"; from: string; to: string; severity: number | null; intensity: number | null; reason: string };
+/** When writing suggestions appear (researcher setting, Settings panel). Seconds and word counts. */
+export type SuggestPacing = { delay: number; cooldown: number; max: 1 | 2; minWords: number };
+export const DEFAULT_PACING: SuggestPacing = { delay: 2.5, cooldown: 20, max: 2, minWords: 5 };
+/** Sent with the reframe request and saved in entries.writing. */
+export type WritingLog = {
+  pacing?: SuggestPacing;
+  shown: number;
+  accepted: { kind?: "append"; from: string; to: string }[];
+  severity_first: number | null;
+  severity_final: number | null;
 };
 
 export const conditionFor = (p: Participant): Condition =>
@@ -49,6 +75,7 @@ export type Segment = {
   themes: string[];
   content_warnings: string[];
   why: string;
+  evidence?: { quote: string; start_seconds: number };
   focus_parts?: FocusPart[];
   /** Story arc (scripts/arcs.py): stages in time order and a tone value per transcript line. */
   arc?: StoryArc | null;

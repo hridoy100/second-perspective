@@ -1,18 +1,61 @@
 import { FunctionsHttpError } from "@supabase/supabase-js";
 import { isConfigured, supabase } from "./supabase";
-import type { Condition, EmotionRating, Order, Ratings, ReframeResult, RewriteResult } from "../types";
+import type {
+  Condition, DroppedSuggestion, EmotionRating, EnhanceChoice, Order, Ratings, ReframeResult, RewriteResult, Severity, WritingHelp, WritingLog,
+  WritingSuggestion,
+} from "../types";
 import { mockReframe, mockRewrite, mockSuggest } from "./mock";
-import { recordLocalEvent } from "./session";
+import { getParticipant, recordLocalEvent } from "./session";
 import { clearAccess, getAccess, getModelSettings, saveAccess, type ModelCatalog, type StudyAccess } from "./studyAccess";
 
 export const localPreview = import.meta.env.DEV && !isConfigured;
 
-export async function createParticipant(name: string, order: Order, code: string): Promise<string> {
-  if (localPreview) return crypto.randomUUID();
+export async function createParticipant(
+  name: string,
+  order: Order,
+  code: string,
+  groups: { enhance: EnhanceChoice; writing_help: WritingHelp },
+): Promise<{ id: string; enhance: boolean; writingHelp: WritingHelp }> {
+  if (localPreview) return { id: crypto.randomUUID(), enhance: groups.enhance === "on", writingHelp: groups.writing_help };
   if (!supabase) throw new Error("Study access is unavailable. Contact the researcher.");
-  const access = await invoke<StudyAccess>("start-session", { name, order, code });
-  saveAccess(access);
-  return access.id;
+  const access = await invoke<StudyAccess & { enhance?: boolean; writing_help?: WritingHelp }>("start-session", {
+    name, order, code, ...groups,
+  });
+  const { enhance, writing_help, ...rest } = access;
+  saveAccess(rest);
+  return { id: access.id, enhance: !!enhance, writingHelp: writing_help ?? "off" };
+}
+
+/** Change a running session's groups (researcher, from Settings). Returns what the server saved. */
+export async function updateGroups(
+  participant_id: string,
+  change: { enhance?: boolean; writing_help?: WritingHelp },
+): Promise<{ enhance: boolean; writingHelp: WritingHelp }> {
+  if (localPreview) {
+    const participant = getParticipant();
+    if (participant?.id !== participant_id) throw new Error("Session unavailable.");
+    return {
+      enhance: change.enhance ?? participant.enhance ?? false,
+      writingHelp: change.writing_help ?? participant.writingHelp ?? "off",
+    };
+  }
+  const r = await invoke<{ enhance: boolean; writing_help: WritingHelp }>("start-session", { action: "set_groups", participant_id, ...change });
+  return { enhance: r.enhance, writingHelp: r.writing_help };
+}
+
+/** Word-replacement suggestions (if the participant's group has them) and a severity score for a draft thought. */
+export async function writeAssist(args: {
+  participant_id: string;
+  situation: string;
+  text: string;
+  severity: boolean;
+}): Promise<{ severity: Severity | null; suggestions: WritingSuggestion[]; dropped?: DroppedSuggestion[] }> {
+  if (!isConfigured || !supabase) return { severity: null, suggestions: [] };
+  try {
+    return await invoke<{ severity: Severity | null; suggestions: WritingSuggestion[]; dropped?: DroppedSuggestion[] }>("reframe", { action: "write_assist", ...args });
+  } catch {
+    return { severity: null, suggestions: [] }; // optional
+  }
 }
 
 export async function requestReframe(args: {
@@ -26,6 +69,7 @@ export async function requestReframe(args: {
   emotions?: EmotionRating[];
   belief_before?: number;
   emotion_before?: number;
+  writing?: WritingLog;
 }): Promise<ReframeResult> {
   if (!isConfigured || !supabase) return mockReframe(args);
   return invoke<ReframeResult>("reframe", args);
@@ -133,6 +177,13 @@ export type NarrativeRow = {
   entry_id: string;
   participant_id: string | null;
   participant: string | null;
+  /** Between-subjects groups (null for entries without a participant). */
+  enhance: boolean | null;
+  writing_help: WritingHelp | null;
+  suggestions_shown: number;
+  suggestions_accepted: number;
+  severity_first: number | null;
+  severity_final: number | null;
   condition: "text" | "video";
   round: number | null;
   scenario: string | null;

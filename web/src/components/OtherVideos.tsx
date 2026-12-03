@@ -32,7 +32,7 @@ export default function OtherVideos(props: { ranking: RankedClip[]; participantI
           <p className="other-intro">
             All other verified clips, most relevant to what you wrote first, with moments from the same video together.
             {shownRanks.length > 0 && <> The ones above ranked {shownRanks.join(", ")}.</>}
-            {sentToAI > 0 && <> The AI chose from the top {sentToAI}.</>}
+            {sentToAI > 0 && <> The AI considered {sentToAI} shortlisted clips.</>}
           </p>
           <ol className="other-list">
             {[...videos.values()].map((clips) => {

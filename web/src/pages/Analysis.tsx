@@ -148,11 +148,11 @@ export default function Analysis() {
 
   function downloadCsv() {
     const keys: CodeKey[] = ["permanence", "self_blame", "agency", "absolutes"];
-    const cols = ["participant", "condition", "round", "scenario", "thought", "rewrite", "belief_before", "belief_after", "traps_before", "traps_after",
+    const cols = ["participant", "search", "writing_help", "suggestions_shown", "suggestions_accepted", "severity_first", "severity_final", "condition", "round", "scenario", "thought", "rewrite", "belief_before", "belief_after", "traps_before", "traps_after",
       ...keys.flatMap((k) => [`${k}_before`, `${k}_after`])];
     const esc = (v: unknown) => (v === null || v === undefined ? "" : /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
     const lines = rows.map((r) =>
-      [r.participant, r.condition, r.round, r.scenario, r.thought, r.rewrite, r.belief_before, r.belief_after, r.traps_before, r.traps_after,
+      [r.participant, r.enhance === null ? "" : r.enhance ? "enhanced" : "original", r.writing_help, r.suggestions_shown, r.suggestions_accepted, r.severity_first, r.severity_final, r.condition, r.round, r.scenario, r.thought, r.rewrite, r.belief_before, r.belief_after, r.traps_before, r.traps_after,
         ...keys.flatMap((k) => [code(r.thought_codes, k), code(r.rewrite_codes, k)])].map(esc).join(","));
     const blob = new Blob([[cols.join(","), ...lines].join("\n")], { type: "text/csv" });
     const a = document.createElement("a");
