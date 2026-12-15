@@ -11,6 +11,7 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import { corsHeaders, json } from "../_shared/cors.ts";
 import { embed } from "../_shared/embed.ts";
+import { segmentText } from "../_shared/discovery.ts";
 
 const supabase = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 
@@ -20,18 +21,7 @@ const TARGETS = {
   segments: {
     table: "segments",
     columns: "id, challenge, how_they_coped, summary, themes, thinking_traps, speaker_context, transcript_excerpt",
-    text: (r: Row) =>
-      [
-        `Challenge: ${r.challenge}`,
-        r.how_they_coped ? `How they coped: ${r.how_they_coped}` : "",
-        `Summary: ${r.summary}`,
-        `Themes: ${((r.themes as string[]) ?? []).join(", ")}`,
-        `Thinking traps: ${((r.thinking_traps as string[]) ?? []).join(", ")}`,
-        r.speaker_context ? `Speaker: ${r.speaker_context}` : "",
-        r.transcript_excerpt ? `Excerpt: ${String(r.transcript_excerpt).slice(0, 1200)}` : "",
-      ]
-        .filter(Boolean)
-        .join("\n"),
+    text: (r: Row) => segmentText(r),
   },
   windows: {
     table: "segment_windows",

@@ -15,7 +15,39 @@ export type Participant = {
    *  writing suggestions shown while writing the thought. */
   enhance?: boolean;
   writingHelp?: WritingHelp;
+  /** The participant's last choice of how the tool should respond; pre-fills the next thought. */
+  support?: Support;
 };
+
+/** How the participant wants the tool to respond (DR2). "listen" holds the next step back until they ask (DR1). */
+export type SupportMode = "listen" | "perspective" | "plan";
+export type SupportTone = "gentle" | "balanced" | "direct";
+export type Support = { mode: SupportMode; tone: SupportTone };
+export const DEFAULT_SUPPORT: Support = { mode: "perspective", tone: "balanced" };
+export const MODE_INFO: Record<SupportMode, { label: string; desc: string }> = {
+  listen: { label: "Feel heard first", desc: "Acknowledge how it feels. Hold back advice until I ask." },
+  perspective: { label: "Another perspective", desc: "Help me see the situation another way." },
+  plan: { label: "A next step", desc: "Keep it short and help me decide what to do." },
+};
+export const TONE_INFO: Record<SupportTone, { label: string; desc: string }> = {
+  gentle: { label: "Gentle", desc: "Soft, tentative wording" },
+  balanced: { label: "Balanced", desc: "Warm and plain" },
+  direct: { label: "Direct", desc: "Straightforward, no cushioning" },
+};
+
+/** A short question with selectable answers, asked before the response when context is missing (DR2). */
+export type ClarifyQuestion = { question: string; options: string[] };
+export type Clarification = { question: string; answer: string };
+
+/** The response in three parts; the page shows the next step separately. */
+export type ReframeParts = { acknowledge: string; perspective: string; next_step: string };
+
+export type FollowUpKind = "message" | "restyle" | "not_fit" | "next_step";
+/** `voice`: spoken in the "Talk it through" conversation rather than typed. */
+export type FollowUpTurn = { role: "user" | "assistant"; content: string; kind?: FollowUpKind; crisis?: boolean; voice?: boolean };
+
+/** A short-lived key for one live voice conversation (OpenAI Realtime), and its row in voice_sessions. */
+export type VoiceSession = { voice_id: string; token: string; expires_at: number; model: string };
 
 export type WritingHelp = "off" | "clearer" | "gentler" | "negative";
 /** Styles that show suggestions (everything but "off"). */
@@ -75,6 +107,8 @@ export type Segment = {
   themes: string[];
   content_warnings: string[];
   why: string;
+  /** Where the speaker's circumstances differ from the participant's (DR3). */
+  differs?: string;
   evidence?: { quote: string; start_seconds: number };
   focus_parts?: FocusPart[];
   /** Story arc (scripts/arcs.py): stages in time order and a tone value per transcript line. */
@@ -84,13 +118,48 @@ export type Segment = {
 export type ArcStage = "setback" | "low_point" | "turning_point" | "coping" | "now" | "advice";
 export type StoryArc = { stages: { stage: ArcStage; start: number }[]; tone: [number, number][] };
 
+/** The storyline (video condition): moments from different clips, one per chapter, played on one timeline. */
+export type StoryChapter = "felt" | "turn" | "helped";
+export const CHAPTER_INFO: Record<StoryChapter, { label: string; color: string }> = {
+  felt: { label: "Someone who felt the same", color: "#D85A30" },
+  turn: { label: "What changed their view", color: "#7F77DD" },
+  helped: { label: "What helped", color: "#1D9E75" },
+};
+export type StoryMoment = {
+  chapter: StoryChapter;
+  segment_id: string;
+  video_id: string;
+  channel: string;
+  title: string;
+  speaker_context: string | null;
+  challenge: string;
+  how_they_coped: string | null;
+  content_warnings: string[];
+  /** The moment, in absolute video seconds. */
+  start_seconds: number;
+  end_seconds: number;
+  /** The whole verified clip the moment comes from. */
+  clip_start: number;
+  clip_end: number;
+  stage: ArcStage | null;
+  arc: StoryArc | null;
+  /** 3-6 words naming what happens. */
+  label: string;
+  why: string;
+  differs: string;
+};
+
 export type ReframeResult = {
   entry_id: string | null;
   crisis: boolean;
   condition?: Condition;
-  analysis?: { summary: string; themes: string[]; thinking_traps: string[]; trap_hints?: TrapHint[]; story?: StoryBeats };
+  analysis?: {
+    summary: string; themes: string[]; thinking_traps: string[]; trap_hints?: TrapHint[]; story?: StoryBeats; parts?: ReframeParts;
+  };
   reframe?: string;
   segments?: Segment[];
+  /** Moments from several clips in story order; when present it replaces the clip cards (segments is then empty). */
+  storyline?: StoryMoment[];
   /** Every verified clip in the order retrieval ranked them (video condition). */
   ranking?: RankedClip[];
 };

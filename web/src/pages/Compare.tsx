@@ -17,6 +17,13 @@ type Answers = {
   inappropriate?: string;
   rewrite_feedback_useful?: number;
   rewrite_experience?: string;
+  // Milestone 3: the response controls, data notice, uses and shortcomings.
+  support_useful?: number;
+  controls_experience?: string;
+  data_clear?: number;
+  applications?: string;
+  shortcomings?: string;
+  voice_experience?: string;
   other?: string; // asked here only while the diary page (which also asks it) is set aside
 };
 
@@ -44,9 +51,15 @@ export default function Compare() {
     a.inappropriate?.trim(),
     a.rewrite_feedback_useful,
     a.rewrite_experience?.trim(),
+    a.support_useful,
+    a.controls_experience?.trim(),
+    a.data_clear,
+    a.applications?.trim(),
+    a.shortcomings?.trim(),
+    a.voice_experience?.trim(),
     ...(SHOW_DIARY ? [] : [a.other?.trim()]),
   ].filter(Boolean).length;
-  const questionCount = SHOW_DIARY ? 10 : 11;
+  const questionCount = SHOW_DIARY ? 16 : 17;
 
   async function submit() {
     if (!p) return;
@@ -168,9 +181,55 @@ export default function Compare() {
         </div>
       </section>
 
+      <section className="card">
+        <h2>4. Choosing how it responds</h2>
+        <div className="two-col" style={{ marginTop: 12 }}>
+          <RatingScale
+            label="How useful was choosing the kind of response and its tone?"
+            low="1 · Not at all"
+            high="7 · Very useful"
+            value={a.support_useful}
+            onChange={(v) => set({ support_useful: v })}
+          />
+          <TextQ
+            label="How did the quick questions, the follow-up box and “I'm ready for a next step” feel? Did any get in the way?"
+            value={a.controls_experience}
+            onChange={(v) => set({ controls_experience: v })}
+            rows={3}
+          />
+        </div>
+        <div className="two-col" style={{ marginTop: 12 }}>
+          <RatingScale
+            label="How clear was the explanation of how your data is handled?"
+            low="1 · Not clear"
+            high="7 · Very clear"
+            value={a.data_clear}
+            onChange={(v) => set({ data_clear: v })}
+          />
+          <TextQ
+            label="When or where could you see yourself using a tool like this?"
+            value={a.applications}
+            onChange={(v) => set({ applications: v })}
+            rows={3}
+          />
+        </div>
+        <TextQ
+          label="What was missing, confusing or frustrating?"
+          value={a.shortcomings}
+          onChange={(v) => set({ shortcomings: v })}
+          rows={2}
+        />
+        <TextQ
+          label="If you spoke instead of typing, or talked it through out loud, how did that compare with typing?"
+          value={a.voice_experience}
+          onChange={(v) => set({ voice_experience: v })}
+          rows={2}
+        />
+      </section>
+
       {!SHOW_DIARY && (
         <section className="card">
-          <h2>4. Anything else</h2>
+          <h2>5. Anything else</h2>
           <TextQ
             label="Anything else you'd like to tell us about the prototype?"
             value={a.other}

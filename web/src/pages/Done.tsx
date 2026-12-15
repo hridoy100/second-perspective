@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import ShareReflections from "../components/ShareReflections";
 import {
   formatSessionMarkdown,
   getParticipant,
@@ -13,8 +14,6 @@ export default function Done() {
   const log = getSessionLog();
   const [confirmReset, setConfirmReset] = useState(false);
   const [copied, setCopied] = useState("");
-
-  const rewrites = log.rounds.filter((r) => r.rewrite);
 
   function downloadMarkdown() {
     const md = formatSessionMarkdown(p);
@@ -50,21 +49,9 @@ export default function Done() {
           <p className="step">Session complete</p>
         </div>
         <h1>Thank you{p ? `, ${p.name.split(" ")[0]}` : ""}!</h1>
-        <p>Your responses have been saved.</p>
+        <p>Your study responses have been saved for the research team under your alias.</p>
 
-        {rewrites.length > 0 && (
-          <div style={{ marginTop: 18 }}>
-            <h2>Your balanced rewrites from this session</h2>
-            {rewrites.map((r, i) => (
-              <div key={i} className="takeaway-card">
-                <p className="muted small" style={{ marginBottom: 4 }}>
-                  Version {r.round === 1 ? "A" : "B"} · Original: “{r.thought}”
-                </p>
-                <p className="rewrite-final">“{r.rewrite}”</p>
-              </div>
-            ))}
-          </div>
-        )}
+        <ShareReflections participantId={p?.id} rounds={log.rounds} />
 
         <div className="row end" style={{ marginTop: 18 }}>
           <button type="button" onClick={startNewSession}>

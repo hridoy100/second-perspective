@@ -7,6 +7,13 @@
   python3 scripts/shortlist.py report                           # writes data/shortlist/shortlist.md to review
   python3 scripts/shortlist.py approve CANDIDATE_ID [...]       # copies approved candidates into segments.json
   python3 scripts/shortlist.py check                            # YouTube API: can each clip's video still be shown?
+  python3 scripts/shortlist.py discovered                       # send transcripts for videos the discover function found
+  python3 scripts/shortlist.py pull                             # copy clips approved on the site into segments.json
+
+Automatic discovery (supabase/functions/discover): when a participant's storyline has a gap, the site searches YouTube
+on its own and queues new videos. YouTube offers no caption download for other people's videos through its API, so
+the transcripts come from this machine: `discovered` fetches them (or uses pasted ones, as for `fetch`) and sends them
+to the function, whose AI finds and screens the moments. Review them on the site at #/videos, then run `pull`.
 
 How it works
   1. `search` looks up YouTube for each situation card (with the YouTube Data API when YOUTUBE_API_KEY is set) and keeps videos from the proposal's channels
@@ -427,6 +434,19 @@ def load_transcript(vid):
             f.write_text(json.dumps(rows))
             return rows
     return None
+
+
+def fetch_one(api, vid):
+    """Download one English transcript into data/transcripts/. Returns "ok", "none" (no English captions) or
+    "blocked" (YouTube is refusing this network for now)."""
+    try:
+        t = api.list(vid).find_transcript(["en", "en-US", "en-GB", "en-IN"])
+        data = [{"text": s.text, "start": s.start, "duration": s.duration} for s in t.fetch()]
+        (TRANSCRIPTS / f"{vid}.json").write_text(json.dumps(data))
+        return "ok"
+    except Exception as e:
+        name = type(e).__name__
+        return "blocked" if ("IpBlocked" in name or "RequestBlocked" in name or "TooManyRequests" in name) else "none"
 
 
 def cmd_fetch(a):
@@ -1006,6 +1026,73 @@ def cmd_check(a):
           f"All {len(segs)} clips ({len(status)} videos) are public, embeddable and not age-restricted.")
 
 
+def discover_call(body):
+    url, headers, admin = supabase_cfg()
+    status, res = http_json(f"{url}/functions/v1/discover", {**headers, "x-admin-token": admin}, body)
+    if status >= 300:
+        sys.exit(f"discover {body.get('action')} failed: {status} {res}")
+    return res
+
+
+def cmd_discovered(a):
+    """Send transcripts for the videos the discover function queued; its AI then finds and screens the moments."""
+    TRANSCRIPTS.mkdir(parents=True, exist_ok=True)
+    PASTED.mkdir(parents=True, exist_ok=True)
+    videos = discover_call({"action": "queue"})["videos"]
+    if not videos:
+        print("No discovered videos are waiting for a transcript.")
+        return
+    try:
+        from youtube_transcript_api import YouTubeTranscriptApi
+        api = YouTubeTranscriptApi()
+    except ImportError:
+        api = None
+        print("youtube-transcript-api is not installed (pip install youtube-transcript-api); using pasted transcripts only.")
+    print(f"{len(videos)} discovered videos waiting for a transcript.")
+    blocked, need_paste = False, []
+    for i, v in enumerate(videos):
+        vid = v["video_id"]
+        rows = load_transcript(vid)
+        if rows is None and api is not None and not blocked:
+            if i:
+                time.sleep(a.pause)  # go slowly: fast bursts get this network blocked for hours
+            got = fetch_one(api, vid)
+            if got == "blocked":
+                print("  YouTube is blocking transcript downloads from this network right now. Stopping, so it isn't made worse.")
+                blocked = True
+            elif got == "none":
+                discover_call({"action": "transcript", "video_id": vid, "unavailable": True})
+                print(f"  none {vid}  no English transcript ({v['title'][:60]})")
+                continue
+            rows = load_transcript(vid)
+        if rows is None:
+            need_paste.append(v)
+            continue
+        res = discover_call({"action": "transcript", "video_id": vid, "rows": rows})
+        print(f"  sent {vid}  {res.get('candidates', 0)} moments found  ({v['title'][:60]})")
+    if need_paste:
+        print(f"\n{len(need_paste)} transcripts to copy by hand, then run `discovered` again. For each: open the link,")
+        print("click '...more' under the video -> 'Show transcript', copy it all and save it as data/transcripts/pasted/VIDEO_ID.txt")
+        for v in need_paste:
+            print(f"  https://www.youtube.com/watch?v={v['video_id']}   -> pasted/{v['video_id']}.txt   ({v['title'][:60]})")
+    print("\nReview the moments on the site at #/videos (Researcher panel -> New videos).")
+
+
+def cmd_pull(a):
+    """Copy clips approved in the site's review into data/segments.json (verified), so the repository has them too."""
+    approved = discover_call({"action": "approved"})["segments"]
+    segs = json.loads(SEGMENTS.read_text())
+    have = {s["id"] for s in segs}
+    added = 0
+    for s in approved:
+        if s["id"] in have:
+            continue
+        segs.append({**s, "verified": True, "review_note": "Approved in the site's video review (automatic discovery)."})
+        added += 1
+    SEGMENTS.write_text(json.dumps(segs, indent=2, ensure_ascii=False) + "\n")
+    print(f"{added} approved clips added to segments.json ({len(approved) - added} were already there).")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -1032,9 +1119,13 @@ def main():
     sub.add_parser("check")
     s = sub.add_parser("approve")
     s.add_argument("ids", nargs="+")
+    s = sub.add_parser("discovered", help="send transcripts for videos found by the discover function")
+    s.add_argument("--pause", type=float, default=5, help="seconds between downloads (default 5)")
+    sub.add_parser("pull", help="copy clips approved on the site into segments.json")
     a = ap.parse_args()
     {"search": cmd_search, "fetch": cmd_fetch, "scan": cmd_scan, "index": cmd_index, "mine": cmd_mine,
-     "lines": cmd_lines, "report": cmd_report, "approve": cmd_approve, "check": cmd_check}[a.cmd](a)
+     "lines": cmd_lines, "report": cmd_report, "approve": cmd_approve, "check": cmd_check,
+     "discovered": cmd_discovered, "pull": cmd_pull}[a.cmd](a)
 
 
 if __name__ == "__main__":

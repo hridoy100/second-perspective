@@ -103,6 +103,7 @@ and reopen Settings to refresh the model list. GitHub Actions supplies the produ
    npx supabase functions deploy reframe
    npx supabase functions deploy rewrite
    npx supabase functions deploy index-segments
+   npx supabase functions deploy discover
    ```
 
 ### 2. Website on GitHub Pages
@@ -145,6 +146,41 @@ Selecting OpenAI sends requests there directly, including rewrite suggestions.
 Each participant goes through: **Welcome → Version A → Version B → comparison questions → Done.** (The video-diary concept page is set aside: `SHOW_DIARY` in `web/src/lib/features.ts`.)
 In each version they pick a situation card, write their thought, read the reframe (plus clips in the video
 version), then pick thinking traps and rewrite the thought with AI feedback.
+
+Milestone 3 additions (both versions; they follow the design requirements in the Milestone 2 report):
+- **DR1/DR2** Before the response, participants choose the kind of help (*Feel heard first*, *Another perspective*,
+  *A next step*) and the tone (*Gentle*, *Balanced*, *Direct*), saved in `entries.support`. If a key detail is missing,
+  the AI asks up to two short questions with answers to pick from (skippable). The response is shown as an
+  acknowledgment and another view; the concrete next step waits behind *I'm ready for a next step* unless they asked
+  for one. A follow-up box lets them ask questions, add a thought, say it doesn't fit, or change the style.
+- **DR3** Each video moment also says where the speaker's situation differs, and the video section can be hidden.
+- **Storyline** (video version): instead of separate clip cards, one short timeline of up to three moments, possibly
+  from different videos, played back to back: *Someone who felt the same* (a setback or low point matched to the
+  participant's words), *What changed their view* (a turning point matched to the reframe's perspective) and *What
+  helped* (coping or "where they are now", matched to the next step). Each clip's story arc (`scripts/arcs.py`) says
+  which stage each transcript window is in; the AI picks one moment per chapter or none
+  (`supabase/functions/reframe/storyline.ts`). Every speaker change is marked, and each moment can be watched as the
+  whole clip it came from. With fewer than two fitting moments the page falls back to the clip cards.
+  `entries.segments_shown` records the moments (with `chapter`) and `entries.retrieval.storyline` the candidates.
+- **Automatic video discovery** (`supabase/functions/discover`): when a storyline has a chapter with no fitting moment,
+  `reframe` records a gap (situation card, concern category and fixed-list themes only, never the participant's
+  words) and the `discover` function searches YouTube on its own: the AI writes three searches, the YouTube Data API
+  (`YOUTUBE_API_KEY` secret) returns public, embeddable English videos that aren't age-restricted, and the AI queues
+  the six most likely to hold someone's own story (advice and "how to" videos rarely do). At most 20 gaps are searched a day (300 of YouTube's 10,000 daily quota units each), and the same gap only
+  once a day. YouTube offers no caption download for other people's videos through its API, so transcripts come from
+  your machine: `python3 scripts/shortlist.py discovered` fetches them (or uses pasted ones) and sends them to the
+  function, whose AI finds and screens the moments with the same judge as `shortlist.py` and labels their story arc.
+  Review them at `#/videos` (Researcher panel → *New videos*): watch, adjust the times, **Approve** (the clip goes
+  into `segments` as verified and is searchable from the next request) or **Reject**. Run
+  `python3 scripts/shortlist.py pull` now and then to copy approved clips into `data/segments.json`. Nothing found
+  automatically reaches participants without a researcher's approval.
+- **Voice** (Milestone 2 future work): *Speak* buttons on the situation, thought and follow-up boxes turn speech into
+  editable text (OpenAI `gpt-4o-mini-transcribe`). *Talk it through out loud* opens a live spoken conversation of up to
+  five minutes about the thought (OpenAI Realtime, `gpt-realtime-mini`, over WebRTC). The `reframe` function only issues
+  a short-lived key; audio goes from the browser to OpenAI and is never stored. Both need `OPENAI_API_KEY`; override
+  the models with `OPENAI_REALTIME_MODEL`, `OPENAI_TRANSCRIBE_MODEL` and `OPENAI_REALTIME_VOICE`.
+- **DR4** *Your data* in the header, the welcome page and the writing page explain what is sent where and what is
+  stored. At the end, participants can download their reflections and choose whether anonymized versions may be quoted.
 Counterbalance which version has the videos:
 
 - A = text-only, B = with videos: `https://<user>.github.io/<repo>/#/?order=text-first`
@@ -160,15 +196,21 @@ Data lives in Supabase → Table editor → export CSV:
 | `participants` | participant (name, condition order) |
 | `entries` | submitted thought (condition, round, situation card, emotion, belief/emotion *before*, reframe, expert examples used, clips shown) |
 | `rewrites` | each attempt at rewriting the thought, with the traps they picked and the AI feedback |
+| `followups` | each follow-up message after a reframe (question, added thought, change of style, "doesn't fit") and the AI reply |
+| `video_gaps` | storyline chapter with no fitting clip (situation card, concern, missing chapters) and the YouTube searches written for it |
+| `discovered_videos` / `video_candidates` | videos the discover function found, and the moments its AI proposed with their review status |
+| `voice_sessions` | each live voice conversation ("Talk it through out loud"): style, length and the transcript of every finished turn (no audio) |
 | `feedback` | ratings after a result, incl. belief/emotion *after* and belief in their own rewrite (compare with `entries`) |
 | `events` | interaction (clip played / skipped / not relevant / I relate / reported, example picked) |
-| `study_responses` | end-of-session answers (`section` = `comparison` or `video_diary`, `answers` JSON) |
+| `study_responses` | end-of-session answers (`section` = `comparison`, `video_diary`, or `sharing`: whether the participant agreed to be quoted, with the anonymized text they approved) |
 
 Join on `participant_id` / `entry_id`.
 
 ## Safety notes
 - A keyword screen routes possible crisis messages to helpline info instead of a reframe (`_shared/safety.ts`).
-- Only `verified` clips are ever shown. Every clip shows its source, content note, and skip control.
+- Only `verified` clips are ever shown. Every clip shows its source, content note, and skip control. Storyline
+  moments name their speaker, mark each change of speaker, and link to the whole clip, so a cut is never mistaken for
+  one person's story.
 - Video retrieval ranks verified clips by the participant's words, emotions and situation. Enhanced sessions also
   search for the specific concern and combine both rankings. The model sees one clip per source and returns up to two
   complementary matches with transcript evidence. Previously shown sources receive a penalty. The researcher-only

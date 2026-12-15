@@ -2,11 +2,17 @@ import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 
 import RatingScale from "../components/RatingScale";
 import LoadingTips from "../components/LoadingTips";
 import WritingAssist, { newWritingTrack } from "../components/WritingAssist";
+import SupportPicker from "../components/SupportPicker";
+import ClarifyPanel from "../components/ClarifyPanel";
+import { DataNote } from "../components/DataHandling";
+import MicButton from "../components/MicButton";
 import { Navigate, useNavigate } from "react-router-dom";
-import { logEvent, requestReframe } from "../lib/api";
-import { getPacing, getParticipant, markScenarioUsed, recordRoundEntry, setLastResult, SETTINGS_EVENT, showSeverity } from "../lib/session";
+import { logEvent, requestClarify, requestReframe } from "../lib/api";
+import {
+  getPacing, getParticipant, markScenarioUsed, recordRoundEntry, setLastResult, setSupportPreference, SETTINGS_EVENT, showSeverity,
+} from "../lib/session";
 import { OWN_SCENARIO, SCENARIOS, scenarioById } from "../scenarios";
-import { conditionFor, versionLabel, type EmotionRating } from "../types";
+import { conditionFor, DEFAULT_SUPPORT, versionLabel, type Clarification, type ClarifyQuestion, type EmotionRating, type Support } from "../types";
 
 // Ordered by how often the feeling comes up in the collected video transcripts (data/transcripts), so the chips
 // match what the stories talk about: self-doubt, fear, worry and uncertainty about what's next lead by far.
@@ -33,6 +39,10 @@ export default function Write() {
   const p = getParticipant();
   // Step 1: pick a situation. Step 2: write the thought.
   const [scenario, setScenario] = useState<string | null>(null);
+  // Picking a situation (or going back to the list) swaps the page without a route change: start it at the top too.
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [scenario]);
 
   if (!p) return <Navigate to="/" replace />;
 
@@ -112,6 +122,13 @@ function WriteThought({ scenario, onBack }: { scenario: string; onBack: () => vo
   const [customEmotion, setCustomEmotion] = useState("");
   const [emotionSeverities, setEmotionSeverities] = useState<Record<string, number>>({});
   const [beliefBefore, setBeliefBefore] = useState<number>();
+  // DR2: how the participant wants the tool to respond (starts from their last choice), and the optional quick
+  // questions. `questions` is null until asked for the current text; [] means none were needed.
+  const [support, setSupport] = useState<Support>(p.support ?? DEFAULT_SUPPORT);
+  const [questions, setQuestions] = useState<ClarifyQuestion[] | null>(null);
+  useEffect(() => {
+    setQuestions(null);
+  }, [situation, thought]);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   const writing = useRef(newWritingTrack());
@@ -155,11 +172,37 @@ function WriteThought({ scenario, onBack }: { scenario: string; onBack: () => vo
 
   const customList = selectedEmotions.filter((em) => !EMOTIONS.includes(em));
 
+  function emotionWords() {
+    const pendingCustom = customEmotion.trim().toLowerCase();
+    const all = pendingCustom && !selectedEmotions.includes(pendingCustom) ? [...selectedEmotions, pendingCustom] : selectedEmotions;
+    return all.join(", ");
+  }
+
   async function submit(e: FormEvent) {
     e.preventDefault();
-    if (!situation.trim() || !thought.trim() || !beliefBefore) return;
+    if (!situation.trim() || !thought.trim() || !beliefBefore || busy) return;
+    if (questions && questions.length > 0) return; // the quick questions are showing; their own buttons continue
     setBusy(true);
     setErr("");
+    if (questions === null) {
+      const asked = await requestClarify({
+        participant_id: p.id, scenario, situation: situation.trim(), thought: thought.trim(), emotion: emotionWords() || undefined,
+      });
+      if (asked.length > 0) {
+        setQuestions(asked);
+        setBusy(false);
+        logEvent(p.id, null, "clarify_shown", { count: asked.length, round: p.round });
+        return;
+      }
+      setQuestions([]); // none needed for this text; a retry after an error goes straight to the response
+    }
+    await getResponse([]);
+  }
+
+  async function getResponse(clarifications: Clarification[]) {
+    setBusy(true);
+    setErr("");
+    setSupportPreference(support);
 
     const pendingCustom = customEmotion.trim().toLowerCase();
     const finalEmotions = pendingCustom && !selectedEmotions.includes(pendingCustom)
@@ -195,6 +238,8 @@ function WriteThought({ scenario, onBack }: { scenario: string; onBack: () => vo
           // Only if the last score is for the text they submitted.
           severity_final: writing.current.scoredText === thought ? writing.current.severity_final : null,
         },
+        support,
+        clarifications,
       });
       if (preset) markScenarioUsed(scenario);
       const before = {
@@ -212,7 +257,11 @@ function WriteThought({ scenario, onBack }: { scenario: string; onBack: () => vo
         before,
         reframe: result.reframe,
         suggestedTraps: result.analysis?.thinking_traps,
-        segmentsShown: result.segments?.map((s) => ({ id: s.id, title: s.title, why: s.why })),
+        segmentsShown: result.storyline?.length
+          ? result.storyline.map((m) => ({ id: m.segment_id, title: `${m.label}: ${m.title} (${m.start_seconds}-${m.end_seconds}s)`, why: m.why }))
+          : result.segments?.map((s) => ({ id: s.id, title: s.title, why: s.why })),
+        support,
+        clarifications,
         createdAt: new Date().toISOString(),
       });
       setLastResult({ scenario, situation: situation.trim(), thought: thought.trim(), round: p.round, before, result });
@@ -243,9 +292,15 @@ function WriteThought({ scenario, onBack }: { scenario: string; onBack: () => vo
         ) : (
           <>
             <h1>Describe what happened</h1>
-            <label className="field" style={{ marginBottom: 0 }}>
-              <span>The situation</span>
+            {/* A div, not a label: a button inside a label would be pressed by clicking the label text. */}
+            <div className="field" style={{ marginBottom: 0 }}>
+              <div className="label-row">
+                <label htmlFor="situation-input">The situation</label>
+                <MicButton participantId={p.id} field="situation" disabled={busy}
+                  onText={(t) => setSituation((cur) => (cur.trim() ? `${cur.trim()} ${t}` : t))} />
+              </div>
               <textarea
+                id="situation-input"
                 rows={3}
                 maxLength={2000}
                 value={situation}
@@ -253,21 +308,27 @@ function WriteThought({ scenario, onBack }: { scenario: string; onBack: () => vo
                 placeholder="e.g. I applied for an internship I really wanted and got a rejection email today."
                 required
               />
-            </label>
+            </div>
           </>
         )}
       </section>
 
       <section className="card write-thought">
         <h2>Your thought &amp; feelings</h2>
-        <label className="field">
-          <span>
-            {imagined ? "If this happened to you, what thought would go through your mind?" : "What thought went through your mind?"}
-          </span>
-          <span className="muted small hint-line">
-            Unfiltered is fine, even if it feels harsh.
+        <div className="field">
+          <div className="label-row">
+            <label htmlFor="thought-input">
+              {imagined ? "If this happened to you, what thought would go through your mind?" : "What thought went through your mind?"}
+            </label>
+            <MicButton participantId={p.id} field="thought" disabled={busy}
+              onText={(t) => setThought((cur) => (cur.trim() ? `${cur.trim()} ${t}` : t))} />
+          </div>
+          <span className="muted small hint-line" id="thought-hint">
+            Unfiltered is fine, even if it feels harsh. You can type or speak.
           </span>
           <textarea
+            id="thought-input"
+            aria-describedby="thought-hint"
             rows={3}
             maxLength={1000}
             value={thought}
@@ -275,7 +336,7 @@ function WriteThought({ scenario, onBack }: { scenario: string; onBack: () => vo
             placeholder={`e.g. ${preset?.exampleThought ?? "One rejection means I will never succeed."}`}
             required
           />
-        </label>
+        </div>
         <WritingAssist
           key={help}
           participantId={p.id}
@@ -373,12 +434,33 @@ function WriteThought({ scenario, onBack }: { scenario: string; onBack: () => vo
           </div>
         )}
 
+        <SupportPicker value={support} onChange={setSupport} imagined={imagined} />
+
+        {questions && questions.length > 0 && (
+          <ClarifyPanel
+            questions={questions}
+            busy={busy}
+            onContinue={(answers) => {
+              logEvent(p.id, null, "clarify_answered", { answered: answers.length, of: questions.length });
+              getResponse(answers);
+            }}
+            onSkip={() => {
+              logEvent(p.id, null, "clarify_skipped", { of: questions.length });
+              getResponse([]);
+            }}
+          />
+        )}
+
+        <DataNote onOpen={() => logEvent(p.id, null, "data_notice_open", { where: "write" })} />
+
         {err && <p className="error">{err}</p>}
-        <div className="row end" style={{ marginTop: 16 }}>
-          <button type="submit" disabled={busy || !situation.trim() || !thought.trim() || !beliefBefore}>
-            {busy ? "Thinking it through…" : "See another perspective →"}
-          </button>
-        </div>
+        {!(questions && questions.length > 0) && (
+          <div className="row end" style={{ marginTop: 16 }}>
+            <button type="submit" disabled={busy || !situation.trim() || !thought.trim() || !beliefBefore}>
+              {busy ? "Thinking it through…" : "Continue →"}
+            </button>
+          </div>
+        )}
         {busy && <LoadingTips isVideo={cond === "video"} />}
       </section>
     </form>

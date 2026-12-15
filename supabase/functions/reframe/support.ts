@@ -1,0 +1,129 @@
+// Actions added in Milestone 3, served by the reframe function (same session check and model settings):
+//   { action: "clarify", participant_id, situation, thought, emotion?, scenario? }
+//     -> { questions: [{ question, options: string[] }] }   (0-2 questions; not stored, the page logs an event)
+//   { action: "follow_up", participant_id, entry_id, message, kind, support: {mode, tone}, history: [{role, content}] }
+//     -> { reply } | { crisis: true }                       (stored in `followups`)
+//   { action: "anonymize", participant_id, texts: string[] } -> { texts: string[] }   (not stored)
+
+import type { SupabaseClient } from "jsr:@supabase/supabase-js@2";
+import { json } from "../_shared/cors.ts";
+import { isCrisis } from "../_shared/safety.ts";
+import type { selectModels } from "../_shared/llm.ts";
+import {
+  anonymizeMessages,
+  clarifyMessages,
+  followUpMessages,
+  parseSupport,
+  type FollowUpKind,
+  type Turn,
+} from "../_shared/support.ts";
+
+type ChatJSON = NonNullable<ReturnType<typeof selectModels>>["chatJSON"];
+
+const MAX_FOLLOW_UPS = 8; // per entry; the free model tier is shared by everyone in the study
+const KINDS: readonly FollowUpKind[] = ["message", "restyle", "not_fit", "next_step"];
+const clean = (v: unknown, n: number) => String(v ?? "").replace(/\s+/g, " ").trim().slice(0, n);
+
+export async function clarify(chatJSON: ChatJSON, body: Record<string, unknown>) {
+  const situation = clean(body.situation, 2000);
+  const thought = clean(body.thought, 1000);
+  if (!situation || !thought || isCrisis(situation, thought)) return json({ questions: [] });
+  const imagined = typeof body.scenario === "string" && body.scenario !== "own";
+  try {
+    const r = await chatJSON<{ questions?: unknown }>(
+      clarifyMessages(situation, thought, clean(body.emotion, 120) || null, imagined),
+      { temperature: 0.3, maxTokens: 500 },
+    );
+    const questions = (Array.isArray(r?.questions) ? r.questions : [])
+      .map((q) => {
+        const o = (q ?? {}) as Record<string, unknown>;
+        const options = (Array.isArray(o.options) ? o.options : [])
+          .map((x) => clean(x, 60))
+          .filter((x) => x && !/^(other|skip)\b/i.test(x));
+        return { question: clean(o.question, 120), options: [...new Set(options)].slice(0, 4) };
+      })
+      .filter((q) => q.question && q.options.length >= 2 && !isCrisis(q.question, ...q.options))
+      .slice(0, 2);
+    return json({ questions });
+  } catch (e) {
+    console.warn("clarify failed:", e instanceof Error ? e.message : e);
+    return json({ questions: [] }); // optional: the page goes straight to the response
+  }
+}
+
+export async function followUp(
+  supabase: SupabaseClient,
+  chatJSON: ChatJSON,
+  mainModel: string,
+  participant_id: string | null,
+  body: Record<string, unknown>,
+) {
+  const t0 = Date.now();
+  const entry_id = typeof body.entry_id === "string" ? body.entry_id : null;
+  const message = String(body.message ?? "").trim().slice(0, 1000);
+  const kind: FollowUpKind = KINDS.includes(body.kind as FollowUpKind) ? (body.kind as FollowUpKind) : "message";
+  const support = parseSupport(body.support);
+  if (!participant_id || !entry_id) return json({ error: "Missing entry." }, 400);
+  if (!message) return json({ error: "Please write a message first." }, 400);
+
+  const { data: entry } = await supabase
+    .from("entries")
+    .select("situation, thought, reframe, participant_id")
+    .eq("id", entry_id)
+    .maybeSingle();
+  if (!entry || entry.participant_id !== participant_id || !entry.reframe) return json({ error: "Entry not found." }, 404);
+
+  const { count } = await supabase.from("followups").select("id", { count: "exact", head: true }).eq("entry_id", entry_id);
+  if ((count ?? 0) >= MAX_FOLLOW_UPS) {
+    return json({ error: "You've reached the follow-up limit for this thought. You can continue with the next step below." }, 429);
+  }
+
+  const base = { participant_id, entry_id, kind, mode: support.mode, tone: support.tone, message, model: mainModel };
+  if (isCrisis(message)) {
+    await supabase.from("followups").insert({ ...base, crisis_flagged: true, latency_ms: Date.now() - t0 });
+    return json({ crisis: true });
+  }
+
+  // The page sends the conversation so far; keep the last few turns and cap their length.
+  const history: Turn[] = (Array.isArray(body.history) ? body.history : [])
+    .map((t) => {
+      const o = (t ?? {}) as Record<string, unknown>;
+      return { role: o.role === "assistant" ? "assistant" as const : "user" as const, content: String(o.content ?? "").slice(0, 1200) };
+    })
+    .filter((t) => t.content.trim())
+    .slice(-8);
+
+  try {
+    const models = new Set<string>();
+    const r = await chatJSON<{ reply?: string }>(
+      followUpMessages({ situation: entry.situation, thought: entry.thought, reframe: entry.reframe, history, message, kind, support }),
+      { temperature: 0.5, maxTokens: 700, onModel: (m) => models.add(m) },
+    );
+    const reply = String(r?.reply ?? "").trim().slice(0, 2000);
+    if (!reply) throw new Error("Empty follow-up reply from model");
+    if (isCrisis(reply)) throw new Error("Follow-up reply failed the safety screen");
+    await supabase.from("followups").insert({
+      ...base, reply, model: [...models].join(", ") || mainModel, latency_ms: Date.now() - t0,
+    });
+    return json({ reply });
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : String(e);
+    console.error(msg);
+    await supabase.from("followups").insert({ ...base, error: msg.slice(0, 1000), latency_ms: Date.now() - t0 });
+    return json({ error: "Sorry, something went wrong. Please try again." }, 502);
+  }
+}
+
+export async function anonymize(chatJSON: ChatJSON, body: Record<string, unknown>) {
+  const texts = (Array.isArray(body.texts) ? body.texts : []).map((t) => String(t ?? "").slice(0, 1000)).slice(0, 6);
+  if (!texts.length) return json({ texts: [] });
+  try {
+    const r = await chatJSON<{ texts?: unknown }>(anonymizeMessages(texts), { temperature: 0, maxTokens: 1500 });
+    const out = Array.isArray(r?.texts) ? r.texts.map((t) => String(t ?? "").trim().slice(0, 1000)) : [];
+    if (out.length !== texts.length || out.some((t) => !t)) throw new Error("Anonymized texts did not line up");
+    return json({ texts: out });
+  } catch (e) {
+    console.warn("anonymize failed:", e instanceof Error ? e.message : e);
+    return json({ error: "Could not prepare an anonymized version. You can still edit the text yourself." }, 502);
+  }
+}

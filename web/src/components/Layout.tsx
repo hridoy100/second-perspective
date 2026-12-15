@@ -3,6 +3,7 @@ import { Navigate, useLocation, useNavigate, useSearchParams } from "react-route
 import { localPreview } from "../lib/api";
 import { getAccess } from "../lib/studyAccess";
 import StudySettings from "./StudySettings";
+import { DataHandling } from "./DataHandling";
 import { getParticipant, getResearcherMode, resetSession, setResearcherMode } from "../lib/session";
 import Progress from "./Progress";
 import ResearcherDrawer from "./ResearcherDrawer";
@@ -17,6 +18,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   const [confirmRestart, setConfirmRestart] = useState(false);
 
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [dataOpen, setDataOpen] = useState(false);
   const access = getAccess();
   const participant = getParticipant();
   const hasSession = !!participant && (localPreview || access?.id === participant.id);
@@ -29,6 +31,9 @@ export default function Layout({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     setConfirmRestart(false);
+    // Each step starts at the top. Without this the window keeps the previous page's scroll position, so a result
+    // opened from the bottom of the long writing page would land on the videos.
+    window.scrollTo(0, 0);
   }, [pathname]);
 
   useEffect(() => {
@@ -68,6 +73,10 @@ export default function Layout({ children }: { children: ReactNode }) {
             </div>
           </div>
           <div className="header-actions">
+            <button type="button" className={dataOpen ? "header-btn active" : "header-btn"}
+              aria-expanded={dataOpen} aria-controls="data-panel" onClick={() => setDataOpen(!dataOpen)}>
+              Your data
+            </button>
             {(hasSession || pathname === "/") && (
               <button type="button" className={settingsOpen ? "header-btn active" : "header-btn"}
                 aria-expanded={settingsOpen} aria-controls="model-settings" onClick={() => setSettingsOpen(!settingsOpen)}>
@@ -101,6 +110,18 @@ export default function Layout({ children }: { children: ReactNode }) {
         <StudySettings key={hasSession ? participant!.id : "new"} access={access} participant={hasSession ? participant : null} />
       )}
 
+      {dataOpen && (
+        <div className="data-panel" id="data-panel">
+          <div className="data-panel-inner">
+            <div className="row between">
+              <h2>How your data is handled</h2>
+              <button type="button" className="secondary btn-sm" onClick={() => setDataOpen(false)}>Close</button>
+            </div>
+            <DataHandling />
+          </div>
+        </div>
+      )}
+
       {hasSession && confirmRestart && (
         <div className="restart-bar" role="alert">
           <div className="restart-bar-inner">
@@ -125,7 +146,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 
       {hasSession && <ResearcherDrawer open={researcherOpen} onClose={toggleResearcher} />}
 
-      {pathname === "/analysis" ? (
+      {pathname === "/analysis" || pathname === "/videos" ? (
         // Researcher page: no participant session needed (the admin token guards the data), no study sidebar.
         <div className="workspace workspace-full">
           <main className="main-content">{children}</main>

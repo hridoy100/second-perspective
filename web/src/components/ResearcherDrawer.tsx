@@ -128,6 +128,9 @@ export default function ResearcherDrawer({ open, onClose }: { open: boolean; onC
           <a className="btn-sm drawer-link" href="#/analysis" target="_blank" rel="noreferrer">
             Narrative analysis ↗
           </a>
+          <a className="btn-sm drawer-link" href="#/videos" target="_blank" rel="noreferrer">
+            New videos ↗
+          </a>
           <button type="button" className="secondary btn-sm" onClick={onClose}>
             Close
           </button>

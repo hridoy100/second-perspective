@@ -2,11 +2,19 @@
 // body: { participant_id, condition: "text" | "video", round?: 1 | 2, scenario?, situation, thought,
 //         emotion?, emotions?: [{emotion, intensity}], belief_before?: 1-10, emotion_before?: 1-10 }
 //         writing?: { pacing, shown, accepted: [{from, to}], severity_first, severity_final }  (logged in entries.writing)
+//         support?: { mode: "listen" | "perspective" | "plan", tone: "gentle" | "balanced" | "direct" }
+//         clarifications?: [{ question, answer }]   (answers to the optional quick questions; both saved in entries.support)
+//   -> reframe is returned whole and as parts { acknowledge, perspective, next_step } so the page can hold the next
+//      step back until the participant asks for it.
+// Actions "clarify", "follow_up" and "anonymize": see ./support.ts. Voice actions "transcribe", "voice_session" and
+// "voice_turn": see ./voice.ts.
 // body: { action: "write_assist", participant_id, situation, text, severity?: true }
 //   -> { severity: {score 0-10, permanence, self_blame, agency, intensity} | null, suggestions: [{from, to, severity}],
 //        dropped?: [{from, to, severity, intensity, reason}] (only with severity: true, for the researcher view) }
 //   Negative offers continuations. Other styles offer word replacements.
-// Generates a reframe, and in the video condition also retrieves + explains 1-3 segments with focus_parts.
+// Generates a reframe, and in the video condition builds a storyline: moments from up to three clips, one per story
+// chapter (felt / turn / helped, see ./storyline.ts). Only when fewer than two chapters find a fitting moment does it
+// fall back to 1-2 whole clips with focus_parts (the earlier clip cards).
 // Participants in the search-enhancement group (participants.enhance) get clips found with an AI-written fuller
 // description of what they wrote and rated; both rankings are logged in entries.retrieval for every video entry.
 // Retrieval matches what the participant wrote against short windows of each verified clip's transcript, and
@@ -20,6 +28,10 @@ import { selectModels } from "../_shared/llm.ts";
 import { hasSession } from "../_shared/access.ts";
 import { embed } from "../_shared/embed.ts";
 import { isCrisis } from "../_shared/safety.ts";
+import { parseClarifications, parseSupport } from "../_shared/support.ts";
+import { anonymize, clarify, followUp } from "./support.ts";
+import { transcribe, voiceSession, voiceTurn } from "./voice.ts";
+import { buildStoryline, type StoryClip } from "./storyline.ts";
 import {
   analyzeAndReframeMessages,
   enhanceMessages,
@@ -36,6 +48,21 @@ import {
 } from "../_shared/prompts.ts";
 
 const supabase = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+declare const EdgeRuntime: { waitUntil(p: Promise<unknown>): void };
+
+/** Tell the discover function about a gap in the clip library (in the background; it never delays the response).
+ *  Only the situation card, the concern category and fixed-list themes are sent, never the participant's words. */
+function reportGap(gap: { entry_id: string | null; scenario: string | null; concern: string; themes: string[]; chapters: string[] }) {
+  const token = Deno.env.get("ADMIN_TOKEN");
+  if (!token || !gap.chapters.length) return;
+  EdgeRuntime.waitUntil(
+    fetch(`${Deno.env.get("SUPABASE_URL")}/functions/v1/discover`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-admin-token": token },
+      body: JSON.stringify({ action: "gap", ...gap }),
+    }).then((r) => r.ok || console.warn("gap report failed:", r.status)).catch((e) => console.warn("gap report failed:", e)),
+  );
+}
 
 type FocusKind = "reflection" | "learning" | "improvement";
 type RawFocusPart = {
@@ -48,7 +75,10 @@ type RawFocusPart = {
 type TrapHint = { trap?: string; words?: string; question?: string };
 type StoryBeats = { setback: string; low_point: string; turning_point: string; next_step: string };
 type Analysis = {
-  summary: string; themes: string[]; thinking_traps: string[]; trap_hints?: TrapHint[]; reframe: string; story?: Partial<StoryBeats>;
+  summary: string; themes: string[]; thinking_traps: string[]; trap_hints?: TrapHint[]; story?: Partial<StoryBeats>;
+  acknowledge?: string; perspective?: string; next_step?: string;
+  /** Older single-text format, still accepted if a model returns it. */
+  reframe?: string;
 };
 
 /** The four story labels for the participant's story picture, or null if the model skipped a required one. */
@@ -62,7 +92,7 @@ function storyBeats(s: Partial<StoryBeats> | undefined): StoryBeats | null {
   };
   return out.setback && out.low_point && out.turning_point ? out : null;
 }
-type Picks = { picks: { id: string; passage?: number; evidence?: string; why: string; focus_parts?: RawFocusPart[] }[] };
+type Picks = { picks: { id: string; passage?: number; evidence?: string; why: string; differs?: string; focus_parts?: RawFocusPart[] }[] };
 const VALID_KINDS = new Set<FocusKind>(["reflection", "learning", "improvement"]);
 
 type SegmentCandidate = Candidate & {
@@ -266,6 +296,27 @@ async function rankSegments(args: {
       return { ...r, relevance, seen: seenBefore, score: relevance - (seenBefore ? SEEN_PENALTY : 0) };
     })
     .sort((a, b) => b.score - a.score);
+}
+
+/** Every verified clip in ranking order, marked shown / sent to the AI, so the page can list the others. */
+function rankingOf(ranked: Ranked[], shownIds: Set<string>, candidateIds: Set<string>) {
+  return ranked.map((r, i) => ({
+    rank: i + 1,
+    id: r.id,
+    video_id: r.video_id,
+    channel: r.channel,
+    title: r.title,
+    start_seconds: r.start_seconds,
+    end_seconds: r.end_seconds,
+    speaker_context: r.speaker_context,
+    summary: r.summary,
+    relevance: Math.round(r.relevance * 1000) / 1000,
+    seen: r.seen,
+    shown: shownIds.has(r.id),
+    // Sent to the AI as one of the top candidates (and not picked, unless shown).
+    candidate: candidateIds.has(r.id),
+    best_match: r.best_match && { start_seconds: r.best_match.start_seconds, text: r.best_match.text.slice(0, 240) },
+  }));
 }
 
 function locateFocusPartWindow(
@@ -492,6 +543,12 @@ Deno.serve(async (req) => {
   if (body.action === "write_assist") {
     return writeAssist(chatJSON, String(group?.writing_help ?? "off"), body);
   }
+  if (body.action === "clarify") return clarify(chatJSON, body);
+  if (body.action === "follow_up") return followUp(supabase, chatJSON, mainModel, participant_id, body);
+  if (body.action === "anonymize") return anonymize(chatJSON, body);
+  if (body.action === "transcribe") return transcribe(body);
+  if (body.action === "voice_session") return voiceSession(supabase, participant_id, body);
+  if (body.action === "voice_turn") return voiceTurn(supabase, participant_id, body);
 
   const condition = body.condition === "text" ? "text" : "video";
   const round = body.round === 1 || body.round === 2 ? body.round : null;
@@ -523,9 +580,12 @@ Deno.serve(async (req) => {
   const ratedIntensities = emotions.map((e) => e.intensity).filter((v): v is number => v !== null);
   const emotion_before = ratedIntensities.length ? Math.max(...ratedIntensities) : scale(body.emotion_before);
 
+  const support = parseSupport(body.support);
+  const clarifications = parseClarifications(body.clarifications);
   const base = {
     participant_id, condition, round, scenario, situation, thought, emotion, belief_before, emotion_before, model: mainModel,
     writing: writingLog(body.writing, String(group?.writing_help ?? "off")),
+    support: { ...support, clarifications },
   };
 
   // 1. Safety screen
@@ -570,7 +630,7 @@ Deno.serve(async (req) => {
       })
       : null;
     const a = await chatJSON<Analysis>(
-      analyzeAndReframeMessages(situation, thought, emotionFormatted, references, !!scenario && scenario !== "own"),
+      analyzeAndReframeMessages(situation, thought, emotionFormatted, references, !!scenario && scenario !== "own", support, clarifications),
       { onModel },
     );
     const analysis = {
@@ -595,11 +655,19 @@ Deno.serve(async (req) => {
     // Labels for the story picture under the reframe (thought stops at the low point; the reframe continues it).
     const story = storyBeats(a.story);
     if (story) Object.assign(analysis, { story });
-    const reframe = String(a.reframe ?? "").trim();
+    const sentence = (v: unknown) => String(v ?? "").replace(/\s+/g, " ").trim().slice(0, 900);
+    const parts = { acknowledge: sentence(a.acknowledge), perspective: sentence(a.perspective), next_step: sentence(a.next_step) };
+    const hasParts = !!(parts.acknowledge && parts.perspective);
+    // The whole reply is still stored as one text: the rewrite step and the follow-ups read entries.reframe.
+    const reframe = hasParts ? [parts.acknowledge, parts.perspective, parts.next_step].filter(Boolean).join(" ") : sentence(a.reframe);
     if (!reframe) throw new Error("Empty reframe from model");
+    if (hasParts) Object.assign(analysis, { parts });
 
     // 5. Video condition: retrieve + explain + highlight reflection/learning/improvement focus parts
     let segments: unknown[] = [];
+    let storyline: Awaited<ReturnType<typeof buildStoryline>>["moments"] = [];
+    let missingChapters: string[] = [];
+    let gapConcern = "other";
     let segments_shown: unknown[] = [];
     // Every verified clip in ranking order, so the page can list the ones not recommended (to check the ranking).
     let ranking: unknown[] = [];
@@ -656,7 +724,38 @@ Deno.serve(async (req) => {
       ].filter(Boolean) : [];
       const candidates = shortlist(ranked, seeds).map(c => ({ ...c, passages: passagesFor(c) }));
 
-      if (candidates.length > 0) {
+      // The storyline, built from the reframe's perspective and next step (so only when the reply came in parts).
+      let storylineLog: Record<string, unknown> | null = null;
+      if (hasParts) {
+        try {
+          const feltWindows = [await windowMatches(wordsVec)];
+          if (useEnhanced) feltWindows.push(focusWindows);
+          const built = await buildStoryline({
+            chatJSON, onModel, windowMatches, clips: ranked as unknown as StoryClip[], feltWindows,
+            situation, thought, perspective: parts.perspective, nextStep: parts.next_step,
+          });
+          storylineLog = { ...built.log, used: built.moments.length >= 2 };
+          if (built.moments.length >= 2) storyline = built.moments;
+        } catch (e) {
+          console.warn("storyline failed:", e instanceof Error ? e.message : e);
+          storylineLog = { error: String(e instanceof Error ? e.message : e).slice(0, 300), used: false };
+        }
+      }
+
+      if (storyline.length) {
+        segments_shown = storyline.map((m) => ({
+          id: m.segment_id, video_id: m.video_id, chapter: m.chapter, start_seconds: m.start_seconds,
+          end_seconds: m.end_seconds, label: m.label, why: m.why, differs: m.differs,
+        }));
+        const shownIds = new Set(storyline.map((m) => m.segment_id));
+        retrieval = {
+          weights: { original: useEnhanced ? 0.55 : 1, concern: useEnhanced ? 0.45 : 0, words: WORDS_WEIGHT, emotions: EMOTION_WEIGHT, topic: TOPIC_WEIGHT, seen_penalty: SEEN_PENALTY },
+          verified_clips: ranked.length,
+          shown: [...shownIds],
+          fallback: false,
+        };
+        ranking = rankingOf(ranked, shownIds, new Set());
+      } else if (candidates.length > 0) {
         const cands = candidates;
         const byId = new Map(cands.map((c) => [c.id, c]));
         // Short handles avoid model transcription errors in YouTube IDs. Present in stable, non-score order.
@@ -668,7 +767,8 @@ Deno.serve(async (req) => {
           const c = handle && presented[Number(handle[1]) - 1];
           if (!c || typeof x.why !== "string" || !x.why.trim()) return [];
           const evidence = supportingPassage(c, x);
-          return evidence ? [{ id: c.id, evidence, why: x.why, focus_parts: [] as RawFocusPart[] }] : [];
+          const differs = typeof x.differs === "string" ? x.differs.replace(/\s+/g, " ").trim().slice(0, 300) : "";
+          return evidence ? [{ id: c.id, evidence, why: x.why, differs, focus_parts: [] as RawFocusPart[] }] : [];
         }).filter((x, i, all) => all.findIndex(y => y.id === x.id) === i).slice(0, MAX_SHOWN);
 
         if (picks.length) {
@@ -690,6 +790,7 @@ Deno.serve(async (req) => {
             ...publicSeg,
             evidence: x.evidence,
             why: String(x.why ?? ""),
+            differs: x.differs,
             focus_parts: normalizeFocusParts(seg, x.focus_parts),
           };
         });
@@ -702,6 +803,7 @@ Deno.serve(async (req) => {
             similarity: seg.similarity,
             score: seg.score,
             why: x.why,
+            differs: x.differs,
             focus_parts: normalizeFocusParts(seg, x.focus_parts),
           };
         });
@@ -723,33 +825,19 @@ Deno.serve(async (req) => {
           shown: picks.map((x) => x.id),
           fallback: false,
         };
-        const shownIds = new Set(picks.map((x) => x.id));
-        const candidateIds = new Set(cands.map((c) => c.id));
-        ranking = ranked.map((r, i) => ({
-          rank: i + 1,
-          id: r.id,
-          video_id: r.video_id,
-          channel: r.channel,
-          title: r.title,
-          start_seconds: r.start_seconds,
-          end_seconds: r.end_seconds,
-          speaker_context: r.speaker_context,
-          summary: r.summary,
-          relevance: Math.round(r.relevance * 1000) / 1000,
-          seen: r.seen,
-          shown: shownIds.has(r.id),
-          // Sent to the AI as one of the top candidates (and not picked, unless shown).
-          candidate: candidateIds.has(r.id),
-          best_match: r.best_match && { start_seconds: r.best_match.start_seconds, text: r.best_match.text.slice(0, 240) },
-        }));
+        ranking = rankingOf(ranked, new Set(picks.map((x) => x.id)), new Set(cands.map((c) => c.id)));
       } else {
         retrieval = { candidates: [], shown: [] };
       }
       retrieval.concern = concern;
       retrieval.version = "concern-v1";
+      if (storylineLog) retrieval.storyline = storylineLog;
+      // Chapters with no fitting moment (all of them when the page falls back to clip cards or shows nothing).
+      missingChapters = ["felt", "turn", "helped"].filter((c) => !storyline.some((m) => m.chapter === c));
+      gapConcern = concern ?? "other";
     }
 
-    if (replay) return json({ segments, retrieval });
+    if (replay) return json({ segments, storyline, retrieval });
     const { data: entry, error: saveError } = await supabase
       .from("entries")
       .insert({
@@ -767,7 +855,11 @@ Deno.serve(async (req) => {
       .single();
 
     if (saveError) throw saveError;
-    return json({ entry_id: entry?.id ?? null, crisis: false, condition, analysis, reframe, segments, ranking });
+    if (condition === "video" && participant_id && missingChapters.length) {
+      reportGap({ entry_id: entry?.id ?? null, scenario: scenario && scenario !== "own" ? scenario : null, concern: gapConcern,
+        themes: analysis.themes, chapters: missingChapters });
+    }
+    return json({ entry_id: entry?.id ?? null, crisis: false, condition, analysis, reframe, segments, storyline, ranking });
   } catch (e) {
     const message = e instanceof Error ? e.message : String(e);
     console.error(message);

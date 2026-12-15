@@ -1,5 +1,5 @@
 import { clearAccess } from "./studyAccess";
-import { DEFAULT_PACING, OFFERED_STYLES, type Before, type Condition, type EnhanceChoice, type Participant, type Ratings, type ReframeResult, type SuggestPacing, type WritingHelp } from "../types";
+import { DEFAULT_PACING, OFFERED_STYLES, type Before, type Clarification, type Condition, type Support, type EnhanceChoice, type Participant, type Ratings, type ReframeResult, type SuggestPacing, type WritingHelp } from "../types";
 
 // sessionStorage: survives a page refresh during a session, cleared when the tab closes.
 const P_KEY = "bt.participant";
@@ -68,6 +68,8 @@ export type SessionRoundRecord = {
   reframe?: string;
   suggestedTraps?: string[];
   segmentsShown?: { id: string; title: string; why: string }[];
+  support?: Support;
+  clarifications?: Clarification[];
   rewrite?: string;
   trapsSelected?: string[];
   ratings?: Ratings;
@@ -101,6 +103,12 @@ export function updateLastRoundRewrite(rewrite: string, trapsSelected: string[])
     last.trapsSelected = trapsSelected;
     write(LOG_KEY, log);
   }
+}
+
+/** Remembers how the participant wants the tool to respond, so the next thought starts from the same choice. */
+export function setSupportPreference(support: Support) {
+  const p = getParticipant();
+  if (p) setParticipant({ ...p, support });
 }
 
 export function updateLastRoundRatings(ratings: Ratings) {
@@ -172,6 +180,10 @@ export function formatSessionMarkdown(p: Participant | null): string {
       `- **Baseline:** belief=${r.before.belief_before ?? "—"}/10, emotions=${emotionSummary}`,
       `- **Reframe:** ${r.reframe ?? "—"}`,
     );
+    if (r.support) lines.push(`- **Response style:** ${r.support.mode} · ${r.support.tone}`);
+    if (r.clarifications?.length) {
+      lines.push(`- **Quick questions:** ${r.clarifications.map((c) => `${c.question} → ${c.answer}`).join("; ")}`);
+    }
     if (r.segmentsShown?.length) {
       lines.push(`- **Clips Shown:** ${r.segmentsShown.map((s) => `${s.title} (${s.id})`).join("; ")}`);
     }

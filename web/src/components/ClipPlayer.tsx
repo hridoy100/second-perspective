@@ -8,17 +8,17 @@ import ArcStrip, { STAGE_INFO, stageAt } from "./ArcStrip";
 // split into YouTube-style chapters at the key moments, and stops at the clip's end.
 // Uses the YouTube IFrame Player API so we can read the current time and seek.
 
-type YTPlayer = {
+export type YTPlayer = {
   playVideo(): void;
   pauseVideo(): void;
   seekTo(seconds: number, allowSeekAhead: boolean): void;
   getCurrentTime(): number;
   destroy(): void;
 };
-type YTNamespace = { Player: new (el: HTMLElement, opts: object) => YTPlayer };
+export type YTNamespace = { Player: new (el: HTMLElement, opts: object) => YTPlayer };
 
 let apiPromise: Promise<YTNamespace> | null = null;
-function loadYouTubeApi(): Promise<YTNamespace> {
+export function loadYouTubeApi(): Promise<YTNamespace> {
   const w = window as unknown as { YT?: YTNamespace & { loaded?: number }; onYouTubeIframeAPIReady?: () => void };
   if (w.YT?.Player) return Promise.resolve(w.YT);
   if (!apiPromise) {

@@ -3,14 +3,16 @@ import { Navigate, useNavigate } from "react-router-dom";
 import ReframeCard from "../components/ReframeCard";
 import StoryShift from "../components/StoryShift";
 import StoryCard from "../components/StoryCard";
+import Storyline from "../components/Storyline";
 import OtherVideos from "../components/OtherVideos";
 import RatingScale from "../components/RatingScale";
 import CrisisNotice from "../components/CrisisNotice";
 import YourTurn, { type YourTurnOutcome } from "../components/YourTurn";
+import FollowUp from "../components/FollowUp";
 import { scenarioById } from "../scenarios";
-import { sendFeedback } from "../lib/api";
-import { advanceRound, getLastResult, getParticipant, setLastResult, updateLastRoundRatings } from "../lib/session";
-import { versionLabel, type EmotionRating, type Ratings } from "../types";
+import { logEvent, sendFeedback } from "../lib/api";
+import { advanceRound, getLastResult, getParticipant, getSessionLog, setLastResult, updateLastRoundRatings } from "../lib/session";
+import { DEFAULT_SUPPORT, versionLabel, type EmotionRating, type Ratings, type Support } from "../types";
 
 export default function Result() {
   const nav = useNavigate();
@@ -22,6 +24,13 @@ export default function Result() {
   const [turn, setTurn] = useState<YourTurnOutcome | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
+  // The style this response was written in (saved with the round), then whatever the participant switches to.
+  const [support, setSupport] = useState<Support>(
+    () => getSessionLog().rounds.slice(-1)[0]?.support ?? getParticipant()?.support ?? DEFAULT_SUPPORT,
+  );
+  const [written] = useState(support); // the card always names the style its text was written in
+  const [nextShown, setNextShown] = useState(() => support.mode === "plan");
+  const [storiesHidden, setStoriesHidden] = useState(false);
 
   if (!p) return <Navigate to="/" replace />;
   if (!stored) return <Navigate to="/write" replace />;
@@ -33,6 +42,9 @@ export default function Result() {
       ? [{ emotion: before.emotion, intensity: before.emotion_before }]
       : [];
   const segments = result.segments ?? [];
+  // The storyline replaces the clip cards; the cards remain only as the fallback when no storyline could be built.
+  const storyline = result.storyline ?? [];
+  const hasStories = storyline.length > 0 || segments.length > 0;
   const isVideo = result.condition === "video";
   const preset = scenarioById(stored.scenario);
 
@@ -119,17 +131,43 @@ export default function Result() {
             </section>
 
             {/* Thinking traps are shown as hints in the "Your turn" rewrite step. */}
-            <ReframeCard reframe={result.reframe ?? ""} />
+            <ReframeCard
+              reframe={result.reframe ?? ""}
+              parts={result.analysis?.parts}
+              support={written}
+              showNext={nextShown}
+              onRevealNext={() => {
+                setNextShown(true);
+                logEvent(p.id, result.entry_id, "next_step_reveal", { mode: support.mode });
+              }}
+            />
           </div>
 
-          {result.analysis?.story && <StoryShift story={result.analysis.story} thought={thought} />}
+          {result.analysis?.story && (
+            <StoryShift story={result.analysis.story} thought={thought} showNext={nextShown || !result.analysis.parts} />
+          )}
+
+          <FollowUp participantId={p.id} entryId={result.entry_id} support={support} onSupportChange={setSupport} />
 
           {isVideo && (
             <section style={{ marginBottom: 20 }}>
-              <div className="section-intro">
-                <h2>Videos about something similar</h2>
+              <div className="section-intro row between">
+                <h2>{storyline.length ? "Stories from people who've been there" : "Videos about something similar"}</h2>
+                {hasStories && (
+                  <button type="button" className="link" aria-expanded={!storiesHidden}
+                    onClick={() => {
+                      logEvent(p.id, result.entry_id, storiesHidden ? "stories_show" : "stories_hide");
+                      setStoriesHidden(!storiesHidden);
+                    }}>
+                    {storiesHidden ? "Show video stories" : "Hide video stories"}
+                  </button>
+                )}
               </div>
-              {segments.length > 0 ? (
+              {storiesHidden ? (
+                <div className="card"><p className="muted">Video stories are hidden. You can show them again any time.</p></div>
+              ) : storyline.length > 0 ? (
+                <Storyline moments={storyline} participantId={p.id} entryId={result.entry_id} />
+              ) : segments.length > 0 ? (
                 segments.map((s) => (
                   <StoryCard
                     key={s.id}
@@ -144,7 +182,7 @@ export default function Result() {
                   <p className="muted">We couldn't find a verified story that closely matches this situation yet.</p>
                 </div>
               )}
-              {result.ranking && result.ranking.length > 0 && (
+              {!storiesHidden && result.ranking && result.ranking.length > 0 && (
                 <OtherVideos ranking={result.ranking} participantId={p.id} entryId={result.entry_id} />
               )}
             </section>

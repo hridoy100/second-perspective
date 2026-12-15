@@ -1,10 +1,11 @@
 import { FunctionsHttpError } from "@supabase/supabase-js";
 import { isConfigured, supabase } from "./supabase";
 import type {
-  Condition, DroppedSuggestion, EmotionRating, EnhanceChoice, Order, Ratings, ReframeResult, RewriteResult, Severity, WritingHelp, WritingLog,
-  WritingSuggestion,
+  Clarification, ClarifyQuestion, Condition, DroppedSuggestion, EmotionRating, EnhanceChoice, FollowUpKind, FollowUpTurn, Order, Ratings,
+  ReframeResult, RewriteResult, Severity, Support, VoiceSession, WritingHelp, WritingLog, WritingSuggestion,
 } from "../types";
-import { mockReframe, mockRewrite, mockSuggest } from "./mock";
+import { blobToBase64 } from "./voice";
+import { mockAnonymize, mockClarify, mockDiscover, mockFollowUp, mockReframe, mockRewrite, mockSuggest } from "./mock";
 import { getParticipant, recordLocalEvent } from "./session";
 import { clearAccess, getAccess, getModelSettings, saveAccess, type ModelCatalog, type StudyAccess } from "./studyAccess";
 
@@ -70,9 +71,93 @@ export async function requestReframe(args: {
   belief_before?: number;
   emotion_before?: number;
   writing?: WritingLog;
+  support?: Support;
+  clarifications?: Clarification[];
 }): Promise<ReframeResult> {
   if (!isConfigured || !supabase) return mockReframe(args);
   return invoke<ReframeResult>("reframe", args);
+}
+
+/** Up to two short questions with selectable answers, or none when the situation already gives enough context.
+ *  Optional: any failure means no questions. */
+export async function requestClarify(args: {
+  participant_id: string;
+  scenario: string;
+  situation: string;
+  thought: string;
+  emotion?: string;
+}): Promise<ClarifyQuestion[]> {
+  if (!isConfigured || !supabase) return mockClarify(args);
+  try {
+    const r = await invoke<{ questions?: ClarifyQuestion[] }>("reframe", { action: "clarify", ...args });
+    return Array.isArray(r.questions) ? r.questions : [];
+  } catch {
+    return [];
+  }
+}
+
+/** A follow-up message after the reframe: a question, an added thought, a change of style, or "doesn't fit". */
+export async function requestFollowUp(args: {
+  participant_id: string;
+  entry_id: string | null;
+  message: string;
+  kind: FollowUpKind;
+  support: Support;
+  history: FollowUpTurn[];
+}): Promise<{ reply?: string; crisis?: boolean }> {
+  if (!isConfigured || !supabase || !args.entry_id) return mockFollowUp(args);
+  const history = args.history.filter((t) => !t.crisis).map(({ role, content }) => ({ role, content }));
+  return invoke<{ reply?: string; crisis?: boolean }>("reframe", { action: "follow_up", ...args, history });
+}
+
+/** Speak-to-type: the recording is turned into text by OpenAI and not stored. */
+export async function transcribeAudio(participant_id: string, audio: Blob): Promise<string> {
+  if (!isConfigured || !supabase) {
+    await new Promise((r) => setTimeout(r, 600));
+    return "[Mock transcription] I keep thinking everyone else is doing better than me.";
+  }
+  const r = await invoke<{ text?: string }>("reframe", {
+    action: "transcribe", participant_id, mime: audio.type || "audio/webm", audio: await blobToBase64(audio),
+  });
+  return r.text ?? "";
+}
+
+/** A short-lived key for a live voice conversation about this entry. */
+export async function startVoiceSession(args: {
+  participant_id: string;
+  entry_id: string | null;
+  support: Support;
+  history: FollowUpTurn[];
+}): Promise<VoiceSession> {
+  if (!isConfigured || !supabase || !args.entry_id) throw new Error("The voice conversation needs the study server.");
+  const history = args.history.filter((t) => !t.crisis).map(({ role, content }) => ({ role, content }));
+  return invoke<VoiceSession>("reframe", { action: "voice_session", ...args, history });
+}
+
+/** Saves one finished transcript turn of a voice conversation (or its end). Returns whether it tripped the safety screen. */
+export async function saveVoiceTurn(args: {
+  participant_id: string;
+  voice_id: string;
+  role?: "user" | "assistant";
+  text?: string;
+  seconds?: number;
+  end?: boolean;
+}): Promise<{ crisis: boolean }> {
+  if (!isConfigured || !supabase) return { crisis: false };
+  try {
+    const r = await invoke<{ crisis?: boolean }>("reframe", { action: "voice_turn", ...args });
+    return { crisis: !!r.crisis };
+  } catch {
+    return { crisis: false }; // the conversation goes on; the transcript row may miss this turn
+  }
+}
+
+/** Removes names, places and other identifying details from reflections before the participant decides to share them. */
+export async function anonymizeTexts(participant_id: string, texts: string[]): Promise<string[]> {
+  if (!isConfigured || !supabase) return mockAnonymize(texts);
+  const r = await invoke<{ texts?: string[] }>("reframe", { action: "anonymize", participant_id, texts });
+  if (!Array.isArray(r.texts) || r.texts.length !== texts.length) throw new Error("Could not prepare an anonymized version.");
+  return r.texts;
 }
 
 /** AI feedback on the participant's own rewrite of their thought. Situation and thought are read from the entry server-side. */
@@ -162,7 +247,7 @@ export function logEvent(participant_id: string | undefined, entry_id: string | 
 
 export async function saveStudyResponse(
   participant_id: string,
-  section: "comparison" | "video_diary",
+  section: "comparison" | "video_diary" | "sharing",
   answers: Record<string, unknown>,
 ): Promise<void> {
   if (!supabase) return;
@@ -219,4 +304,27 @@ export async function fetchNarrative(adminToken: string): Promise<NarrativeData>
     throw new Error(msg);
   }
   return data as NarrativeData;
+}
+
+/** Researchers only: the discover function (automatic YouTube discovery and the review of what it found). */
+export async function discoverCall<T>(adminToken: string, body: Record<string, unknown>): Promise<T> {
+  if (localPreview) return (await mockDiscover(body)) as T;
+  if (!supabase) throw new Error("Supabase is not configured.");
+  const { data, error } = await supabase.functions.invoke("discover", { body, headers: { "x-admin-token": adminToken } });
+  if (error) {
+    let msg = "The video discovery request failed.";
+    if (error instanceof FunctionsHttpError) {
+      if (error.context.status === 403) msg = "Forbidden: that admin token isn't right.";
+      else {
+        try {
+          const b = await error.context.json();
+          if (typeof b?.error === "string") msg = b.error;
+        } catch {
+          /* keep default */
+        }
+      }
+    }
+    throw new Error(msg);
+  }
+  return data as T;
 }

@@ -142,7 +142,7 @@ if (examplesMode) {
   await upsert("segments", rows);
   console.log(`Upserted ${rows.length} segments (${rows.filter((r) => r.verified).length} verified). Embedding…`);
   await embedAll("segments");
-  await syncWindows(rows.filter((r) => r.verified));
+  await syncWindows(rows.filter((r) => r.verified), new Set(rows.map((r) => r.id)));
 }
 
 // Transcript windows (see migration 20261128070000): 2-3 consecutive transcript lines, about 15-25 s, starting at
@@ -163,13 +163,17 @@ function buildWindows(seg) {
   return [...out.values()];
 }
 
-async function syncWindows(verified) {
+// `managed`: the clips in segments.json. Windows of other clips (approved in the discover review, not yet pulled into
+// segments.json with `shortlist.py pull`) are left alone.
+async function syncWindows(verified, managed) {
   const wanted = new Map(verified.flatMap(buildWindows).map((w) => [w.id, w]));
-  const res = await fetch(`${SUPABASE_URL}/rest/v1/segment_windows?select=id,text`, { headers });
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/segment_windows?select=id,text,segment_id`, { headers });
   if (!res.ok) throw new Error(`Reading segment_windows failed: ${res.status} ${await res.text()}`);
-  const existing = new Map((await res.json()).map((w) => [w.id, w.text]));
+  const rowsNow = await res.json();
+  const existing = new Map(rowsNow.map((w) => [w.id, w.text]));
+  const segmentOf = new Map(rowsNow.map((w) => [w.id, w.segment_id]));
   for (const id of existing.keys()) {
-    if (wanted.has(id)) continue;
+    if (wanted.has(id) || !managed.has(segmentOf.get(id))) continue;
     const del = await fetch(`${SUPABASE_URL}/rest/v1/segment_windows?id=eq.${encodeURIComponent(id)}`, { method: "DELETE", headers });
     if (!del.ok) throw new Error(`Deleting window ${id} failed: ${del.status}`);
   }

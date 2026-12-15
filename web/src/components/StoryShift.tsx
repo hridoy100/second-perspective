@@ -13,8 +13,9 @@ const N: Pt = { x: 95, y: 24 };
 
 const at = (p: Pt) => ({ left: `${p.x}%`, top: `${p.y}%` });
 
-export default function StoryShift({ story, thought }: { story: StoryBeats; thought: string }) {
-  const hasNext = !!story.next_step;
+/** `showNext`: draw the next step only once the participant has asked for it (DR1). */
+export default function StoryShift({ story, thought, showNext = true }: { story: StoryBeats; thought: string; showNext?: boolean }) {
+  const hasNext = !!story.next_step && showNext;
   // Quote the low point only when it is the participant's own words.
   const own = thought.toLowerCase().includes(story.low_point.toLowerCase());
   const fall = `M${S.x},${S.y} C16,27 22,${L.y - 1} ${L.x},${L.y}`;

@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { createParticipant, localPreview } from "../lib/api";
 import { clearSessionLog, getGroupChoices, setGroupChoices, setLastResult, setParticipant, setResearcherNotes } from "../lib/session";
 import { OFFERED_STYLES, type Order, type WritingHelp } from "../types";
+import { DataHandling } from "../components/DataHandling";
 
 export default function Welcome() {
   const nav = useNavigate();
@@ -128,6 +129,11 @@ export default function Welcome() {
               I confirm I am <strong>18 or older</strong> and agree to participate in this study.
             </span>
           </label>
+
+          <details className="data-details">
+            <summary>How your data is handled</summary>
+            <DataHandling />
+          </details>
 
           {err && <p role="alert" className="error">{err}</p>}
           <div className="row end" style={{ marginTop: 16 }}>
