@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import RatingScale from "../components/RatingScale";
-import { ChoiceQ, MultiQ, TextQ } from "../components/Questions";
+import { ChoiceQ, TextQ } from "../components/Questions";
 import { saveStudyResponse } from "../lib/api";
-import { getParticipant, recordStudySection } from "../lib/session";
+import { getParticipant, getSessionLog, recordStudySection } from "../lib/session";
 import { SHOW_DIARY } from "../lib/features";
 
 type Answers = {
@@ -19,8 +19,12 @@ type Answers = {
   rewrite_experience?: string;
   // Milestone 3: the response controls, data notice, uses and shortcomings.
   support_useful?: number;
+  conversation_helpful?: number;
+  helped_most?: string; // the written reframe, the AI conversation, or the real people's video stories // only asked of participants who sent a follow-up or started a voice chat
   controls_experience?: string;
   data_clear?: number;
+  // No longer asked (since 2026-12-16; uses and shortcomings moved to the usability page after each version);
+  // kept so earlier answers still type-check.
   applications?: string;
   shortcomings?: string;
   voice_experience?: string;
@@ -31,6 +35,8 @@ export default function Compare() {
   const nav = useNavigate();
   const p = getParticipant();
   const [a, setA] = useState<Answers>({});
+  // Asked only of those who used the conversation: typed or dictated follow-ups, or the voice chat.
+  const [talked] = useState(() => getSessionLog().events.some((e) => e.type === "followup_send" || e.type === "voice_start"));
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   if (!p) return <Navigate to="/" replace />;
@@ -40,26 +46,21 @@ export default function Compare() {
   const videoV = textV === "A" ? "B" : "A";
   const set = (patch: Answers) => setA({ ...a, ...patch });
 
+  // Kept short: the head-to-head preference (only askable once both versions are seen), plus one or two questions
+  // per design requirement. Usability and shortcomings are asked after each version (Usability.tsx).
   const answeredCount = [
     a.preferred,
     a.preferred_why?.trim(),
+    a.helped_most,
     a.relatable?.trim(),
-    a.explanation_convincing,
-    a.explanation_improve?.trim(),
     a.clip_length,
-    a.controls && a.controls.length > 0 ? "y" : undefined,
-    a.inappropriate?.trim(),
-    a.rewrite_feedback_useful,
-    a.rewrite_experience?.trim(),
+    a.explanation_convincing,
     a.support_useful,
-    a.controls_experience?.trim(),
+    ...(talked ? [a.conversation_helpful] : []),
     a.data_clear,
-    a.applications?.trim(),
-    a.shortcomings?.trim(),
-    a.voice_experience?.trim(),
     ...(SHOW_DIARY ? [] : [a.other?.trim()]),
   ].filter(Boolean).length;
-  const questionCount = SHOW_DIARY ? 16 : 17;
+  const questionCount = (SHOW_DIARY ? 8 : 9) + (talked ? 1 : 0);
 
   async function submit() {
     if (!p) return;
@@ -106,31 +107,39 @@ export default function Compare() {
           />
           <TextQ label="Why?" value={a.preferred_why} onChange={(v) => set({ preferred_why: v })} rows={4} />
         </div>
+        <div className="two-col" style={{ marginTop: 12 }}>
+          <ChoiceQ
+            label="Which part helped you most?"
+            name="helped_most"
+            options={[
+              "The written reframe",
+              "Talking it through with the AI",
+              "Real people's video stories",
+              "About the same",
+            ]}
+            value={a.helped_most}
+            onChange={(v) => set({ helped_most: v })}
+          />
+          {talked && (
+            <RatingScale
+              label="How was talking it through with the AI?"
+              low="1 · Not helpful"
+              high="7 · Very helpful"
+              value={a.conversation_helpful}
+              onChange={(v) => set({ conversation_helpful: v })}
+            />
+          )}
+        </div>
       </section>
 
       <section className="card">
-        <h2>2. Video stories &amp; explainability</h2>
+        <h2>2. Video stories</h2>
         <TextQ
           label="What made a video story feel relatable to you, or not relatable?"
           value={a.relatable}
           onChange={(v) => set({ relatable: v })}
           rows={2}
         />
-        <div className="two-col" style={{ marginTop: 12 }}>
-          <RatingScale
-            label="How convincing was the “Why this story?” explanation?"
-            low="1 · Not at all"
-            high="7 · Very convincing"
-            value={a.explanation_convincing}
-            onChange={(v) => set({ explanation_convincing: v })}
-          />
-          <TextQ
-            label="What would make that explanation more convincing?"
-            value={a.explanation_improve}
-            onChange={(v) => set({ explanation_improve: v })}
-            rows={2}
-          />
-        </div>
         <div className="two-col" style={{ marginTop: 12 }}>
           <ChoiceQ
             label="How long should a video story be?"
@@ -139,50 +148,18 @@ export default function Compare() {
             value={a.clip_length}
             onChange={(v) => set({ clip_length: v })}
           />
-          <MultiQ
-            label="Which controls would you want? (choose any)"
-            options={[
-              "Content warnings before a clip",
-              "Skip a story",
-              "Show me a different story",
-              "Read a transcript instead of watching",
-              "Choose the kind of speaker (age, background, etc.)",
-              "Save a story for later",
-              "Turn video stories off completely",
-            ]}
-            value={a.controls}
-            onChange={(v) => set({ controls: v })}
-          />
-        </div>
-        <TextQ
-          label="Is there anything that would make a video story feel inappropriate or upsetting?"
-          value={a.inappropriate}
-          onChange={(v) => set({ inappropriate: v })}
-          rows={2}
-        />
-      </section>
-
-      <section className="card">
-        <h2>3. Rewriting in your own words</h2>
-        <div className="two-col" style={{ marginTop: 12 }}>
           <RatingScale
-            label="How useful was the AI's feedback on your rewrite?"
+            label="How convincing were the notes on why each story was chosen and how it differs from your situation?"
             low="1 · Not at all"
-            high="7 · Very useful"
-            value={a.rewrite_feedback_useful}
-            onChange={(v) => set({ rewrite_feedback_useful: v })}
-          />
-          <TextQ
-            label="What was it like to write your own version, compared with just reading the AI's suggestion?"
-            value={a.rewrite_experience}
-            onChange={(v) => set({ rewrite_experience: v })}
-            rows={3}
+            high="7 · Very convincing"
+            value={a.explanation_convincing}
+            onChange={(v) => set({ explanation_convincing: v })}
           />
         </div>
       </section>
 
       <section className="card">
-        <h2>4. Choosing how it responds</h2>
+        <h2>3. Response choices &amp; your data</h2>
         <div className="two-col" style={{ marginTop: 12 }}>
           <RatingScale
             label="How useful was choosing the kind of response and its tone?"
@@ -191,14 +168,6 @@ export default function Compare() {
             value={a.support_useful}
             onChange={(v) => set({ support_useful: v })}
           />
-          <TextQ
-            label="How did the quick questions, the follow-up box and “I'm ready for a next step” feel? Did any get in the way?"
-            value={a.controls_experience}
-            onChange={(v) => set({ controls_experience: v })}
-            rows={3}
-          />
-        </div>
-        <div className="two-col" style={{ marginTop: 12 }}>
           <RatingScale
             label="How clear was the explanation of how your data is handled?"
             low="1 · Not clear"
@@ -206,30 +175,12 @@ export default function Compare() {
             value={a.data_clear}
             onChange={(v) => set({ data_clear: v })}
           />
-          <TextQ
-            label="When or where could you see yourself using a tool like this?"
-            value={a.applications}
-            onChange={(v) => set({ applications: v })}
-            rows={3}
-          />
         </div>
-        <TextQ
-          label="What was missing, confusing or frustrating?"
-          value={a.shortcomings}
-          onChange={(v) => set({ shortcomings: v })}
-          rows={2}
-        />
-        <TextQ
-          label="If you spoke instead of typing, or talked it through out loud, how did that compare with typing?"
-          value={a.voice_experience}
-          onChange={(v) => set({ voice_experience: v })}
-          rows={2}
-        />
       </section>
 
       {!SHOW_DIARY && (
         <section className="card">
-          <h2>5. Anything else</h2>
+          <h2>4. Anything else</h2>
           <TextQ
             label="Anything else you'd like to tell us about the prototype?"
             value={a.other}

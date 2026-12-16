@@ -253,7 +253,7 @@ export function logEvent(participant_id: string | undefined, entry_id: string | 
 
 export async function saveStudyResponse(
   participant_id: string,
-  section: "comparison" | "video_diary" | "sharing",
+  section: "comparison" | "video_diary" | "sharing" | "usability",
   answers: Record<string, unknown>,
 ): Promise<void> {
   if (!supabase) return;

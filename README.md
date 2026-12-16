@@ -31,7 +31,7 @@ Groq (default) or OpenAI, selected in Settings
 
 ```
 web/                      React + Vite + TypeScript site (deployed to GitHub Pages)
-  src/pages/              Welcome → Write → Result (×2 versions) → Compare → Done   (Diary: set aside, see lib/features.ts)
+  src/pages/              Welcome → Write → Result → Usability (×2 versions) → Compare → Done   (Diary: set aside, see lib/features.ts)
   src/components/         ReframeCard, StoryCard, RatingScale, CrisisNotice, Layout
   src/lib/                supabase client, api calls, session storage, mock mode
   src/scenarios.ts        hypothetical example situations for participants
@@ -143,7 +143,7 @@ Once admitted, open **Settings** in the header to select the API provider and mo
 With an OpenAI key configured, a Groq HTTP 429 automatically retries using the selected OpenAI fallback model.
 Selecting OpenAI sends requests there directly, including rewrite suggestions.
 
-Each participant goes through: **Welcome → Version A → Version B → comparison questions → Done.** (The video-diary concept page is set aside: `SHOW_DIARY` in `web/src/lib/features.ts`.)
+Each participant goes through: **Welcome → Version A → Version B → comparison questions → Done.** Each version ends with a short usability page: the ten-item System Usability Scale (SUS, scored 0–100 when all ten are answered) and two optional one-line questions, where the version would be most useful and its biggest shortcoming. The comparison page asks everyone which part helped most (the written reframe, the AI conversation or the video stories) and adds a rating of the conversation for participants who used it. In the storyline, “Show another video” swaps a moment for one of up to two alternates per chapter from other videos, which the AI already judged a fit and timed the same way (event `storyline_swap`). (The video-diary concept page is set aside: `SHOW_DIARY` in `web/src/lib/features.ts`.)
 In each version they pick a situation card, write their thought, read the reframe (plus clips in the video
 version), then pick thinking traps and rewrite the thought with AI feedback.
 
@@ -217,7 +217,7 @@ Data lives in Supabase → Table editor → export CSV:
 | `voice_tones` | tone of voice for every spoken input: loudness, pitch, pace and pauses measured in the browser, plus an AI label (calm, tense…) for Speak recordings and each voice-chat turn (shown on the page) with the participant's confirmation or correction; no audio. Passed to the AI as a soft hint |
 | `feedback` | ratings after a result, incl. belief/emotion *after* and belief in their own rewrite (compare with `entries`) |
 | `events` | interaction (clip played / skipped / not relevant / I relate / reported, example picked) |
-| `study_responses` | end-of-session answers (`section` = `comparison`, `video_diary`, or `sharing`: whether the participant agreed to be quoted, with the anonymized text they approved) |
+| `study_responses` | end-of-session answers (`section` = `usability`: SUS answers, `sus_score`, `promising` and `shortcoming` for one version, with its `condition`; `comparison`, `video_diary`, or `sharing`: whether the participant agreed to be quoted, with the anonymized text they approved) |
 
 Join on `participant_id` / `entry_id`.
 

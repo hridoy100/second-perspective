@@ -81,6 +81,8 @@ export type SessionLog = {
   events: SessionEvent[];
   comparison?: Record<string, unknown>;
   video_diary?: Record<string, unknown>;
+  /** SUS and short feedback after each version, keyed by condition. */
+  usability?: Partial<Record<Condition, Record<string, unknown>>>;
 };
 
 const emptyLog = (): SessionLog => ({ rounds: [], events: [] });
@@ -123,6 +125,12 @@ export function updateLastRoundRatings(ratings: Ratings) {
 export function recordStudySection(section: "comparison" | "video_diary", answers: Record<string, unknown>) {
   const log = getSessionLog();
   log[section] = answers;
+  write(LOG_KEY, log);
+}
+
+export function recordUsability(condition: Condition, answers: Record<string, unknown>) {
+  const log = getSessionLog();
+  log.usability = { ...log.usability, [condition]: answers };
   write(LOG_KEY, log);
 }
 
@@ -197,6 +205,9 @@ export function formatSessionMarkdown(p: Participant | null): string {
     }
     lines.push("");
   });
+  for (const [cond, ans] of Object.entries(log.usability ?? {})) {
+    lines.push(`## Usability (${cond} version)`, "```json", JSON.stringify(ans, null, 2), "```", "");
+  }
   if (log.comparison) {
     lines.push("## Comparison Answers", "```json", JSON.stringify(log.comparison, null, 2), "```", "");
   }

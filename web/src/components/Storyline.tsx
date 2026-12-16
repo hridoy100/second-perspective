@@ -19,7 +19,15 @@ const speakerOf = (m: StoryMoment) => m.speaker_context || m.channel;
 
 export default function Storyline(props: { moments: StoryMoment[]; participantId?: string; entryId: string | null }) {
   const [removed, setRemoved] = useState<Set<string>>(new Set());
-  const list = props.moments.filter((m) => !removed.has(keyOf(m)));
+  // "Show another video": how many times each chapter's moment was swapped for one of its alternates.
+  const [swaps, setSwaps] = useState<Partial<Record<StoryMoment["chapter"], number>>>({});
+  const shown = props.moments.map((m) => (swaps[m.chapter] ? m.alternates?.[swaps[m.chapter]! - 1] ?? m : m));
+  const list = shown.filter((m) => !removed.has(keyOf(m)));
+  const alternatesLeft = (m: StoryMoment) => {
+    const orig = props.moments.find((x) => x.chapter === m.chapter);
+    return (orig?.alternates?.length ?? 0) - (swaps[m.chapter] ?? 0);
+  };
+  const playAfterSwap = useRef<number | null>(null);
   const log = (type: string, extra?: object) => logEvent(props.participantId, props.entryId, type, extra);
 
   const [open, setOpen] = useState(false);
@@ -159,6 +167,29 @@ export default function Storyline(props: { moments: StoryMoment[]; participantId
     setIdx(0);
     setLocal(0);
   }, [removed]);
+
+  // A moment was swapped for another video: play the new one in its place if the storyline was open.
+  useEffect(() => {
+    const i = playAfterSwap.current;
+    playAfterSwap.current = null;
+    if (i === null || !ready.current) return;
+    goRef.current(i);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [swaps]);
+
+  function swap(i: number, m: StoryMoment) {
+    if (alternatesLeft(m) <= 0) return;
+    const n = (swaps[m.chapter] ?? 0) + 1;
+    const next = props.moments.find((x) => x.chapter === m.chapter)?.alternates?.[n - 1];
+    if (!next) return;
+    log("storyline_swap", { chapter: m.chapter, index: i, from: m.segment_id, to: next.segment_id, n, while_playing: open && playing });
+    if (context?.key === keyOf(m)) setContext(null);
+    if (open) {
+      player.current?.pauseVideo();
+      playAfterSwap.current = i;
+    }
+    setSwaps({ ...swaps, [m.chapter]: n });
+  }
 
   function start(i = 0) {
     if (!open) {
@@ -394,6 +425,10 @@ export default function Storyline(props: { moments: StoryMoment[]; participantId
                         onClick={() => toggle(notRelevant, setNotRelevant, k, "story_not_relevant", "story_relevant_undo", m)}>
                         {notRelevant.has(k) ? "✓ Not relevant" : "Not relevant"}
                       </button>
+                      {alternatesLeft(m) > 0 && (
+                        <button type="button" className="link" title="Swap this moment for a similar one from a different video"
+                          onClick={() => swap(i, m)}>↻ Show another video</button>
+                      )}
                       <button type="button" className="link" onClick={() => setReporting(k)}>⚑ Report</button>
                     </div>
                   </>

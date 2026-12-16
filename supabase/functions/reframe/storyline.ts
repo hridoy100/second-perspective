@@ -54,6 +54,7 @@ const PAST_CLIP = 15; // and this far past the verified clip's end: enough to fi
 const TOTAL_SECONDS = 180; // all moments together: the target, and the limit
 const LINE_SECONDS = 6; // a caption line's usual length, for a line with nothing after it
 const LETTER: Record<StoryChapter, string> = { felt: "F", turn: "T", helped: "H" };
+const ALTERNATES = 2; // per chapter, for "Show another video"
 
 /** Share of [from, to) that falls in each stage of the arc. */
 function stageShares(arc: Arc | null | undefined, clipEnd: number, from: number, to: number) {
@@ -214,6 +215,9 @@ export type StoryMoment = {
   label: string;
   why: string;
   differs: string;
+  /** Other fitting moments for this chapter, from videos not already in the storyline, timed the same way, for
+   *  "Show another video". Drawn in weighted random order; the first is offered first. */
+  alternates?: StoryMoment[];
 };
 
 export async function buildStoryline(args: {
@@ -310,7 +314,29 @@ export async function buildStoryline(args: {
   const judged = Array.isArray(out?.moments) ? out.moments : [];
   log.judged = judged.map((m) => ({ pick: m?.pick ?? null, fit: m?.fit ?? null }));
 
+  const toMoment = (chapter: StoryChapter, c: Candidate, label: string, why: string, differs?: string): StoryMoment => ({
+    chapter,
+    segment_id: c.clip.id,
+    video_id: c.clip.video_id,
+    channel: c.clip.channel,
+    title: c.clip.title,
+    speaker_context: c.clip.speaker_context,
+    challenge: c.clip.challenge,
+    how_they_coped: c.clip.how_they_coped,
+    content_warnings: c.clip.content_warnings ?? [],
+    start_seconds: c.start,
+    end_seconds: c.end,
+    clip_start: c.clip.start_seconds,
+    clip_end: c.clip.end_seconds,
+    stage: c.stage,
+    arc: c.clip.arc ?? null,
+    label,
+    why,
+    differs: clean(differs, 300),
+  });
   const moments: StoryMoment[] = [];
+  // The fitting candidates not drawn, per chapter, with their draw weights: the alternates come from these.
+  const rest: Partial<Record<StoryChapter, { c: Candidate; label: string; why: string; m: Judged; w: number }[]>> = {};
   for (const { chapter } of CHAPTERS) {
     // Every candidate the AI judged a fit (a speaker from another part of life is dropped here, whatever it wrote),
     // and never the same stretch of a clip twice.
@@ -335,29 +361,27 @@ export async function buildStoryline(args: {
       entropy_bits: entropy,
       options: fitting.map((f, i) => ({ handle: f.c.handle, id: f.c.clip.id, fit: f.m.fit, p: Math.round(p[i] * 1000) / 1000 })),
     };
-    moments.push({
-      chapter,
-      segment_id: c.clip.id,
-      video_id: c.clip.video_id,
-      channel: c.clip.channel,
-      title: c.clip.title,
-      speaker_context: c.clip.speaker_context,
-      challenge: c.clip.challenge,
-      how_they_coped: c.clip.how_they_coped,
-      content_warnings: c.clip.content_warnings ?? [],
-      start_seconds: c.start,
-      end_seconds: c.end,
-      clip_start: c.clip.start_seconds,
-      clip_end: c.clip.end_seconds,
-      stage: c.stage,
-      arc: c.clip.arc ?? null,
-      label,
-      why,
-      differs: clean(m.differs, 300),
-    });
+    moments.push(toMoment(chapter, c, label, why, m.differs));
+    rest[chapter] = fitting.filter((f) => f.c !== c).map((f) => ({ ...f, w: weight(f) }));
   }
-  const settled = await settleEnds(args.chatJSON, args.onModel, moments, byId);
+  // Alternates: other videos only (a different speaker is what "Show another video" promises), drawn the same way.
+  const used = new Set(moments.map((x) => x.video_id));
+  const extras: StoryMoment[] = [];
+  for (const mo of moments) {
+    const pool = (rest[mo.chapter] ?? []).filter((f) => !used.has(f.c.clip.video_id));
+    const picked = drawSome(pool, (f) => f.w, ALTERNATES).filter((f, i, all) => all.findIndex((x) => x.c.clip.video_id === f.c.clip.video_id) === i);
+    mo.alternates = picked.map((f) => toMoment(mo.chapter, f.c, f.label, f.why, f.m.differs));
+    extras.push(...mo.alternates);
+  }
+  (log as Record<string, unknown>).alternates = Object.fromEntries(moments.map((x) => [x.chapter, (x.alternates ?? []).map((a) => a.segment_id)]));
+  // Timed in parallel: the storyline shares TOTAL_SECONDS; each alternate gets the share of the moment it would replace.
+  const share = Math.min(MAX_SETTLED, Math.floor(TOTAL_SECONDS / Math.max(1, moments.length)) - 5);
+  const [settled, settledAlt] = await Promise.all([
+    settleEnds(args.chatJSON, args.onModel, moments, byId),
+    extras.length ? settleEnds(args.chatJSON, args.onModel, extras, byId, { target: share, budget: null }) : null,
+  ]);
   (log as Record<string, unknown>).ends = settled;
+  if (settledAlt) (log as Record<string, unknown>).alternate_ends = settledAlt;
   return { moments, log };
 }
 
@@ -375,8 +399,13 @@ const PURPOSE: Record<StoryChapter, string> = {
  * Each moment stays within MIN_MOMENT..MAX_SETTLED seconds, inside its clip (up to PAST_CLIP seconds past the end to
  * finish a sentence), clear of other moments from the same clip, and all of them within TOTAL_SECONDS.
  */
-export async function settleEnds(chatJSON: ChatJSON, onModel: (m: string) => void, moments: StoryMoment[], byId: Map<string, StoryClip>) {
-  const target = Math.min(MAX_SETTLED, Math.floor(TOTAL_SECONDS / Math.max(1, moments.length)) - 5);
+export async function settleEnds(
+  chatJSON: ChatJSON, onModel: (m: string) => void, moments: StoryMoment[], byId: Map<string, StoryClip>,
+  /** For alternates, each timed on its own: the length to aim at, and no shared budget (null). */
+  opts: { target?: number; budget?: number | null } = {},
+) {
+  const budget = opts.budget === undefined ? TOTAL_SECONDS : opts.budget;
+  const target = opts.target ?? Math.min(MAX_SETTLED, Math.floor(TOTAL_SECONDS / Math.max(1, moments.length)) - 5);
   const spans = moments.map((m) => {
     const clip = byId.get(m.segment_id);
     const all = (clip?.transcript_lines ?? []).map(([t, x]) => [t, x.replace(/\s+/g, " ").trim()] as [number, string]);
@@ -420,7 +449,7 @@ marked ">" is where it starts now; lines before it are earlier in the same story
   place near the target where the sentence in progress and the idea the moment is there for are complete; earlier when
   the idea is complete and the next part of their story or a new topic begins (later moments cover those). Not past
   the clip's end except to finish a sentence, and never past the last line. Give the line it ends in and its last 3-6 words exactly as written there.
-Keep the moments together under ${TOTAL_SECONDS} seconds.
+${budget === null ? "Each moment is timed on its own." : `Keep the moments together under ${budget} seconds.`}
 Return JSON: {"moments": [{"moment": <number>, "start_line": <line number>, "end_line": <line number>, "last_words": "<words>"}]}.`,
       },
       {
@@ -453,7 +482,7 @@ Return JSON: {"moments": [{"moment": <number>, "start_line": <line number>, "end
   const ends = spans.map((s) => s.end);
   const total = () => spans.reduce((sum, s, k) => sum + (ends[k] - s.start), 0);
   // Over the total: bring the longest moment back to an earlier sentence end, else to its first cut.
-  while (total() > TOTAL_SECONDS) {
+  while (budget !== null && total() > budget) {
     const k = ends.map((e, j) => [e - spans[j].start, j]).sort((a, b) => b[0] - a[0])[0][1];
     const s = spans[k];
     const earlier = [...s.sentenceEnds].reverse().find((t) => t < ends[k] && t - s.start >= MIN_MOMENT);

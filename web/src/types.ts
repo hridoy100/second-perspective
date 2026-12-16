@@ -157,6 +157,8 @@ export type StoryMoment = {
   label: string;
   why: string;
   differs: string;
+  /** Other fitting moments for this chapter from other videos, for "Show another video". */
+  alternates?: StoryMoment[];
 };
 
 export type ReframeResult = {

@@ -11,7 +11,7 @@ const STEPS = [
 ];
 
 function currentIndex(path: string): number {
-  if (path === "/write" || path === "/result") return getParticipant()?.round === 2 ? 2 : 1;
+  if (path === "/write" || path === "/result" || path === "/usability") return getParticipant()?.round === 2 ? 2 : 1;
   if (path === "/compare" || path === "/diary") return 3;
   if (path === "/done") return 4;
   return 0;
@@ -20,6 +20,7 @@ function currentIndex(path: string): number {
 function subStepLabel(path: string): string | null {
   if (path === "/write") return "Choosing & writing";
   if (path === "/result") return "Reframe, rewrite & rate";
+  if (path === "/usability") return "Quick feedback";
   if (path === "/compare") return SHOW_DIARY ? "1 of 2 · Comparison" : "Final questions";
   if (SHOW_DIARY && path === "/diary") return "2 of 2 · Future idea";
   return null;

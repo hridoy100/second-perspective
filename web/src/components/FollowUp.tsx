@@ -21,7 +21,10 @@ export default function FollowUp(props: {
   entryId: string | null;
   support: Support;
   onSupportChange: (s: Support) => void;
+  /** The spoken voice chat; off in the text-only version, which keeps the typed (or dictated) follow-ups. */
+  voiceChat?: boolean;
 }) {
+  const voiceChat = props.voiceChat ?? true;
   const [turns, setTurns] = useState<FollowUpTurn[]>([]);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
@@ -176,15 +179,17 @@ export default function FollowUp(props: {
       <div className="reframe-head">
         <div>
           <h2 id="follow-up-title">Keep talking it through</h2>
-          <p className="muted small fu-sub">Optional. Talk it out loud, or type a question or anything it missed.</p>
+          <p className="muted small fu-sub">
+            {voiceChat ? "Optional. Talk it out loud, or type a question or anything it missed." : "Optional. Type a question or anything it missed."}
+          </p>
         </div>
         {SHOW_SUPPORT_PICKER && (
           <span className="muted small">Responding as: {MODE_INFO[support.mode].label} · {TONE_INFO[support.tone].label}</span>
         )}
       </div>
 
-      <div className="fu-grid">
-        <VoiceChat
+      <div className={voiceChat ? "fu-grid" : "fu-grid single"}>
+        {voiceChat && <VoiceChat
           participantId={props.participantId}
           entryId={props.entryId}
           support={support}
@@ -197,7 +202,7 @@ export default function FollowUp(props: {
           onTurnTone={(key, tone) => setTurns((cur) => cur.map((t) => (t.key === key ? { ...t, tone } : t)))}
           onPartial={setSpeaking}
           onCrisis={() => setTurns((cur) => [...cur, { role: "assistant", content: "", crisis: true }])}
-        />
+        />}
 
         <div className="fu-chat">
           {turns.length > 0 || speaking ? (
@@ -233,7 +238,7 @@ export default function FollowUp(props: {
               )}
             </ol>
           ) : (
-            <p className="fu-empty">Or write here. Try one of these to start:</p>
+            <p className="fu-empty">{voiceChat ? "Or write here. " : ""}Try one of these to start:</p>
           )}
 
           <div className="fu-suggestions" role="group" aria-label="Quick replies">

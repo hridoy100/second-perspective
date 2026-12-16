@@ -12,7 +12,7 @@ import YourTurn, { type YourTurnOutcome } from "../components/YourTurn";
 import FollowUp from "../components/FollowUp";
 import { scenarioById } from "../scenarios";
 import { logEvent, sendFeedback } from "../lib/api";
-import { advanceRound, getLastResult, getParticipant, getSessionLog, setLastResult, updateLastRoundRatings } from "../lib/session";
+import { getLastResult, getParticipant, getSessionLog, setLastResult, updateLastRoundRatings } from "../lib/session";
 import { DEFAULT_SUPPORT, versionLabel, type EmotionRating, type Ratings, type Support } from "../types";
 
 export default function Result() {
@@ -80,14 +80,8 @@ export default function Result() {
     setLastResult(null);
     nav(path);
   };
-  const continueStudy = () => {
-    if (round === 1) {
-      advanceRound();
-      next("/write");
-    } else {
-      next("/compare");
-    }
-  };
+  // Each version ends with the usability questions, which then lead to Version B or the comparison.
+  const continueStudy = () => next("/usability");
 
   const readyToContinue = result.crisis || sent;
 
@@ -148,7 +142,7 @@ export default function Result() {
             <StoryShift story={result.analysis.story} thought={thought} showNext={nextShown || !result.analysis.parts} />
           )}
 
-          <FollowUp participantId={p.id} entryId={result.entry_id} support={support} onSupportChange={setSupport} />
+          <FollowUp participantId={p.id} entryId={result.entry_id} support={support} onSupportChange={setSupport} voiceChat={isVideo} />
 
           {isVideo && (
             <section style={{ marginBottom: 20 }}>
@@ -269,13 +263,6 @@ export default function Result() {
                       value={ratings.trust}
                       onChange={(v) => setRatings({ ...ratings, trust: v })}
                     />
-                    <RatingScale
-                      label="How easy was this version to use?"
-                      low="1 · Very hard"
-                      high="7 · Very easy"
-                      value={ratings.ease}
-                      onChange={(v) => setRatings({ ...ratings, ease: v })}
-                    />
                   </div>
 
                   <label className="field">
@@ -306,7 +293,7 @@ export default function Result() {
           Try another situation in {versionLabel(round)}
         </button>
         <button type="button" className={readyToContinue ? "" : "secondary"} onClick={continueStudy}>
-          {round === 1 ? "Continue to Version B →" : "Continue to comparison →"}
+          Finish {versionLabel(round)} →
         </button>
       </div>
     </>
