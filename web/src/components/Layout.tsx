@@ -7,13 +7,16 @@ import { DataHandling } from "./DataHandling";
 import { getParticipant, getResearcherMode, resetSession, setResearcherMode } from "../lib/session";
 import Progress from "./Progress";
 import ResearcherDrawer from "./ResearcherDrawer";
+import { SHOW_RESEARCHER_PANEL } from "../lib/features";
 
 export default function Layout({ children }: { children: ReactNode }) {
   const [params] = useSearchParams();
   const { pathname } = useLocation();
   const nav = useNavigate();
+  // The panel is hidden unless the flag is on or the address asks for it (?researcher=1, kept until the page reloads).
+  const [researcherAllowed, setResearcherAllowed] = useState(() => SHOW_RESEARCHER_PANEL || params.get("researcher") === "1");
   const [researcherOpen, setResearcherOpen] = useState<boolean>(() => {
-    return params.get("researcher") === "1" || getResearcherMode();
+    return params.get("researcher") === "1" || (SHOW_RESEARCHER_PANEL && getResearcherMode());
   });
   const [confirmRestart, setConfirmRestart] = useState(false);
 
@@ -38,6 +41,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (params.get("researcher") === "1") {
+      setResearcherAllowed(true);
       setResearcherMode(true);
       setResearcherOpen(true);
     }
@@ -75,7 +79,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           <div className="header-actions">
             <button type="button" className={dataOpen ? "header-btn active" : "header-btn"}
               aria-expanded={dataOpen} aria-controls="data-panel" onClick={() => setDataOpen(!dataOpen)}>
-              Your data
+              Data Collection Disclosure
             </button>
             {(hasSession || pathname === "/") && (
               <button type="button" className={settingsOpen ? "header-btn active" : "header-btn"}
@@ -93,7 +97,7 @@ export default function Layout({ children }: { children: ReactNode }) {
                 Restart session
               </button>
             )}
-            {hasSession && <button
+            {hasSession && researcherAllowed && <button
               type="button"
               className={researcherOpen ? "header-btn active" : "header-btn"}
               onClick={toggleResearcher}
@@ -114,7 +118,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         <div className="data-panel" id="data-panel">
           <div className="data-panel-inner">
             <div className="row between">
-              <h2>How your data is handled</h2>
+              <h2>Data Collection Disclosure</h2>
               <button type="button" className="secondary btn-sm" onClick={() => setDataOpen(false)}>Close</button>
             </div>
             <DataHandling />
@@ -144,7 +148,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         </div>
       )}
 
-      {hasSession && <ResearcherDrawer open={researcherOpen} onClose={toggleResearcher} />}
+      {hasSession && researcherAllowed && <ResearcherDrawer open={researcherOpen} onClose={toggleResearcher} />}
 
       {pathname === "/analysis" || pathname === "/videos" ? (
         // Researcher page: no participant session needed (the admin token guards the data), no study sidebar.

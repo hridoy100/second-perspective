@@ -12,3 +12,7 @@ export const SHOW_SUPPORT_PICKER = false;
 // The "Your story, continued" curve on the result page (components/StoryShift.tsx), which draws the thought ending at
 // its hardest moment and the reframe carrying it further. Hidden for now; the analysis is still generated and saved.
 export const SHOW_STORY_SHIFT = false;
+
+// The "Researcher panel" button in the header (components/ResearcherDrawer.tsx: interview probes, telemetry and live
+// notes). Hidden from participants; a researcher can still open it with ?researcher=1 in the page address.
+export const SHOW_RESEARCHER_PANEL = false;

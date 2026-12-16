@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 // DR4: say which services receive what participants write, whether it is stored, and how it is used.
-// Shown on the welcome page, in the header ("Your data"), and where the participant submits a thought.
+// Shown on the welcome page, in the header ("Data Collection Disclosure"), and where the participant submits a thought.
 
 // Researchers: keep this in line with what the team actually does with the study data.
 const RETENTION = "We will delete it when the course project ends.";
