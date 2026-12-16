@@ -26,6 +26,7 @@ import {
   ARC_STAGES, ARC_SYSTEM, buildWindows, CARDS, JUDGE_SYSTEM, queryMessages, segmentText, STEP, THEMES, TRAPS, triageMessages,
   WINDOW,
 } from "../_shared/discovery.ts";
+import { FIELDS } from "../_shared/support.ts";
 
 // Supabase's runtime global for work that continues after the response is sent.
 declare const EdgeRuntime: { waitUntil(p: Promise<unknown>): void };
@@ -41,7 +42,7 @@ const MIN_SCORE = 3;
 
 type ChatJSON = NonNullable<ReturnType<typeof selectModels>>["chatJSON"];
 type Row = { start: number; text: string; duration?: number };
-type Gap = { id: number; scenario: string | null; concern: string | null; themes: string[]; chapters: string[] };
+type Gap = { id: number; scenario: string | null; concern: string | null; themes: string[]; chapters: string[]; field: string | null };
 
 // YouTube titles and transcripts arrive HTML-escaped ("Rejection &amp; Rebounds").
 const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", "#39": "'", nbsp: " " };
@@ -110,7 +111,7 @@ async function searchGap(chatJSON: ChatJSON, gap: Gap) {
     let chosen: { id: string; why: string }[] = [];
     if (playable.length) {
       const t = await chatJSON<{ keep?: { id?: string; why?: string }[] }>(
-        triageMessages(card?.about ?? "a personal setback", VIDEOS_PER_GAP,
+        triageMessages((card?.about ?? "a personal setback") + (gap.field ? ` Prefer stories from ${gap.field}.` : ""), VIDEOS_PER_GAP,
           playable.map((p) => ({ id: p.id, channel: p.channel, minutes: Math.round(p.duration / 60), title: p.title, description: p.description }))),
         { temperature: 0, maxTokens: 600 },
       ).catch(() => null);
@@ -149,6 +150,8 @@ async function recordGap(chatJSON: ChatJSON, body: Record<string, unknown>, sour
   const gap = {
     entry_id: typeof body.entry_id === "string" ? body.entry_id : null,
     source, scenario, concern, themes: list(body.themes, THEMES, 3), chapters: chapters.length ? chapters : [...CHAPTERS],
+    // Only a fixed field label is kept (see FIELDS): never participant text.
+    field: FIELDS.find((f) => f.label === body.field)?.label ?? null,
   };
   const since = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
   const { count } = await supabase.from("video_gaps").select("id", { count: "exact", head: true })
@@ -160,6 +163,7 @@ async function recordGap(chatJSON: ChatJSON, body: Record<string, unknown>, sour
       .contains("chapters", gap.chapters).containedBy("chapters", gap.chapters);
     q = scenario ? q.eq("scenario", scenario) : q.is("scenario", null);
     q = concern ? q.eq("concern", concern) : q.is("concern", null);
+    q = gap.field ? q.eq("field", gap.field) : q.is("field", null);
     const { data } = await q.limit(1);
     if (data?.length) skipped = "same gap searched in the last day";
   }
@@ -320,15 +324,17 @@ async function approve(id: string, body: Record<string, unknown>) {
   const end = Number.isInteger(body.end_seconds) ? Number(body.end_seconds) : c.end_seconds;
   if (!(start >= 0 && end > start + 5)) return json({ error: "The end must be after the start." }, 400);
   const { data: video } = await supabase.from("discovered_videos").select("transcript").eq("video_id", c.video_id).maybeSingle();
-  // Times changed by the reviewer: take the lines again from the stored transcript.
-  const lines: [number, string][] = (start !== c.start_seconds || end !== c.end_seconds) && Array.isArray(video?.transcript)
-    ? (video.transcript as Row[]).filter((r) => r.start >= start - 3 && r.start < end).map((r) => [Math.floor(r.start), clean(r.text, 400)])
+  // The lines again from the stored transcript (the reviewer may have changed the times), plus up to a minute after the
+  // end so a storyline moment near the end can run on until the speaker finishes the thought.
+  const lines: [number, string][] = Array.isArray(video?.transcript)
+    ? (video.transcript as Row[]).filter((r) => r.start >= start - 3 && r.start < end + 60).map((r) => [Math.floor(r.start), clean(r.text, 400)])
     : c.transcript_lines ?? [];
+  const inClip = lines.filter(([t]) => t < end);
   const seg = {
     id: c.id, video_id: c.video_id, channel: c.channel, title: c.title, start_seconds: start, end_seconds: end,
     speaker_context: c.speaker_context, challenge: c.challenge, how_they_coped: c.how_they_coped, summary: c.summary,
     themes: c.themes, thinking_traps: c.thinking_traps, content_warnings: c.content_warnings,
-    transcript_excerpt: lines.length ? lines.map(([, x]) => x).join(" ").slice(0, 3000) : c.transcript_excerpt,
+    transcript_excerpt: inClip.length ? inClip.map(([, x]) => x).join(" ").slice(0, 3000) : c.transcript_excerpt,
     transcript_lines: lines,
     arc: c.arc && start === c.start_seconds && end === c.end_seconds ? c.arc : (c.arc ? { ...c.arc, stages: [{ ...c.arc.stages[0], start }, ...c.arc.stages.slice(1).filter((s: { start: number }) => s.start > start && s.start < end)] } : null),
     verified: true,
@@ -388,7 +394,7 @@ Deno.serve(async (req) => {
             .eq("status", "pending").order("score", { ascending: false }).limit(60),
           supabase.from("discovered_videos").select("video_id, title, channel, duration, found_by, note, created_at")
             .eq("status", "needs_transcript").order("created_at").limit(60),
-          supabase.from("video_gaps").select("id, created_at, source, scenario, concern, chapters, status, queries, note")
+          supabase.from("video_gaps").select("id, created_at, source, scenario, concern, field, chapters, status, queries, note")
             .order("created_at", { ascending: false }).limit(25),
         ]);
         return json({ candidates: cands.data ?? [], waiting: waiting.data ?? [], gaps: gaps.data ?? [] });

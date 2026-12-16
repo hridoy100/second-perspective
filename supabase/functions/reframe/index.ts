@@ -6,8 +6,8 @@
 //         clarifications?: [{ question, answer }]   (answers to the optional quick questions; both saved in entries.support)
 //   -> reframe is returned whole and as parts { acknowledge, perspective, next_step } so the page can hold the next
 //      step back until the participant asks for it.
-// Actions "clarify", "follow_up" and "anonymize": see ./support.ts. Voice actions "transcribe", "voice_session" and
-// "voice_turn": see ./voice.ts.
+// Actions "clarify", "follow_up" and "anonymize": see ./support.ts. Voice actions "transcribe", "voice_session",
+// "voice_turn" and "speak": see ./voice.ts.
 // body: { action: "write_assist", participant_id, situation, text, severity?: true }
 //   -> { severity: {score 0-10, permanence, self_blame, agency, intensity} | null, suggestions: [{from, to, severity}],
 //        dropped?: [{from, to, severity, intensity, reason}] (only with severity: true, for the researcher view) }
@@ -28,9 +28,10 @@ import { selectModels } from "../_shared/llm.ts";
 import { hasSession } from "../_shared/access.ts";
 import { embed } from "../_shared/embed.ts";
 import { isCrisis } from "../_shared/safety.ts";
-import { parseClarifications, parseSupport } from "../_shared/support.ts";
+import { parseClarifications, parseSupport, workField } from "../_shared/support.ts";
 import { anonymize, clarify, followUp } from "./support.ts";
-import { transcribe, voiceSession, voiceTurn } from "./voice.ts";
+import { speak, transcribe, voiceSession, voiceTurn } from "./voice.ts";
+import { linkTones, tone, toneFeedback, toneHint } from "../_shared/tone.ts";
 import { buildStoryline, type StoryClip } from "./storyline.ts";
 import {
   analyzeAndReframeMessages,
@@ -52,7 +53,7 @@ declare const EdgeRuntime: { waitUntil(p: Promise<unknown>): void };
 
 /** Tell the discover function about a gap in the clip library (in the background; it never delays the response).
  *  Only the situation card, the concern category and fixed-list themes are sent, never the participant's words. */
-function reportGap(gap: { entry_id: string | null; scenario: string | null; concern: string; themes: string[]; chapters: string[] }) {
+function reportGap(gap: { entry_id: string | null; scenario: string | null; concern: string; themes: string[]; chapters: string[]; field: string | null }) {
   const token = Deno.env.get("ADMIN_TOKEN");
   if (!token || !gap.chapters.length) return;
   EdgeRuntime.waitUntil(
@@ -121,6 +122,8 @@ const SEEN_PENALTY = 0.3;
 const MAX_CANDIDATES = 6;
 const MAX_SHOWN = 2;
 const CONCERNS = new Set(["finances", "self-worth", "uncertainty", "belonging", "comparison", "relationships", "performance", "lost-opportunity", "other"]);
+const FIELD_BOOST = 0.15;
+
 const SEGMENT_COLUMNS =
   "id, video_id, channel, title, start_seconds, end_seconds, speaker_context, challenge, how_they_coped, summary, " +
   "themes, thinking_traps, content_warnings, transcript_excerpt, transcript_lines, arc, embedding";
@@ -549,6 +552,9 @@ Deno.serve(async (req) => {
   if (body.action === "transcribe") return transcribe(body);
   if (body.action === "voice_session") return voiceSession(supabase, participant_id, body);
   if (body.action === "voice_turn") return voiceTurn(supabase, participant_id, body);
+  if (body.action === "speak") return speak(supabase, participant_id, body);
+  if (body.action === "tone") return tone(supabase, participant_id, body);
+  if (body.action === "tone_feedback") return toneFeedback(supabase, participant_id, body);
 
   const condition = body.condition === "text" ? "text" : "video";
   const round = body.round === 1 || body.round === 2 ? body.round : null;
@@ -582,10 +588,15 @@ Deno.serve(async (req) => {
 
   const support = parseSupport(body.support);
   const clarifications = parseClarifications(body.clarifications);
+  // Tones of the situation and thought, if they spoke them with Speak (voice_tones ids).
+  const voiceTones = (Array.isArray(body.voice_tones) ? body.voice_tones : []).filter((x): x is string => typeof x === "string").slice(0, 4);
+  // The work field (tech, finance...) for an internship or job situation, from the quick question or their own words:
+  // clips from that field rank higher.
+  const field = workField(clarifications, scenario, `${situation} ${thought}`);
   const base = {
     participant_id, condition, round, scenario, situation, thought, emotion, belief_before, emotion_before, model: mainModel,
     writing: writingLog(body.writing, String(group?.writing_help ?? "off")),
-    support: { ...support, clarifications },
+    support: { ...support, clarifications, voice_tones: voiceTones },
   };
 
   // 1. Safety screen
@@ -630,7 +641,8 @@ Deno.serve(async (req) => {
       })
       : null;
     const a = await chatJSON<Analysis>(
-      analyzeAndReframeMessages(situation, thought, emotionFormatted, references, !!scenario && scenario !== "own", support, clarifications),
+      analyzeAndReframeMessages(situation + await toneHint(supabase, participant_id, voiceTones).catch(() => ""), thought,
+        emotionFormatted, references, !!scenario && scenario !== "own", support, clarifications),
       { onModel },
     );
     const analysis = {
@@ -678,10 +690,23 @@ Deno.serve(async (req) => {
       // Topic: situation + thought (without the emotion list). Words: what the participant themselves wrote. For a
       // preset scenario that's the thought alone, since the scenario text is identical for every participant.
       const topicVec = emotions.length ? await embed(`${situation}\n${thought}`) : queryVec;
-      const ownWords = scenario && scenario !== "own" ? thought : `${situation}\n${thought}`;
+      const ownWords = (scenario && scenario !== "own" ? thought : `${situation}\n${thought}`) +
+        (field ? `\nMy ${field.noun} was in ${field.label}.` : "");
       const wordsVec = await embed(ownWords);
       const seen = participant_id ? await seenSegmentIds(participant_id) : new Set<string>();
       const rankedOriginal = await rankSegments({ topicVec, wordsVec, emotions, thought, seen });
+      if (field) {
+        // A clip from the same field moves up; others stay, since a good story from another field still helps.
+        for (const r of rankedOriginal) {
+          const text = [r.speaker_context, r.challenge, r.summary, r.transcript_excerpt].join(" ");
+          if (field.re.test(text)) {
+            r.relevance += FIELD_BOOST;
+            r.score += FIELD_BOOST;
+            (r as Record<string, unknown>).field_match = true;
+          }
+        }
+        rankedOriginal.sort((a, b) => b.score - a.score);
+      }
       const expansion = await enhancing;
       const concern = CONCERNS.has(expansion?.concern ?? "") ? expansion!.concern : "other";
       const enhancedText = String(expansion?.text ?? "").replace(/\s+/g, " ").trim().slice(0, 400);
@@ -732,7 +757,8 @@ Deno.serve(async (req) => {
           if (useEnhanced) feltWindows.push(focusWindows);
           const built = await buildStoryline({
             chatJSON, onModel, windowMatches, clips: ranked as unknown as StoryClip[], feltWindows,
-            situation, thought, perspective: parts.perspective, nextStep: parts.next_step,
+            situation: field ? `${situation}\n(Their ${field.noun} was in ${field.label}; a story from that field fits best.)` : situation,
+            thought, perspective: parts.perspective, nextStep: parts.next_step,
           });
           storylineLog = { ...built.log, used: built.moments.length >= 2 };
           if (built.moments.length >= 2) storyline = built.moments;
@@ -832,6 +858,12 @@ Deno.serve(async (req) => {
       retrieval.concern = concern;
       retrieval.version = "concern-v1";
       if (storylineLog) retrieval.storyline = storylineLog;
+      if (field) {
+        retrieval.field = {
+          label: field.label, fixed: field.fixed, boost: FIELD_BOOST,
+          matching_clips: ranked.filter((r) => (r as Record<string, unknown>).field_match).map((r) => r.id).slice(0, 20),
+        };
+      }
       // Chapters with no fitting moment (all of them when the page falls back to clip cards or shows nothing).
       missingChapters = ["felt", "turn", "helped"].filter((c) => !storyline.some((m) => m.chapter === c));
       gapConcern = concern ?? "other";
@@ -855,9 +887,10 @@ Deno.serve(async (req) => {
       .single();
 
     if (saveError) throw saveError;
+    if (entry?.id) EdgeRuntime.waitUntil(linkTones(supabase, participant_id, voiceTones, entry.id));
     if (condition === "video" && participant_id && missingChapters.length) {
       reportGap({ entry_id: entry?.id ?? null, scenario: scenario && scenario !== "own" ? scenario : null, concern: gapConcern,
-        themes: analysis.themes, chapters: missingChapters });
+        themes: analysis.themes, chapters: missingChapters, field: field?.fixed ? field.label : null });
     }
     return json({ entry_id: entry?.id ?? null, crisis: false, condition, analysis, reframe, segments, storyline, ranking });
   } catch (e) {

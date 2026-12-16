@@ -49,7 +49,7 @@ export async function blobToBase64(blob: Blob): Promise<string> {
 }
 
 /** Server events the page uses. Unknown events are ignored. */
-export type RealtimeEvent = { type: string; transcript?: string; item_id?: string; error?: { message?: string } };
+export type RealtimeEvent = { type: string; transcript?: string; delta?: string; item_id?: string; error?: { message?: string } };
 
 export type RealtimeCall = { send: (event: object) => void; close: () => void };
 

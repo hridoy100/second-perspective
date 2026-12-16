@@ -108,6 +108,24 @@ SCENARIOS = {
         "keywords": r"qualif|quals\b|comprehensive exam|comps\b|defen[cs]e|candidacy|committee|retake|failed",
         "queries": ["failed my phd qualifying exam", "failed thesis defense story"],
     },
+    "govt_vs_corporate": {
+        "label": "Government or corporate job",
+        "about": "choosing between a secure government job and a private or corporate career, often against family expectations",
+        "keywords": r"government job|govt job|civil service|public sector|private (sector|company|job)|corporate|stable job|job security|pension",
+        "queries": ["left government job for private sector", "government job vs corporate job story"],
+    },
+    "industry_academia": {
+        "label": "Industry or academia",
+        "about": "choosing between an industry job and an academic or research path such as a PhD",
+        "keywords": r"industry|academia|academic|\bphd\b|research career|professor|left (my )?phd|job offer",
+        "queries": ["why I left academia for industry", "phd or industry job decision"],
+    },
+    "bcs_higher": {
+        "label": "BCS or higher studies",
+        "about": "choosing between preparing for the BCS (Bangladesh Civil Service) or another civil service exam and going abroad for higher studies",
+        "keywords": r"\bbcs\b|civil service|cadre|higher stud|study abroad|abroad|master.?s|scholarship|ielts|\bgre\b",
+        "queries": ["BCS vs higher study abroad", "BCS preparation story"],
+    },
     "friend": {
         "label": "Friend didn't reply",
         "about": "feeling ignored or left out by friends, or lonely",
@@ -662,6 +680,13 @@ STORY_QUERIES = {
               "the reviewers tore my work apart and I took it personally"],
     "qualifier": ["I failed my qualifying exam and thought I would be kicked out", "I failed my defense the first time",
                   "everyone in my cohort passed except me"],
+    "govt_vs_corporate": ["I left my government job for the private sector and here is what happened",
+                          "my family wanted me to take a government job but I chose a corporate career",
+                          "I was scared to choose between a stable job and the career I wanted"],
+    "industry_academia": ["why I left my PhD for an industry job", "I couldn't decide between a PhD and a job offer",
+                          "I chose academia over industry and how I feel about it now"],
+    "bcs_higher": ["BCS or higher study abroad, how I decided", "I gave up BCS preparation to study abroad",
+                   "my BCS journey and the pressure to choose a government career"],
     "friend": ["I felt so lonely, I had no friends", "my friends stopped talking to me and I felt left out",
                "I thought nobody wanted to be my friend"],
     "presentation": ["I froze on stage and was so embarrassed", "my first speech was a disaster and everyone saw it",
@@ -954,10 +979,15 @@ def cmd_report(a):
     print(f"{len(cands)} candidates written to {(OUT / 'shortlist.md').relative_to(ROOT)}")
 
 
+# Lines kept after a clip's end, so a storyline moment near the end can run on until the speaker finishes the thought.
+LINES_TAIL = 60
+
+
 def segment_lines(vid, start, end):
-    """Timestamped transcript lines inside a clip, as [[seconds, text], ...] (lets the site time moments exactly)."""
+    """Timestamped transcript lines of a clip, as [[seconds, text], ...] (lets the site time moments exactly), plus up
+    to LINES_TAIL seconds after its end. Matching and summaries use only the lines inside the clip."""
     rows = load_transcript(vid) or []
-    return [[int(r["start"]), re.sub(r"\s+", " ", r["text"]).strip()] for r in rows if start - 3 <= r["start"] < end]
+    return [[int(r["start"]), re.sub(r"\s+", " ", r["text"]).strip()] for r in rows if start - 3 <= r["start"] < end + LINES_TAIL]
 
 
 def cmd_lines(a):

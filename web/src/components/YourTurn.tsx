@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import CrisisNotice from "./CrisisNotice";
+import MicButton from "./MicButton";
 import GhostTextarea, { joinSuggestion } from "./GhostTextarea";
 import { logEvent, requestRewriteFeedback, suggestRewrite, type AcceptedSuggestion } from "../lib/api";
 import { updateLastRoundRewrite } from "../lib/session";
@@ -46,6 +47,7 @@ export default function YourTurn(props: {
 
   const [stage, setStage] = useState<"rewrite" | "done">("rewrite");
   const [text, setText] = useState("");
+  const rewriteTone = useRef<string | null>(null); // the tone of the spoken rewrite (voice_tones id)
   const [attempts, setAttempts] = useState<Attempt[]>([]);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
@@ -82,7 +84,9 @@ export default function YourTurn(props: {
         traps_selected: [],
         suggestions_shown: shown.current,
         suggestions_accepted: accepted.current,
+        voice_tone: rewriteTone.current,
       });
+      rewriteTone.current = null;
       shown.current = 0;
       accepted.current = [];
       setSuggestion(null);
@@ -186,7 +190,12 @@ export default function YourTurn(props: {
           <blockquote className="quoted-thought">“{highlight(thought, hints, trapFocus)}”</blockquote>
 
           <div className="field">
-            <p className="field-label">Your rewrite</p>
+            <div className="label-row">
+              <p className="field-label">Your rewrite</p>
+              <MicButton participantId={participantId} field="rewrite" disabled={busy || triesLeft <= 0} entryId={entryId}
+                onTone={(id) => (rewriteTone.current = id)}
+                onText={(t) => onType(text.trim() ? `${text.trim()} ${t}` : t)} />
+            </div>
             <p className="field-hint">Make it fairer and more realistic: something you could actually believe.</p>
             <GhostTextarea
               label="Your rewritten thought"

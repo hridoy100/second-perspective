@@ -83,6 +83,24 @@ point, coping, where they are now, or advice) and the emotional tone of every tr
 as a line above the progress bar, with "You are here" at the speaker's lowest moment. Stages shorter than 6 s are
 merged into their neighbour.
 
+## Longer clips (storyline length)
+A storyline aims at about 3 minutes, roughly 55 s from each of three clips, and a moment can't be longer than its clip.
+`SHORTLIST_LLM=openai python3 scripts/widen.py` drafts longer bounds for verified clips under 75 s (`--under 90` for
+another length, `--redo ID` to draft a clip again).
+
+The AI reads 90 s of transcript on each side of the clip and keeps the story whole:
+- it starts where the speaker begins the story, and ends where they finish it, timed by the exact words;
+- it stops before ads, an interviewer's next question, a new topic, another clip from the same video, or graphic detail;
+- it leaves alone clips where nothing around them adds to the story, and changes of under 10 s.
+
+Drafts change nothing in `segments.json`. They go to `data/shortlist/longer_clips.md`, with a link that opens at the
+drafted start, what the extra time adds, and any sensitive words. To use a draft:
+1. Watch the new range.
+2. Run `python3 scripts/widen.py apply CLIP_ID ...`. This sets the new bounds (the id stays the same), refreshes the
+   transcript fields and summary, notes the change in `review_note` and removes the arc.
+3. Relabel the arcs (`arcs.py`).
+4. Run the seed.
+
 ## Narrative analysis (researchers)
 Open `#/analysis` on the study site (also linked from the researcher settings on the start page and the Researcher
 panel) and enter the `ADMIN_TOKEN`. The `analysis` edge function codes every original thought and final rewrite for

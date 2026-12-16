@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import ReframeCard from "../components/ReframeCard";
 import StoryShift from "../components/StoryShift";
+import { SHOW_STORY_SHIFT } from "../lib/features";
 import StoryCard from "../components/StoryCard";
 import Storyline from "../components/Storyline";
 import OtherVideos from "../components/OtherVideos";
@@ -143,7 +144,7 @@ export default function Result() {
             />
           </div>
 
-          {result.analysis?.story && (
+          {SHOW_STORY_SHIFT && result.analysis?.story && (
             <StoryShift story={result.analysis.story} thought={thought} showNext={nextShown || !result.analysis.parts} />
           )}
 

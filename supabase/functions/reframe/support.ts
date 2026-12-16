@@ -12,11 +12,16 @@ import type { selectModels } from "../_shared/llm.ts";
 import {
   anonymizeMessages,
   clarifyMessages,
+  FIELDS,
   followUpMessages,
+  fieldQuestion,
+  chatContext,
   parseSupport,
+  shownStories,
   type FollowUpKind,
   type Turn,
 } from "../_shared/support.ts";
+import { toneHint } from "../_shared/tone.ts";
 
 type ChatJSON = NonNullable<ReturnType<typeof selectModels>>["chatJSON"];
 
@@ -28,7 +33,11 @@ export async function clarify(chatJSON: ChatJSON, body: Record<string, unknown>)
   const situation = clean(body.situation, 2000);
   const thought = clean(body.thought, 1000);
   if (!situation || !thought || isCrisis(situation, thought)) return json({ questions: [] });
-  const imagined = typeof body.scenario === "string" && body.scenario !== "own";
+  const scenario = typeof body.scenario === "string" ? body.scenario : null;
+  const imagined = !!scenario && scenario !== "own";
+  // Work stories (internships, jobs) are matched by field, so that question comes first when they haven't named one.
+  const fq = fieldQuestion(scenario, `${situation} ${thought}`);
+  const fieldQ = fq ? [{ question: fq, options: FIELDS.map((f) => f.label) }] : [];
   try {
     const r = await chatJSON<{ questions?: unknown }>(
       clarifyMessages(situation, thought, clean(body.emotion, 120) || null, imagined),
@@ -43,11 +52,12 @@ export async function clarify(chatJSON: ChatJSON, body: Record<string, unknown>)
         return { question: clean(o.question, 120), options: [...new Set(options)].slice(0, 4) };
       })
       .filter((q) => q.question && q.options.length >= 2 && !isCrisis(q.question, ...q.options))
-      .slice(0, 2);
-    return json({ questions });
+      .filter((q) => !fieldQ.length || !/\b(field|industry|kind of (internship|work|job)|type of (internship|work|job)|line of work)\b/i.test(q.question))
+      .slice(0, 2 - fieldQ.length);
+    return json({ questions: [...fieldQ, ...questions] });
   } catch (e) {
     console.warn("clarify failed:", e instanceof Error ? e.message : e);
-    return json({ questions: [] }); // optional: the page goes straight to the response
+    return json({ questions: fieldQ }); // optional: the page goes straight to the response
   }
 }
 
@@ -66,14 +76,11 @@ export async function followUp(
   if (!participant_id || !entry_id) return json({ error: "Missing entry." }, 400);
   if (!message) return json({ error: "Please write a message first." }, 400);
 
-  const { data: entry } = await supabase
-    .from("entries")
-    .select("situation, thought, reframe, participant_id")
-    .eq("id", entry_id)
-    .maybeSingle();
+  const [{ data: entry }, { count }] = await Promise.all([
+    supabase.from("entries").select("situation, thought, reframe, participant_id, condition, segments_shown, scenario, support").eq("id", entry_id).maybeSingle(),
+    supabase.from("followups").select("id", { count: "exact", head: true }).eq("entry_id", entry_id),
+  ]);
   if (!entry || entry.participant_id !== participant_id || !entry.reframe) return json({ error: "Entry not found." }, 404);
-
-  const { count } = await supabase.from("followups").select("id", { count: "exact", head: true }).eq("entry_id", entry_id);
   if ((count ?? 0) >= MAX_FOLLOW_UPS) {
     return json({ error: "You've reached the follow-up limit for this thought. You can continue with the next step below." }, 429);
   }
@@ -96,7 +103,12 @@ export async function followUp(
   try {
     const models = new Set<string>();
     const r = await chatJSON<{ reply?: string }>(
-      followUpMessages({ situation: entry.situation, thought: entry.thought, reframe: entry.reframe, history, message, kind, support }),
+      followUpMessages({
+        situation: entry.situation + chatContext(entry.scenario, entry.situation, entry.thought, entry.support) +
+          await toneHint(supabase, participant_id, [...(((entry.support as Record<string, unknown> | null)?.voice_tones as string[]) ?? []), body.voice_tone]).catch(() => ""),
+        thought: entry.thought, reframe: entry.reframe, history, message, kind, support,
+        stories: await shownStories(supabase, entry.condition, entry.segments_shown).catch(() => []),
+      }),
       { temperature: 0.5, maxTokens: 700, onModel: (m) => models.add(m) },
     );
     const reply = String(r?.reply ?? "").trim().slice(0, 2000);

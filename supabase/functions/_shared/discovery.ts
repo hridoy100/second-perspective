@@ -84,6 +84,33 @@ export const CARDS: Record<string, { label: string; about: string; queries: stri
       "everyone in my cohort passed except me"
     ]
   },
+  "govt_vs_corporate": {
+    "label": "Government or corporate job",
+    "about": "choosing between a secure government job and a private or corporate career, often against family expectations",
+    "queries": [
+      "I left my government job for the private sector and here is what happened",
+      "my family wanted me to take a government job but I chose a corporate career",
+      "I was scared to choose between a stable job and the career I wanted"
+    ]
+  },
+  "industry_academia": {
+    "label": "Industry or academia",
+    "about": "choosing between an industry job and an academic or research path such as a PhD",
+    "queries": [
+      "why I left my PhD for an industry job",
+      "I couldn't decide between a PhD and a job offer",
+      "I chose academia over industry and how I feel about it now"
+    ]
+  },
+  "bcs_higher": {
+    "label": "BCS or higher studies",
+    "about": "choosing between preparing for the BCS (Bangladesh Civil Service) or another civil service exam and going abroad for higher studies",
+    "queries": [
+      "BCS or higher study abroad, how I decided",
+      "I gave up BCS preparation to study abroad",
+      "my BCS journey and the pressure to choose a government career"
+    ]
+  },
   "friend": {
     "label": "Friend didn't reply",
     "about": "feeling ignored or left out by friends, or lonely",
@@ -249,7 +276,7 @@ const CHAPTER_NEED: Record<string, string> = {
 };
 
 /** Messages asking the AI for YouTube searches that may find first-person stories for a gap. No participant text. */
-export function queryMessages(gap: { scenario: string | null; concern: string | null; themes: string[]; chapters: string[] }) {
+export function queryMessages(gap: { scenario: string | null; concern: string | null; themes: string[]; chapters: string[]; field?: string | null }) {
   const card = gap.scenario ? CARDS[gap.scenario] : undefined;
   return [
     {
@@ -260,6 +287,7 @@ story, in first person: "I got rejected from every internship", "my story of fai
 laid off". Never write "how to", "tips" or "ways to": those find advice videos, and the study needs one person telling
 what happened to them, how it felt and how they got through it. Make the 3 searches differ from each other. Avoid news,
 celebrity gossip and anything about self-harm.
+If a field is given, put it in every search ("I got rejected from every software engineering internship").
 Return only JSON {"queries": ["...", "...", "..."]}.`,
     },
     {
@@ -267,6 +295,7 @@ Return only JSON {"queries": ["...", "...", "..."]}.`,
       content: JSON.stringify({
         situation: card ? card.about : "a personal setback",
         example_searches: card?.queries ?? [],
+        field: gap.field ?? null,
         concern: gap.concern,
         themes: gap.themes,
         moments_needed: gap.chapters.map((c) => CHAPTER_NEED[c] ?? c),

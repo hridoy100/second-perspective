@@ -60,6 +60,15 @@ export const SCENARIOS: Scenario[] = [
     exampleThought: "I'm terrible at my job and I'm going to get fired.",
   },
   {
+    id: "govt_vs_corporate",
+    label: "Government or corporate job",
+    category: "Work & Career",
+    teaser: "Your family wants a secure government job; you're drawn to a corporate offer.",
+    vignette:
+      "You have an offer from a private company that excites you: good pay, fast-paced work and room to grow. Your family keeps saying a government job is the safer choice, stable for life, respected and with a pension, and relatives call to say the same. You have a week to answer, and every time you imagine accepting the corporate offer, you picture it going wrong.",
+    exampleThought: "If I pick the wrong one, I'll ruin my future and let everyone down.",
+  },
+  {
     id: "pitch",
     label: "Idea turned down",
     category: "Work & Career",
@@ -148,6 +157,24 @@ export const SCENARIOS: Scenario[] = [
     vignette:
       "Your graduate program requires a qualifying exam in the first year. You studied for weeks, but today the committee tells you that you didn't pass and will need to retake it next term. Most of your cohort passed.",
     exampleThought: "Everyone will know I failed. I don't belong in this program.",
+  },
+  {
+    id: "industry_academia",
+    label: "Industry or academia",
+    category: "Higher Studies",
+    teaser: "A PhD or an industry job, and you can't decide.",
+    vignette:
+      "You're finishing your degree with two paths open: an industry job with a good salary, or a PhD with a professor who wants you in their lab. Friends who went into industry seem settled and well paid, while your professor says leaving research now would waste your potential. The job offer needs an answer in two weeks, and you still can't decide.",
+    exampleThought: "Whichever I choose, I'll regret it. Everyone else knows what they're doing.",
+  },
+  {
+    id: "bcs_higher",
+    label: "BCS or higher studies",
+    category: "Higher Studies",
+    teaser: "Prepare for the BCS exam, or apply abroad for a master's?",
+    vignette:
+      "Many of your friends are spending the next year preparing for the BCS (Bangladesh Civil Service) exam, and your parents would be proud to see you in a cadre job. You've also been thinking about a master's abroad, which means months of IELTS or GRE preparation and applications with no promise of funding. You can't realistically do both well this year, and everyone has an opinion.",
+    exampleThought: "If I choose wrong, I'll have wasted years and fallen behind everyone.",
   },
   {
     id: "friend",

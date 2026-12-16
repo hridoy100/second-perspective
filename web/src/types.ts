@@ -44,7 +44,17 @@ export type ReframeParts = { acknowledge: string; perspective: string; next_step
 
 export type FollowUpKind = "message" | "restyle" | "not_fit" | "next_step";
 /** `voice`: spoken in the "Talk it through" conversation rather than typed. */
-export type FollowUpTurn = { role: "user" | "assistant"; content: string; kind?: FollowUpKind; crisis?: boolean; voice?: boolean };
+export type FollowUpTurn = {
+  role: "user" | "assistant";
+  content: string;
+  kind?: FollowUpKind;
+  crisis?: boolean;
+  voice?: boolean;
+  /** A spoken turn's id on the page, to attach its tone once labelled. */
+  key?: string;
+  /** How the voice came across (voice_tones), for a spoken turn in the voice chat. */
+  tone?: { id: string | null; label: string | null; confidence: string | null; note: string | null };
+};
 
 /** A short-lived key for one live voice conversation (OpenAI Realtime), and its row in voice_sessions. */
 export type VoiceSession = { voice_id: string; token: string; expires_at: number; model: string };

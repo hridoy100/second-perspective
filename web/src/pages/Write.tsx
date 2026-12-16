@@ -3,7 +3,9 @@ import RatingScale from "../components/RatingScale";
 import LoadingTips from "../components/LoadingTips";
 import WritingAssist, { newWritingTrack } from "../components/WritingAssist";
 import SupportPicker from "../components/SupportPicker";
+import { SHOW_SUPPORT_PICKER } from "../lib/features";
 import ClarifyPanel from "../components/ClarifyPanel";
+import { loadYouTubeApi } from "../components/ClipPlayer";
 import { DataNote } from "../components/DataHandling";
 import MicButton from "../components/MicButton";
 import { Navigate, useNavigate } from "react-router-dom";
@@ -124,7 +126,8 @@ function WriteThought({ scenario, onBack }: { scenario: string; onBack: () => vo
   const [beliefBefore, setBeliefBefore] = useState<number>();
   // DR2: how the participant wants the tool to respond (starts from their last choice), and the optional quick
   // questions. `questions` is null until asked for the current text; [] means none were needed.
-  const [support, setSupport] = useState<Support>(p.support ?? DEFAULT_SUPPORT);
+  // With the picker hidden, every round starts from the default instead of an earlier round's follow-up choice.
+  const [support, setSupport] = useState<Support>(SHOW_SUPPORT_PICKER ? p.support ?? DEFAULT_SUPPORT : DEFAULT_SUPPORT);
   const [questions, setQuestions] = useState<ClarifyQuestion[] | null>(null);
   useEffect(() => {
     setQuestions(null);
@@ -132,6 +135,8 @@ function WriteThought({ scenario, onBack }: { scenario: string; onBack: () => vo
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   const writing = useRef(newWritingTrack());
+  // Tones of the situation and thought, if spoken with Speak (latest recording of each).
+  const voiceTones = useRef<Record<string, string>>({});
   const [severityView, setSeverityView] = useState(showSeverity);
   // The writing-suggestion group can be changed in Settings mid-session.
   const [help, setHelp] = useState(p.writingHelp ?? "off");
@@ -202,6 +207,8 @@ function WriteThought({ scenario, onBack }: { scenario: string; onBack: () => vo
   async function getResponse(clarifications: Clarification[]) {
     setBusy(true);
     setErr("");
+    // With videos, load YouTube's player script while the response is written, so the clips start sooner.
+    if (cond === "video") void loadYouTubeApi();
     setSupportPreference(support);
 
     const pendingCustom = customEmotion.trim().toLowerCase();
@@ -240,6 +247,7 @@ function WriteThought({ scenario, onBack }: { scenario: string; onBack: () => vo
         },
         support,
         clarifications,
+        voice_tones: Object.values(voiceTones.current),
       });
       if (preset) markScenarioUsed(scenario);
       const before = {
@@ -297,6 +305,7 @@ function WriteThought({ scenario, onBack }: { scenario: string; onBack: () => vo
               <div className="label-row">
                 <label htmlFor="situation-input">The situation</label>
                 <MicButton participantId={p.id} field="situation" disabled={busy}
+                  onTone={(id) => id && (voiceTones.current.situation = id)}
                   onText={(t) => setSituation((cur) => (cur.trim() ? `${cur.trim()} ${t}` : t))} />
               </div>
               <textarea
@@ -321,6 +330,7 @@ function WriteThought({ scenario, onBack }: { scenario: string; onBack: () => vo
               {imagined ? "If this happened to you, what thought would go through your mind?" : "What thought went through your mind?"}
             </label>
             <MicButton participantId={p.id} field="thought" disabled={busy}
+              onTone={(id) => id && (voiceTones.current.thought = id)}
               onText={(t) => setThought((cur) => (cur.trim() ? `${cur.trim()} ${t}` : t))} />
           </div>
           <span className="muted small hint-line" id="thought-hint">
@@ -434,7 +444,7 @@ function WriteThought({ scenario, onBack }: { scenario: string; onBack: () => vo
           </div>
         )}
 
-        <SupportPicker value={support} onChange={setSupport} imagined={imagined} />
+        {SHOW_SUPPORT_PICKER && <SupportPicker value={support} onChange={setSupport} imagined={imagined} />}
 
         {questions && questions.length > 0 && (
           <ClarifyPanel

@@ -39,6 +39,8 @@ export default function Storyline(props: { moments: StoryMoment[]; participantId
   const bar = useRef<HTMLDivElement>(null);
   const player = useRef<Player | null>(null);
   const ready = useRef(false);
+  const openRef = useRef(false);
+  openRef.current = open;
   const loaded = useRef(""); // video id in the player
   const wanted = useRef(0); // absolute time playback should be at
   const idxRef = useRef(0);
@@ -80,9 +82,9 @@ export default function Storyline(props: { moments: StoryMoment[]; participantId
   const goRef = useRef(go);
   goRef.current = go;
 
-  // One player for the whole storyline, created when it is first played.
+  // One player for the whole storyline, created as soon as the storyline is on screen and left paused behind the
+  // thumbnail, so pressing play starts the video at once instead of first loading YouTube's player.
   useEffect(() => {
-    if (!open) return;
     let cancelled = false;
     let timer = 0;
     const first = listRef.current[idxRef.current];
@@ -94,12 +96,12 @@ export default function Storyline(props: { moments: StoryMoment[]; participantId
       player.current = new YT.Player(host.current, {
         host: "https://www.youtube-nocookie.com",
         videoId: first.video_id,
-        playerVars: { start: Math.floor(first.start_seconds), controls: 0, disablekb: 1, rel: 0, modestbranding: 1, playsinline: 1, iv_load_policy: 3, fs: 0, autoplay: 1 },
+        playerVars: { start: Math.floor(first.start_seconds), controls: 0, disablekb: 1, rel: 0, modestbranding: 1, playsinline: 1, iv_load_policy: 3, fs: 0, autoplay: 0 },
         events: {
           onReady: () => {
             ready.current = true;
-            player.current?.seekTo(wanted.current, true);
-            player.current?.playVideo();
+            // Pressed play before the player was ready: start now.
+            if (openRef.current) goRef.current(idxRef.current, wanted.current - (listRef.current[idxRef.current]?.start_seconds ?? 0));
           },
           onStateChange: (e: { data: number }) => setPlaying(e.data === 1),
         },
@@ -108,7 +110,7 @@ export default function Storyline(props: { moments: StoryMoment[]; participantId
         const p = player.current;
         const i = idxRef.current;
         const m = listRef.current[i];
-        if (!p || !ready.current || !m || endedRef.current || dragging.current) return;
+        if (!p || !ready.current || !openRef.current || !m || endedRef.current || dragging.current) return;
         const id = p.getVideoData?.().video_id;
         if (id && id !== m.video_id) return; // the next clip is still loading
         const t = p.getCurrentTime();
@@ -145,7 +147,7 @@ export default function Storyline(props: { moments: StoryMoment[]; participantId
       ready.current = false;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open]);
+  }, []);
 
   // A moment was reported: stop, and start again from the first remaining moment when played.
   useEffect(() => {
@@ -160,13 +162,15 @@ export default function Storyline(props: { moments: StoryMoment[]; participantId
 
   function start(i = 0) {
     if (!open) {
-      idxRef.current = i;
-      setIdx(i);
+      openRef.current = true;
       setOpen(true);
       log("storyline_play", { index: i });
-    } else {
-      go(i);
     }
+    idxRef.current = i;
+    setIdx(i);
+    wanted.current = list[i]?.start_seconds ?? 0;
+    // Inside the click, so the browser lets it play; if the player is still loading, onReady starts it.
+    if (ready.current) go(i);
     if (context) setContext(null);
   }
 
@@ -231,10 +235,25 @@ export default function Storyline(props: { moments: StoryMoment[]; participantId
       )}
       <div className="storyline-grid">
         <div className="card storyline-main">
-          {open ? (
-            <div className="clip-player" ref={wrap}>
+          <div className={open ? "clip-player" : "clip-player sl-waiting"} ref={wrap}>
               <div className="video">
                 <div ref={host} />
+                {!open && (
+                  <button
+                    type="button"
+                    className="video-preview sl-poster"
+                    onClick={() => start(0)}
+                    style={{
+                      backgroundImage: `linear-gradient(rgba(12, 20, 38, 0.55), rgba(12, 20, 38, 0.7)), url(https://i.ytimg.com/vi/${encodeURIComponent(list[0].video_id)}/hqdefault.jpg)`,
+                    }}
+                  >
+                    <span className="play-circle" aria-hidden="true">▶</span>
+                    <span><strong>Watch the storyline</strong></span>
+                    <span className="video-preview-time">
+                      {list.length} moments · {speakers} {speakers === 1 ? "speaker" : "speakers"} · {fmt(total)}
+                    </span>
+                  </button>
+                )}
                 {switching && cur && (
                   <div className="sl-switch" role="status">
                     <span className="sl-switch-chapter" style={{ color: CHAPTER_INFO[cur.chapter].color }}>
@@ -245,7 +264,7 @@ export default function Storyline(props: { moments: StoryMoment[]; participantId
                   </div>
                 )}
               </div>
-              <div className="yt-controls">
+              {open && <div className="yt-controls">
                 <div
                   ref={bar}
                   className={`yt-bar${hoverAt !== null ? " hovering" : ""}`}
@@ -320,24 +339,8 @@ export default function Storyline(props: { moments: StoryMoment[]; participantId
                   <span className="yt-spacer" />
                   <button type="button" className="clip-btn" onClick={fullscreen} aria-label="Full screen">⛶</button>
                 </div>
-              </div>
-            </div>
-          ) : (
-            <button
-              type="button"
-              className="video-preview"
-              onClick={() => start(0)}
-              style={{
-                backgroundImage: `linear-gradient(rgba(12, 20, 38, 0.55), rgba(12, 20, 38, 0.7)), url(https://i.ytimg.com/vi/${encodeURIComponent(list[0].video_id)}/hqdefault.jpg)`,
-              }}
-            >
-              <span className="play-circle" aria-hidden="true">▶</span>
-              <span><strong>Watch the storyline</strong></span>
-              <span className="video-preview-time">
-                {list.length} moments · {speakers} {speakers === 1 ? "speaker" : "speakers"} · {fmt(total)}
-              </span>
-            </button>
-          )}
+              </div>}
+          </div>
           <p className="muted small sl-note">
             These moments come from {speakers === 1 ? "one video" : `${speakers} different videos`}, chosen for what you wrote and for the
             response above. Each one is a short part of a longer story: use “Watch the whole clip” to see it in context.

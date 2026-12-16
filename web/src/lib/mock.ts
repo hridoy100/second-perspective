@@ -111,6 +111,9 @@ export async function mockRewrite(): Promise<RewriteResult> {
 export async function mockClarify(args: { scenario: string }): Promise<ClarifyQuestion[]> {
   await new Promise((r) => setTimeout(r, 500));
   return [
+    ...(args.scenario === "internship" || args.scenario === "layoff"
+      ? [{ question: args.scenario === "internship" ? "What field was the internship in?" : "What field is your work in?", options: ["Tech / software", "Finance / business", "Engineering", "Science / healthcare", "Creative / media", "Retail / service"] }]
+      : []),
     { question: "What worries you most about this?", options: ["What others will think", "My future plans", "Whether I'm good enough", "Wasted effort"] },
     ...(args.scenario === "own" ? [{ question: "Has something like this happened before?", options: ["First time", "A few times", "Often"] }] : []),
   ];

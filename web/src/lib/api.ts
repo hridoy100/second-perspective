@@ -73,6 +73,8 @@ export async function requestReframe(args: {
   writing?: WritingLog;
   support?: Support;
   clarifications?: Clarification[];
+  /** Tones of the situation and thought, if they were spoken with Speak (voice_tones ids). */
+  voice_tones?: string[];
 }): Promise<ReframeResult> {
   if (!isConfigured || !supabase) return mockReframe(args);
   return invoke<ReframeResult>("reframe", args);
@@ -104,6 +106,8 @@ export async function requestFollowUp(args: {
   kind: FollowUpKind;
   support: Support;
   history: FollowUpTurn[];
+  /** The tone of this message, if it was spoken with Speak. */
+  voice_tone?: string | null;
 }): Promise<{ reply?: string; crisis?: boolean }> {
   if (!isConfigured || !supabase || !args.entry_id) return mockFollowUp(args);
   const history = args.history.filter((t) => !t.crisis).map(({ role, content }) => ({ role, content }));
@@ -168,6 +172,8 @@ export async function requestRewriteFeedback(args: {
   traps_selected: string[];
   suggestions_shown?: number;
   suggestions_accepted?: AcceptedSuggestion[];
+  /** The tone of the rewrite, if it was spoken with Speak. */
+  voice_tone?: string | null;
 }): Promise<RewriteResult> {
   if (!isConfigured || !supabase || !args.entry_id) return mockRewrite();
   return invoke<RewriteResult>("rewrite", args);
@@ -327,4 +333,42 @@ export async function discoverCall<T>(adminToken: string, body: Record<string, u
     throw new Error(msg);
   }
   return data as T;
+}
+
+/** One of the AI's typed replies as speech (an object URL for an <audio> element), or null to use the browser's voice. */
+export async function speakReply(participant_id: string, entry_id: string | null, text: string): Promise<string | null> {
+  if (!isConfigured || !supabase || !entry_id) return null;
+  const r = await invoke<{ audio?: string; mime?: string }>("reframe", { action: "speak", participant_id, entry_id, text });
+  if (!r.audio) return null;
+  const bytes = Uint8Array.from(atob(r.audio), (c) => c.charCodeAt(0));
+  return URL.createObjectURL(new Blob([bytes], { type: r.mime ?? "audio/mpeg" }));
+}
+
+export type ToneSource = "situation" | "thought" | "rewrite" | "follow_up" | "voice_chat";
+export type ToneResult = { id: string | null; label: string | null; confidence: string | null; note: string | null };
+export const TONE_LABELS = ["calm", "hopeful", "neutral", "tense", "worried", "sad", "tired", "frustrated"];
+
+/** Save a spoken input's voice features and, with a recording, get an AI label of how the voice came across. */
+export async function analyzeTone(args: {
+  participant_id: string;
+  source: ToneSource;
+  entry_id?: string | null;
+  voice_id?: string | null;
+  features: unknown;
+  audio?: Blob | null;
+}): Promise<ToneResult> {
+  if (!isConfigured || !supabase) {
+    await new Promise((r) => setTimeout(r, 400));
+    return args.audio
+      ? { id: "mock-tone", label: "tense", confidence: "low", note: "[Mock] spoke quickly, with few pauses" }
+      : { id: null, label: null, confidence: null, note: null };
+  }
+  const { audio, ...rest } = args;
+  return invoke<ToneResult>("reframe", { action: "tone", ...rest, audio: audio ? await blobToBase64(audio) : undefined });
+}
+
+/** The participant confirms the tone label, or corrects it to one of TONE_LABELS. */
+export async function sendToneFeedback(participant_id: string, id: string, right: boolean, label?: string) {
+  if (!isConfigured || !supabase || id === "mock-tone") return;
+  await invoke("reframe", { action: "tone_feedback", participant_id, id, right, label }).catch(() => undefined);
 }

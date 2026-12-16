@@ -31,13 +31,21 @@ export function DataHandling() {
           box for you to edit. In a live conversation (Talk it through out loud), your voice goes straight from your browser to
           OpenAI, which replies out loud. Voice always uses OpenAI, whichever model the researcher selected. We save the
           transcript of the conversation for the study. We don't save any audio.
+          <br />
+          Whenever you speak, your browser also measures how you spoke: loudness, pitch, pace and pauses (numbers only).
+          For a Speak recording, and for each thing you say in a live conversation (a short clip held only in your browser
+          until then), OpenAI also gives a one-word impression of your tone of voice, such as calm or tense, which you see
+          and can correct. These impressions are uncertain and are never a diagnosis. We save them for the study,
+          and the AI uses them only to choose how gently to respond. Typing instead of speaking avoids all of this.
         </dd>
         <dt>Video clips</dt>
         <dd>
-          Clips play from YouTube in privacy-enhanced mode. YouTube receives the usual playback information when you play
-          one. Nothing you write is sent to YouTube. If no clip fits your situation, the site may search YouTube for more
-          stories about the situation card you picked; that search never includes your words, and new clips are watched
-          by a researcher before anyone sees them.
+          Clips play from YouTube in privacy-enhanced mode. In the version with videos, the player loads while your
+          response is prepared, so it starts quickly; YouTube then receives the usual information a video page gets (such
+          as your IP address), and playback information when you play a clip. Nothing you write is sent to YouTube. If no
+          clip fits your situation, the site may search YouTube for more stories about the situation card you picked (and,
+          for internships and jobs, the field you chose from the list); that search never includes your words, and new clips are
+          watched by a researcher before anyone sees them.
         </dd>
         <dt>Your choices</dt>
         <dd>

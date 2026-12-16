@@ -158,8 +158,22 @@ Milestone 3 additions (both versions; they follow the design requirements in the
   from different videos, played back to back: *Someone who felt the same* (a setback or low point matched to the
   participant's words), *What changed their view* (a turning point matched to the reframe's perspective) and *What
   helped* (coping or "where they are now", matched to the next step). Each clip's story arc (`scripts/arcs.py`) says
-  which stage each transcript window is in; the AI picks one moment per chapter or none
-  (`supabase/functions/reframe/storyline.ts`). Every speaker change is marked, and each moment can be watched as the
+  which stage each transcript window is in (`supabase/functions/reframe/storyline.ts`).
+  The choice is partly random, so the same situation doesn't always show the same speakers:
+  - five candidates per chapter are drawn from its ten best-ranked clips, weighted by score;
+  - the AI judges each one's fit;
+  - one fitting moment per chapter is drawn with probability proportional to exp(score / 0.15). A clip 0.1 behind
+    the best is drawn about half as often.
+  `retrieval.storyline.draws` logs each chapter's options, their probabilities and the draw's entropy in bits.
+  A second AI pass then times each moment:
+  - it may start up to 20 s earlier, at the speaker's setup;
+  - it ends where the speaker finishes the point, aiming at an even share of 3 minutes (about 55 s each for three
+    moments);
+  - each moment runs 20–100 s and stays inside its verified clip, except up to 15 s past the end to finish a sentence;
+  - all moments together stay under 3 minutes.
+  Clips keep a minute of transcript past their end for this (`shortlist.py lines`), so no moment stops mid-sentence.
+  Short clips give short moments, so clips of 90 s or more get closest to 3 minutes.
+  Every speaker change is marked, and each moment can be watched as the
   whole clip it came from. With fewer than two fitting moments the page falls back to the clip cards.
   `entries.segments_shown` records the moments (with `chapter`) and `entries.retrieval.storyline` the candidates.
 - **Automatic video discovery** (`supabase/functions/discover`): when a storyline has a chapter with no fitting moment,
@@ -176,7 +190,7 @@ Milestone 3 additions (both versions; they follow the design requirements in the
   automatically reaches participants without a researcher's approval.
 - **Voice** (Milestone 2 future work): *Speak* buttons on the situation, thought and follow-up boxes turn speech into
   editable text (OpenAI `gpt-4o-mini-transcribe`). *Talk it through out loud* opens a live spoken conversation of up to
-  five minutes about the thought (OpenAI Realtime, `gpt-realtime-mini`, over WebRTC). The `reframe` function only issues
+  two minutes about the thought (OpenAI Realtime, `gpt-realtime-mini`, over WebRTC). The `reframe` function only issues
   a short-lived key; audio goes from the browser to OpenAI and is never stored. Both need `OPENAI_API_KEY`; override
   the models with `OPENAI_REALTIME_MODEL`, `OPENAI_TRANSCRIBE_MODEL` and `OPENAI_REALTIME_VOICE`.
 - **DR4** *Your data* in the header, the welcome page and the writing page explain what is sent where and what is
@@ -200,6 +214,7 @@ Data lives in Supabase → Table editor → export CSV:
 | `video_gaps` | storyline chapter with no fitting clip (situation card, concern, missing chapters) and the YouTube searches written for it |
 | `discovered_videos` / `video_candidates` | videos the discover function found, and the moments its AI proposed with their review status |
 | `voice_sessions` | each live voice conversation ("Talk it through out loud"): style, length and the transcript of every finished turn (no audio) |
+| `voice_tones` | tone of voice for every spoken input: loudness, pitch, pace and pauses measured in the browser, plus an AI label (calm, tense…) for Speak recordings and each voice-chat turn (shown on the page) with the participant's confirmation or correction; no audio. Passed to the AI as a soft hint |
 | `feedback` | ratings after a result, incl. belief/emotion *after* and belief in their own rewrite (compare with `entries`) |
 | `events` | interaction (clip played / skipped / not relevant / I relate / reported, example picked) |
 | `study_responses` | end-of-session answers (`section` = `comparison`, `video_diary`, or `sharing`: whether the participant agreed to be quoted, with the anonymized text they approved) |

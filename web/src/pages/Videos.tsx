@@ -12,6 +12,10 @@ import ClipPlayer from "../components/ClipPlayer";
 // screens the moments, which wait here. Nothing reaches participants until it is approved here.
 
 const TOKEN_KEY = "bt.adminToken";
+// Same labels as FIELDS in supabase/functions/_shared/support.ts.
+// The work field, for internship and job situations (matches FIELDS in the functions).
+const WORK_FIELDS = ["Tech / software", "Finance / business", "Engineering", "Science / healthcare", "Creative / media", "Retail / service"];
+const HAS_FIELD = (s: string) => s === "internship" || s === "layoff";
 
 type Candidate = {
   id: string;
@@ -39,6 +43,7 @@ type Gap = {
   source: string;
   scenario: string | null;
   concern: string | null;
+  field?: string | null;
   chapters: string[];
   status: string;
   queries: string[];
@@ -133,6 +138,7 @@ export default function Videos() {
   const [loading, setLoading] = useState(false);
   const [scenario, setScenario] = useState(SCENARIOS[0].id);
   const [chapters, setChapters] = useState<StoryChapter[]>(["felt", "turn", "helped"]);
+  const [field, setField] = useState("");
 
   async function load(t: string) {
     setErr("");
@@ -163,7 +169,7 @@ export default function Videos() {
     setNotice("");
     setErr("");
     try {
-      const r = await discoverCall<{ searching: boolean; note: string | null }>(token, { action: "search", scenario, chapters });
+      const r = await discoverCall<{ searching: boolean; note: string | null }>(token, { action: "search", scenario, chapters, field: HAS_FIELD(scenario) && field ? field : undefined });
       setNotice(r.searching
         ? `Searching YouTube for “${cardLabel(scenario)}” in the background. Reload in a minute to see the new videos below.`
         : `Not searched: ${r.note}.`);
@@ -220,6 +226,15 @@ export default function Videos() {
               {SCENARIOS.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
             </select>
           </label>
+          {HAS_FIELD(scenario) && (
+            <label>
+              Field{" "}
+              <select value={field} onChange={(e) => setField(e.target.value)}>
+                <option value="">Any</option>
+                {WORK_FIELDS.map((f) => <option key={f} value={f}>{f}</option>)}
+              </select>
+            </label>
+          )}
           {(Object.keys(CHAPTER_INFO) as StoryChapter[]).map((c) => (
             <label key={c} className="vd-check">
               <input
@@ -283,7 +298,7 @@ export default function Videos() {
               <tr key={g.id}>
                 <td>{new Date(g.created_at).toLocaleString()}</td>
                 <td>{g.source}</td>
-                <td>{cardLabel(g.scenario)}{g.concern && g.concern !== "other" ? ` · ${g.concern}` : ""}</td>
+                <td>{cardLabel(g.scenario)}{g.field ? ` · ${g.field}` : ""}{g.concern && g.concern !== "other" ? ` · ${g.concern}` : ""}</td>
                 <td>{chapterNames(g.chapters)}</td>
                 <td>{g.status}{g.note ? <span className="muted small"> · {g.note}</span> : null}</td>
                 <td className="small">{g.queries.join(" · ")}</td>

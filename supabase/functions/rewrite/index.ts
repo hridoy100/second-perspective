@@ -13,6 +13,7 @@ import { selectModels } from "../_shared/llm.ts";
 import { hasSession } from "../_shared/access.ts";
 import { isCrisis } from "../_shared/safety.ts";
 import { rewriteFeedbackMessages, rewriteSuggestMessages, THINKING_TRAPS } from "../_shared/prompts.ts";
+import { toneHint } from "../_shared/tone.ts";
 
 const supabase = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 const MAX_ATTEMPTS = 5;
@@ -84,7 +85,8 @@ Deno.serve(async (req) => {
     let modelUsed = mainModel;
     const f = await chatJSON<Feedback>(
       rewriteFeedbackMessages({
-        situation: entry.situation,
+        // If they spoke the rewrite, how their voice came across (a soft hint).
+        situation: entry.situation + await toneHint(supabase, participant_id, body.voice_tone).catch(() => ""),
         thought: entry.thought,
         reframe: entry.reframe,
         trapsSelected: traps_selected,
