@@ -4,10 +4,36 @@
 
 Report title: **Beyond Text: Experience-Grounded Cognitive Reframing with Real-Life Video Narratives**
 
-A course research prototype (HCI, Milestone 2). Participants pick an everyday situation (or describe their own),
-then write the negative thought it brings up. The site returns an AI-generated reframe,
-and in the *video* condition also 1–2 timestamped real-life YouTube clips with an explanation of why each was chosen.
-Participants then spot the thinking traps and rewrite the thought in their own words, with AI feedback.
+A course research prototype (HCI, Milestone 3). Participants pick an everyday situation (or describe their own),
+then write the negative thought it brings up. The site returns an AI-generated reframe they can keep talking through,
+and in the *video* condition also a short storyline of moments from real people's YouTube videos, with why each was
+chosen and where the speaker's situation differs. Participants then spot the thinking traps and rewrite the thought in
+their own words, with AI feedback. Each participant tries both versions and compares them.
+
+## Study flow
+
+```mermaid
+flowchart LR
+    W["Welcome<br/>alias, consent, access code"] --> A
+    subgraph A["Version A, then Version B (order counterbalanced)"]
+        direction LR
+        S["Pick a situation<br/>and write the thought"] --> R["Reframe<br/>+ follow-ups"]
+        R --> V["Video storyline<br/>(video version only)"]
+        V --> T["Rewrite the thought<br/>+ AI feedback, ratings"]
+        R -.->|text version| T
+        T --> U["Quick feedback<br/>SUS + 2 short questions"]
+    end
+    A --> C["Compare<br/>preference, what helped most"] --> D["Done<br/>summary, sharing choice"]
+```
+
+| | |
+|---|---|
+| ![Welcome page](docs/screenshots/1-welcome.png) **1. Welcome.** Alias, consent and how data is handled. | ![Picking a situation](docs/screenshots/2-write.png) **2. Pick a situation**, then write the thought it brings up. |
+| ![The reframe](docs/screenshots/3-reframe.png) **3. The reframe**, in the response style they chose, with follow-ups by typing, dictating or (video version) a short voice chat. | ![The storyline](docs/screenshots/4-storyline.png) **4. The storyline** (video version): moments from different speakers, each with why it was chosen, where it differs, and “Show another video”. |
+| ![Follow-up conversation](docs/screenshots/5-follow-up.png) **5. Follow-ups and rewriting.** Quick replies, then the participant rewrites the thought with help on thinking traps. | ![Usability questions](docs/screenshots/6-usability.png) **6. Quick feedback** after each version: the System Usability Scale and two optional lines. |
+| ![Comparison questions](docs/screenshots/7-compare.png) **7. Compare** the two versions. | |
+
+Screenshots come from the local preview (mock data); `node scripts/screenshots.mjs` retakes them.
 
 ```
 GitHub Pages (static React site)
@@ -48,6 +74,8 @@ scripts/
   shortlist.py            transcript RAG for curation: search → fetch → index → mine → report → approve
   fetch_transcript.py     find and excerpt clips from YouTube transcripts
   seed.mjs                upload clips (default) or expert examples (--examples) + compute embeddings
+  screenshots.mjs         retake the README screenshots from the local preview (headless Chrome)
+docs/screenshots/         README screenshots
 study/
   interview_protocol.md   M2 formative interview guide
 .github/workflows/deploy.yml   builds web/ and publishes to GitHub Pages
@@ -238,3 +266,8 @@ Join on `participant_id` / `entry_id`.
   Human-Language Model Interaction," ACL 2023. Cite this when you use `data/reframing_examples.json`.
 - Thinking-trap explainer, before/after belief ratings, "I relate"/report controls, reflection tips, and the
   navy/teal look come from our earlier Cognitive-Reframing prototype.
+
+## License
+The code is released under the [MIT License](LICENSE). Third-party material keeps its own terms: the expert reframes in
+`data/reframing_examples.json` come from Sharma et al. (ACL 2023), and the video clips are YouTube links and timestamps
+whose videos belong to their creators; transcripts are not included in the repository.
