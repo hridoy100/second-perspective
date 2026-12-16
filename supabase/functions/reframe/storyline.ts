@@ -38,8 +38,8 @@ const CHAPTERS: { chapter: StoryChapter; stages: Stage[]; also?: Stage[] }[] = [
   { chapter: "turn", stages: ["turning_point"], also: ["coping"] },
   { chapter: "helped", stages: ["coping", "now"], also: ["advice"] },
 ];
-const PER_CHAPTER = 5; // candidates per chapter the AI judges
-const POOL = 10; // ...drawn at random, weighted by score, from this many best-ranked clips
+const PER_CHAPTER = 6; // candidates per chapter the AI judges (the ones not shown become "Show another video" alternates)
+const POOL = 12; // ...drawn at random, weighted by score, from this many best-ranked clips
 // How random the draws are: a softmax over 0-1 scores at this temperature. Lower is closer to always the best match;
 // at 0.15 a clip 0.1 behind the best is drawn about half as often.
 const DRAW_TEMPERATURE = 0.15;
@@ -309,7 +309,7 @@ export async function buildStoryline(args: {
   type Judged = { pick?: string | null; fit?: string; label?: string; why?: string; differs?: string };
   const out = await args.chatJSON<{ moments?: Judged[] }>(
     messages({ situation: args.situation, thought: args.thought, perspective: args.perspective, nextStep: args.nextStep, candidates }),
-    { temperature: 0, maxTokens: 2400, onModel: args.onModel },
+    { temperature: 0, maxTokens: 3200, onModel: args.onModel },
   );
   const judged = Array.isArray(out?.moments) ? out.moments : [];
   log.judged = judged.map((m) => ({ pick: m?.pick ?? null, fit: m?.fit ?? null }));
@@ -364,12 +364,20 @@ export async function buildStoryline(args: {
     moments.push(toMoment(chapter, c, label, why, m.differs));
     rest[chapter] = fitting.filter((f) => f.c !== c).map((f) => ({ ...f, w: weight(f) }));
   }
-  // Alternates: other videos only (a different speaker is what "Show another video" promises), drawn the same way.
+  // Alternates: always another video than the moment's own (a different speaker is what "Show another video"
+  // promises), drawn the same way. Videos not in the storyline come first; when a chapter has too few of those, a
+  // fitting moment from a video shown in another chapter fills in, so every chapter can change when the button is
+  // pressed. One per video per chapter.
   const used = new Set(moments.map((x) => x.video_id));
   const extras: StoryMoment[] = [];
   for (const mo of moments) {
-    const pool = (rest[mo.chapter] ?? []).filter((f) => !used.has(f.c.clip.video_id));
-    const picked = drawSome(pool, (f) => f.w, ALTERNATES).filter((f, i, all) => all.findIndex((x) => x.c.clip.video_id === f.c.clip.video_id) === i);
+    const others = (rest[mo.chapter] ?? []).filter((f) => f.c.clip.video_id !== mo.video_id);
+    const onePerVideo = <T extends { c: Candidate }>(xs: T[]) => xs.filter((f, i, all) => all.findIndex((x) => x.c.clip.video_id === f.c.clip.video_id) === i);
+    const fresh = onePerVideo(drawSome(others.filter((f) => !used.has(f.c.clip.video_id)), (f) => f.w, ALTERNATES));
+    const borrowed = fresh.length < ALTERNATES
+      ? onePerVideo(drawSome(others.filter((f) => used.has(f.c.clip.video_id)), (f) => f.w, ALTERNATES - fresh.length))
+      : [];
+    const picked = onePerVideo([...fresh, ...borrowed]);
     mo.alternates = picked.map((f) => toMoment(mo.chapter, f.c, f.label, f.why, f.m.differs));
     extras.push(...mo.alternates);
   }

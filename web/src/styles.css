@@ -1816,3 +1816,4 @@ table.sus tbody tr.done th[scope="row"] { color: var(--muted); }
 .bridge-changed { margin-top: 8px !important; }
 .bridge-changed .link, .bridge-jump { padding: 0; }
 .fu-pill.fu-pill-videos { border-color: var(--teal); color: var(--teal); }
+.swap-note { margin: -8px 0 12px; }

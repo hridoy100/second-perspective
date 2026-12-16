@@ -5,6 +5,11 @@ const MOCK_STORYLINE: StoryMoment[] = [{"chapter": "felt", "segment_id": "yt_Cn3
 // One alternate for the first moment, so "Show another video" can be tried in the preview.
 MOCK_STORYLINE[0].alternates = [{"chapter": "felt", "segment_id": "yt_Ykay4eNuI9w_52", "video_id": "Ykay4eNuI9w", "channel": "Robin Waldun", "title": "So... I Just Got Rejected From My PhD", "speaker_context": "Person recounting their experience applying for a PhD program", "challenge": "They were rejected from a PhD candidacy at the University of Melbourne despite strong grades and recommendations.", "how_they_coped": "After initial disappointment, they felt a weight lifted and became excited about continuing their existing work on YouTube and other pursuits.", "content_warnings": [], "start_seconds": 52, "end_seconds": 97, "clip_start": 52, "clip_end": 167, "stage": "setback", "arc": {"stages": [{"stage": "setback", "start": 52}, {"stage": "low_point", "start": 105}, {"stage": "coping", "start": 137}, {"stage": "now", "start": 154}], "tone": [[52, 0], [55, 0], [58, 0], [60, 0], [63, 0], [66, 0], [68, -1], [71, 0], [74, 1], [77, 1], [80, 1], [83, 1], [85, 1], [88, 1], [90, 1], [92, 1], [94, 1], [96, 1], [98, -1], [101, 0], [105, -1], [106, -1], [110, 0], [112, 0], [116, 0], [118, 0], [120, 0], [123, 0], [125, 0], [127, -1], [129, -2], [131, -2], [133, -2], [135, -1], [137, 0], [141, -1], [144, -1], [146, 1], [148, 2], [151, 2], [154, 1], [156, 1], [158, 1], [161, 1], [164, 1], [165, 1]]}, "label": "Rejected despite strong grades", "why": "This speaker also expected a yes and took the rejection as a verdict on their ability.", "differs": "It was a PhD application, not a course exam."}];
 
+// And one for the second, from the first speaker's video, so a swap changes two of the three moments (the third has
+// none, so the page says it stays).
+MOCK_STORYLINE[1].alternates = [{ ...MOCK_STORYLINE[0].alternates[0], chapter: "turn", start_seconds: 105, end_seconds: 137, stage: "low_point",
+  label: "Letting go of the plan", why: "This speaker describes the point where the rejection stopped feeling like the end of the road.", differs: "" }];
+
 // Used only when Supabase env vars are missing, so the UI can be previewed offline.
 export async function mockReframe(args: {
   condition: Condition;

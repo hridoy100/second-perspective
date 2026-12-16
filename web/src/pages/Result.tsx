@@ -13,7 +13,7 @@ import FollowUp from "../components/FollowUp";
 import { scenarioById } from "../scenarios";
 import { logEvent, sendFeedback } from "../lib/api";
 import { getLastResult, getParticipant, getSessionLog, setLastResult, updateLastRoundRatings } from "../lib/session";
-import { DEFAULT_SUPPORT, versionLabel, type EmotionRating, type Ratings, type Support } from "../types";
+import { CHAPTER_INFO, DEFAULT_SUPPORT, versionLabel, type EmotionRating, type Ratings, type Support } from "../types";
 
 export default function Result() {
   const nav = useNavigate();
@@ -35,6 +35,7 @@ export default function Result() {
   // "Show another video" presses (each swaps every moment that has an alternate), and a moment the chat asked to play.
   const [swapRound, setSwapRound] = useState(0);
   const [playReq, setPlayReq] = useState<{ i: number; n: number } | null>(null);
+  const [swapNote, setSwapNote] = useState("");
 
   if (!p) return <Navigate to="/" replace />;
   if (!stored) return <Navigate to="/write" replace />;
@@ -51,6 +52,28 @@ export default function Result() {
   const hasStories = storyline.length > 0 || segments.length > 0;
   const moments = storylineMoments(storyline, swapRound);
   const canSwap = storyline.length > 0 && swapRound < swapRounds(storyline);
+  const canGoBack = storyline.length > 0 && !canSwap && swapRound > 0;
+
+  // "Show another video" changes every moment that has another video left; a moment with none stays, and says so.
+  function swapVideos() {
+    const nextRound = canSwap ? swapRound + 1 : 0;
+    const next = storylineMoments(storyline, nextRound);
+    const kept = moments.filter((m, i) => m.segment_id === next[i].segment_id);
+    logEvent(p!.id, result.entry_id, "storyline_swap", {
+      n: nextRound,
+      back_to_first: !canSwap,
+      swapped: moments.flatMap((m, i) => (m.segment_id !== next[i].segment_id
+        ? [{ chapter: m.chapter, from: m.segment_id, to: next[i].segment_id }] : [])),
+      kept: kept.map((m) => m.chapter),
+    });
+    setSwapRound(nextRound);
+    const names = kept.map((m) => `“${CHAPTER_INFO[m.chapter].label}”`);
+    setSwapNote(!canSwap
+      ? "Back to the first videos."
+      : kept.length === 0
+        ? "All the moments now come from other videos."
+        : `No other video fits ${names.join(" and ")} yet, so ${kept.length === 1 ? "that moment stays" : "those moments stay"} the same.`);
+  }
   const isVideo = result.condition === "video";
   const preset = scenarioById(stored.scenario);
 
@@ -170,19 +193,10 @@ export default function Result() {
                 <h2>{storyline.length ? "Stories from people who've been there" : "Videos about something similar"}</h2>
                 {hasStories && (
                   <span className="section-actions">
-                    {canSwap && !storiesHidden && (
-                      <button type="button" className="link" aria-describedby="swap-hint"
-                        onClick={() => {
-                          const next = storylineMoments(storyline, swapRound + 1);
-                          logEvent(p.id, result.entry_id, "storyline_swap", {
-                            n: swapRound + 1,
-                            swapped: moments.flatMap((m, i) => (m.segment_id !== next[i].segment_id
-                              ? [{ chapter: m.chapter, from: m.segment_id, to: next[i].segment_id }] : [])),
-                          });
-                          setSwapRound(swapRound + 1);
-                        }}>
-                        ↻ Show another video
-                        <span id="swap-hint" hidden>Swaps the moments for similar ones from different videos</span>
+                    {(canSwap || canGoBack) && !storiesHidden && (
+                      <button type="button" className="link" aria-describedby="swap-hint" onClick={swapVideos}>
+                        {canSwap ? "↻ Show another video" : "↺ Back to the first videos"}
+                        <span id="swap-hint" hidden>Swaps every moment for a similar one from a different video</span>
                       </button>
                     )}
                     <button type="button" className="link" aria-expanded={!storiesHidden}
@@ -196,6 +210,7 @@ export default function Result() {
                   </span>
                 )}
               </div>
+              {swapNote && !storiesHidden && <p className="muted small swap-note" role="status">{swapNote}</p>}
               {storiesHidden ? (
                 <div className="card"><p className="muted">Video stories are hidden. You can show them again any time.</p></div>
               ) : storyline.length > 0 ? (
