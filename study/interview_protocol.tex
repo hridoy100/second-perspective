@@ -1,0 +1,229 @@
+% Interview protocol for the Second Perspective user study (Milestone 3): a 30-minute session.
+% Compiles on Overleaf with pdfLaTeX. Items in red (\todo) need filling in.
+
+\documentclass[11pt]{article}
+
+\usepackage[margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{amssymb}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{itemsep=2pt, topsep=3pt}
+\titlespacing*{\section}{0pt}{12pt}{5pt}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\todo}[1]{\textcolor{red!70!black}{[\textbf{TODO:} #1]}}
+\newcommand{\ui}[1]{\textsf{#1}} % text as it appears on the site
+\newcommand{\say}[1]{\begin{quote}\itshape #1\end{quote}} % read aloud to the participant
+\newcommand{\must}{\textcolor{blue!60!black}{$\bigstar$}} % ask even when short of time
+\newcommand{\block}[2]{\subsection*{#1 \hfill \normalfont\small #2}}
+
+\title{\textbf{Second Perspective: Interview Protocol}\\[3pt]\large User study, 30-minute session}
+\author{\todo{Team member names}}
+\date{\todo{Date}}
+
+\begin{document}
+\maketitle
+
+\section*{Overview}
+\begin{itemize}
+  \item \textbf{Goal:} see how people use the two versions of the tool, text only and with video stories, and hear
+    what helped, what did not, and which they prefer.
+  \item \textbf{Length:} 30 minutes, one participant, in person or by video call with screen sharing.
+  \item \textbf{People:} a facilitator, who reads the script and keeps time, and if possible a note-taker.
+  \item \textbf{Each participant uses both versions:}
+    \begin{itemize}
+      \item \emph{Text version}: a written reframe, then about 3 minutes talking it through with the AI.
+      \item \emph{Video version}: the same, then about 3 minutes watching the storyline of real people's videos.
+    \end{itemize}
+  \item \textbf{Order:} alternate between participants. Odd-numbered participants (P1, P3, \ldots) use the text
+    version first, with the \texttt{?order=text-first} link. Even-numbered participants use the video version first,
+    with \texttt{?order=video-first}.
+  \item \textbf{Think aloud:} participants say what they are thinking as they go. The facilitator only prompts and
+    keeps time, and does not explain the interface unless the participant is stuck.
+  \item \must\ marks questions to ask even when the session is running late; skip the others first.
+\end{itemize}
+
+\section*{Schedule}
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}l c c L@{}}
+\toprule
+\textbf{Part} & \textbf{Text first} & \textbf{Video first} & \textbf{Activity} \\
+\midrule
+1. Welcome and consent & 0:00--0:02 & 0:00--0:02 & Consent script, 18+, audio permission \\
+2. Warm-up & 0:02--0:04 & 0:02--0:04 & Two questions \\
+\addlinespace
+\multicolumn{4}{@{}l}{\textbf{3. Text version} (8 min)} \\
+\quad Write & 0:04--0:06 & 0:15--0:17 & Pick a situation, write the thought, rate it \\
+\quad Talk with the AI & 0:06--0:09 & 0:17--0:20 & Read the reframe, then \textbf{3 min} of follow-ups \\
+\quad Rewrite and rate & 0:09--0:11 & 0:20--0:22 & Rewrite the thought, rate the response \\
+\quad Quick feedback & 0:11--0:12 & 0:22--0:23 & The 10 usability statements \\
+\addlinespace
+\multicolumn{4}{@{}l}{\textbf{4. Video version} (11 min)} \\
+\quad Write & 0:12--0:14 & 0:04--0:06 & A different situation, write the thought, rate it \\
+\quad Talk with the AI & 0:14--0:17 & 0:06--0:09 & Read the reframe, then \textbf{3 min} of follow-ups \\
+\quad Watch the videos & 0:17--0:20 & 0:09--0:12 & \textbf{3 min} with the storyline \\
+\quad Rewrite and rate & 0:20--0:22 & 0:12--0:14 & Rewrite the thought, rate the response \\
+\quad Quick feedback & 0:22--0:23 & 0:14--0:15 & The 10 usability statements \\
+\addlinespace
+5. Compare & 0:23--0:25 & 0:23--0:25 & The comparison questions on the site \\
+6. Debrief interview & 0:25--0:30 & 0:25--0:30 & Spoken questions, then thanks \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\noindent
+Give gentle time cues: ``about a minute left'' near the end of each 3-minute part, and ``let's move on'' when it is
+up. If a participant finishes early, move on; do not fill the time.
+
+%=====================================================================================================================
+\section*{Before the session}
+\begin{itemize}[label=$\square$]
+  \item Participant number assigned; order decided (odd: text first, even: video first); the right link open.
+  \item One test entry run in each version today: the reframe returns, the storyline plays, ratings save.
+  \item Headphones or speakers work; the microphone works (for the voice options).
+  \item Access code, timer, notes template and support contacts (\todo{campus counselling, helpline}) at hand.
+\end{itemize}
+
+%=====================================================================================================================
+\section*{Script and questions}
+
+\block{1. Welcome and consent}{2 min}
+\say{Thanks for helping us. We're testing a prototype, not you, so there are no right or wrong answers. You'll try
+two versions of a tool that helps you rethink a negative thought after a setback. Please use one of the example
+situations, or something everyday and low-stakes; you don't need to share anything personal. This is a research
+prototype, not therapy. What you type is saved under a nickname, and it's sent to an AI to write the responses. You
+can skip anything or stop at any time. It takes about 30 minutes. Are you 18 or older? Is it OK if we record audio
+for our notes? Only we will hear it, and we'll delete it after the analysis.}
+\noindent The participant enters a nickname and the access code, and ticks the consent box.
+
+\block{2. Warm-up}{2 min}
+\begin{enumerate}
+  \item \must\ When something small goes wrong, like a bad grade or a rejection, what do you usually do to think it
+    through?
+  \item Have you ever watched or listened to someone describe getting through something similar? Did it help?
+\end{enumerate}
+\say{While you use the site, please think aloud: say what you're looking at, what you expect, and anything that
+surprises or confuses you.}
+
+%---------------------------------------------------------------------------------------------------------------------
+\block{3. Text version}{8 min}
+
+\textbf{Write (2 min).}
+\say{Pick any situation that feels familiar, then write the thought it might bring up, in your own words.}
+\begin{itemize}
+  \item Prompt if quiet: \emph{What made you pick that one?}
+\end{itemize}
+
+\textbf{Talk with the AI (3 min).}
+\say{Read the response. Then take about three minutes to talk it through with the AI below it. You can type, use
+the quick replies, or press Speak to say it instead.}
+\begin{itemize}
+  \item As they read: \emph{What's your first reaction?}
+  \item While they talk: \emph{What are you asking it, and why?}
+  \item Note: which quick replies they use, whether they dictate, how many messages, and where they hesitate.
+\end{itemize}
+
+\textbf{Rewrite and rate (2 min).}
+\say{Now rewrite your thought in your own words, then answer the ratings.}
+
+\textbf{Quick feedback (1 min).} The participant rates the 10 usability statements. No questions from the
+facilitator.
+
+%---------------------------------------------------------------------------------------------------------------------
+\block{4. Video version}{11 min}
+
+\textbf{Write (2 min).}
+\say{This time, please pick a different situation and write the thought it brings up.}
+
+\textbf{Talk with the AI (3 min).}
+\say{As before, read the response and take about three minutes to talk it through. In this version you can also
+press Start talking to talk it through out loud for up to two minutes.}
+\begin{itemize}
+  \item Note: whether they try the voice chat, and how they react to it.
+\end{itemize}
+
+\textbf{Watch the videos (3 min).}
+\say{Below are some short moments from real people's videos. Take about three minutes with them. Watch as much as you
+like, and use any of the buttons.}
+\begin{itemize}
+  \item While watching: \emph{What do you think of this person so far?}
+  \item If they skip, swap (\ui{Show another video}) or mark \ui{Not relevant}: \emph{What made you do that?}
+  \item Note: whether they read the ``why'' and ``where it differs'' notes, open the whole clip, or press
+    \ui{I relate}.
+\end{itemize}
+
+\textbf{Rewrite and rate (2 min).}
+\say{Now rewrite your thought in your own words, then answer the ratings.}
+
+\textbf{Quick feedback (1 min).} The 10 usability statements, as before.
+
+%---------------------------------------------------------------------------------------------------------------------
+\block{5. Compare}{2 min}
+\say{Last page on the site: a few questions comparing the two versions.}
+\noindent Let them answer on their own; their answers guide the debrief.
+
+%---------------------------------------------------------------------------------------------------------------------
+\block{6. Debrief interview}{5 min}
+Pick from these, starting with the \must\ questions, and follow up on what you saw them do.
+\begin{enumerate}
+  \item \must\ You preferred \emph{[version]}. What made the difference for you?
+  \item \must\ How did the videos compare with talking it through with the AI? Did either change how you saw your
+    thought?
+  \item \must\ Did any of the people in the videos feel like someone like you? What made them feel that way, or not?
+  \item Were the moments a good length? Did they feel like one story or several?
+  \item What was it like to talk it through with the AI? Helpful, or too much?
+  \item Was anything confusing, or something you wanted to do but couldn't?
+  \item Would you use something like this outside the study? When?
+\end{enumerate}
+\say{That's everything. Thank you! On the last page you can download what you wrote and choose whether we may quote
+it anonymously.}
+
+%=====================================================================================================================
+\section*{If something goes wrong}
+\begin{itemize}
+  \item \textbf{The participant seems upset:} pause, ask if they want to stop, and offer the support contacts.
+    Stopping is always fine. The site also shows helpline information if it detects crisis language.
+  \item \textbf{Slow AI response (over about 15 seconds):} note the delay, and let them continue when it arrives.
+    If it fails, they can submit again.
+  \item \textbf{No video storyline appears:} the site shows video cards instead. Use the 3 minutes with those, and
+    note it.
+  \item \textbf{Running late:} shorten the debrief to the \must\ questions. Never cut the consent or the
+    comparison page.
+\end{itemize}
+
+%=====================================================================================================================
+\section*{After the session (same day)}
+\begin{itemize}
+  \item Write up the notes: quotes, what they did (voice used, videos skipped or swapped, notes read), and points of
+    confusion, marked with times.
+  \item Add any bugs or usability problems to the shared issue list.
+  \item Check that the session's data reached the database (entries, ratings, usability and comparison answers).
+\end{itemize}
+
+\section*{Notes template}
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}l L@{}}
+\toprule
+\textbf{Participant / order / date} & \\[4pt]
+\textbf{Situations picked} (text, video) & \\[4pt]
+\textbf{Talking with the AI} (what they asked, voice used?) & \\[10pt]
+\textbf{Watching the videos} (watched, skipped, swapped, notes read?) & \\[10pt]
+\textbf{Confusion or problems} (with times) & \\[10pt]
+\textbf{Preferred version and why} & \\[10pt]
+\textbf{Notable quotes} & \\[16pt]
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\end{document}
