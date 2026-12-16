@@ -5,10 +5,11 @@ const SUGGEST_MODEL = Deno.env.get("SUGGEST_MODEL") ?? "openai/gpt-oss-20b";
 const FALLBACK_MODEL = Deno.env.get("LLM_FALLBACK_MODEL") ?? "openai/gpt-oss-20b";
 const EFFORT = Deno.env.get("LLM_REASONING_EFFORT") ?? "low";
 const OPENAI_KEY = Deno.env.get("OPENAI_API_KEY");
-// Models offered under OpenAI in Settings; the first is the default. Override with the OPENAI_MODELS secret
-// (comma-separated). Only the low-cost "-mini" and "-nano" models are accepted.
+// Models offered under OpenAI in Settings; the first is the default, both as the OpenAI model and as the model used
+// when the primary provider hits its rate limit. Override with the OPENAI_MODELS secret (comma-separated). Only the
+// low-cost "-mini" and "-nano" models are accepted.
 const OPENAI_MODELS = (Deno.env.get("OPENAI_MODELS") ??
-  "gpt-4.1-mini,gpt-4.1-nano,gpt-4o-mini,gpt-5.4-mini,gpt-5.4-nano")
+  "gpt-5.4-mini,gpt-5.4-nano,gpt-4.1-mini,gpt-4.1-nano,gpt-4o-mini")
   .split(",").map((m) => m.trim()).filter((m) => m && /-(mini|nano)\b/.test(m));
 if (!OPENAI_MODELS.length) OPENAI_MODELS.push("gpt-4.1-mini");
 // GPT-5 and o-series models reason before answering: they reject a custom temperature, take a reasoning effort
@@ -24,6 +25,12 @@ export const modelCatalog = {
 
 type Msg = { role: "system" | "user" | "assistant"; content: string };
 type Options = { temperature?: number; maxTokens?: number; continuation?: boolean; onModel?: (model: string) => void };
+
+/** OpenAI for the batch jobs (analysis coding, video discovery), kept on the model they have always used so their
+ * output stays comparable; the configured provider when OpenAI is unavailable. */
+export function batchModels() {
+  return selectModels({ provider: "openai", openai: "gpt-4.1-mini" }) ?? selectModels({ provider: "openai" }) ?? selectModels(null);
+}
 
 // A request keeps its fallback for subsequent calls (e.g. video explanations).
 export function selectModels(settings: unknown) {

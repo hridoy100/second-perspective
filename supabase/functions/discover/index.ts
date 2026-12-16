@@ -21,7 +21,7 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import { corsHeaders, json } from "../_shared/cors.ts";
 import { embed } from "../_shared/embed.ts";
-import { selectModels } from "../_shared/llm.ts";
+import { batchModels, selectModels } from "../_shared/llm.ts";
 import {
   ARC_STAGES, ARC_SYSTEM, buildWindows, CARDS, JUDGE_SYSTEM, queryMessages, segmentText, STEP, THEMES, TRAPS, triageMessages,
   WINDOW,
@@ -362,7 +362,7 @@ Deno.serve(async (req) => {
   const adminToken = Deno.env.get("ADMIN_TOKEN");
   if (!adminToken || req.headers.get("x-admin-token") !== adminToken) return json({ error: "Forbidden" }, 403);
   const body = await req.json().catch(() => ({})) as Record<string, unknown>;
-  const models = selectModels({ provider: "openai" }) ?? selectModels(null);
+  const models = batchModels();
   if (!models) return json({ error: "No AI model is configured." }, 500);
   const { chatJSON } = models;
 

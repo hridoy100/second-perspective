@@ -187,7 +187,9 @@ export default function YourTurn(props: {
       <div className={hints.length > 0 ? "your-turn-grid" : undefined}>
         <div className="your-turn-write">
           <p className="field-label">Your original thought</p>
-          <blockquote className="quoted-thought">“{highlight(thought, hints, trapFocus)}”</blockquote>
+          <blockquote className={trapFocus !== null ? "quoted-thought has-focus" : "quoted-thought"}>
+            “{highlight(thought, hints, trapFocus, setTrapFocus)}”
+          </blockquote>
 
           <div className="field">
             <div className="label-row">
@@ -276,12 +278,13 @@ export default function YourTurn(props: {
                 return (
                   <li
                     key={`${h.trap}-${i}`}
-                    className={trapFocus === i ? "trap-hint focused" : "trap-hint"}
+                    id={`trap-hint-${i}`}
+                    className={`trap-hint t${i}${trapFocus === i ? " focused" : ""}`}
                     onMouseEnter={() => setTrapFocus(i)}
                     onMouseLeave={() => setTrapFocus(null)}
                   >
                     <div className="trap-hint-top">
-                      <span className="trap-num" aria-hidden="true">{i + 1}</span>
+                      <span className={`trap-num t${i}`} aria-hidden="true">{i + 1}</span>
                       <span className="trap-name">{info.name}</span>
                     </div>
                     <p className="trap-meaning">{info.meaning}</p>
@@ -318,8 +321,11 @@ function trapHintsFor(tailored: TrapHint[], traps: string[]): TrapHint[] {
     .map((t) => ({ trap: t, words: "", question: TRAP_INFO[t].ask }));
 }
 
-/** The thought with the words that show each trap highlighted. */
-function highlight(thought: string, hints: TrapHint[], focus: number | null) {
+/**
+ * The thought with the words that show each trap highlighted like a marker pen, one colour per trap, numbered to match
+ * its card. Pointing at (or tabbing to) the words lights up their card, and the card lights up the words.
+ */
+function highlight(thought: string, hints: TrapHint[], focus: number | null, setFocus: (n: number | null) => void) {
   const spans = hints
     .map((h, n) => ({ start: h.words ? thought.toLowerCase().indexOf(h.words.toLowerCase()) : -1, len: h.words.length, trap: h.trap, n }))
     .filter((x) => x.start >= 0)
@@ -330,10 +336,20 @@ function highlight(thought: string, hints: TrapHint[], focus: number | null) {
     if (x.start < pos) continue; // overlapping highlight: keep the first
     out.push(thought.slice(pos, x.start));
     out.push(
-      <mark key={x.start} className={focus === x.n ? "trap-mark focused" : "trap-mark"} title={TRAP_INFO[x.trap].name}>
+      <mark
+        key={x.start}
+        className={`trap-mark t${x.n}${focus === x.n ? " focused" : ""}`}
+        tabIndex={0}
+        aria-describedby={`trap-hint-${x.n}`}
+        onMouseEnter={() => setFocus(x.n)}
+        onMouseLeave={() => setFocus(null)}
+        onFocus={() => setFocus(x.n)}
+        onBlur={() => setFocus(null)}
+        onClick={() => document.getElementById(`trap-hint-${x.n}`)?.scrollIntoView({ behavior: "smooth", block: "nearest" })}
+      >
         {thought.slice(x.start, x.start + x.len)}
-        <sup className="trap-num" aria-hidden="true">{x.n + 1}</sup>
       </mark>,
+      <sup key={`${x.start}-n`} className={`trap-ref t${x.n}`} aria-hidden="true">{x.n + 1}</sup>,
     );
     pos = x.start + x.len;
   }

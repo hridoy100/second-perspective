@@ -3,6 +3,9 @@
 //     -> { questions: [{ question, options: string[] }] }   (0-2 questions; not stored, the page logs an event)
 //   { action: "follow_up", participant_id, entry_id, message, kind, support: {mode, tone}, history: [{role, content}] }
 //     -> { reply } | { crisis: true }                       (stored in `followups`)
+//   { action: "video_bridge", participant_id, entry_id, support, history, moments: [{segment_id, chapter, label, why,
+//     start_seconds, end_seconds}] } -> { bridge: {intro, moments: [{n, relates, learn}], takeaway} }
+//                                                            (stored in `followups` as kind "video_bridge")
 //   { action: "anonymize", participant_id, texts: string[] } -> { texts: string[] }   (not stored)
 
 import type { SupabaseClient } from "jsr:@supabase/supabase-js@2";
@@ -18,14 +21,17 @@ import {
   chatContext,
   parseSupport,
   shownStories,
+  videoBridgeMessages,
   type FollowUpKind,
   type Turn,
+  type VideoBridge,
 } from "../_shared/support.ts";
 import { toneHint } from "../_shared/tone.ts";
 
 type ChatJSON = NonNullable<ReturnType<typeof selectModels>>["chatJSON"];
 
 const MAX_FOLLOW_UPS = 8; // per entry; the free model tier is shared by everyone in the study
+const MAX_BRIDGES = 4; // video explanations per entry (the first, and again after "Show another video")
 const KINDS: readonly FollowUpKind[] = ["message", "restyle", "not_fit", "next_step"];
 const clean = (v: unknown, n: number) => String(v ?? "").replace(/\s+/g, " ").trim().slice(0, n);
 
@@ -78,7 +84,7 @@ export async function followUp(
 
   const [{ data: entry }, { count }] = await Promise.all([
     supabase.from("entries").select("situation, thought, reframe, participant_id, condition, segments_shown, scenario, support").eq("id", entry_id).maybeSingle(),
-    supabase.from("followups").select("id", { count: "exact", head: true }).eq("entry_id", entry_id),
+    supabase.from("followups").select("id", { count: "exact", head: true }).eq("entry_id", entry_id).neq("kind", "video_bridge"),
   ]);
   if (!entry || entry.participant_id !== participant_id || !entry.reframe) return json({ error: "Entry not found." }, 404);
   if ((count ?? 0) >= MAX_FOLLOW_UPS) {
@@ -123,6 +129,94 @@ export async function followUp(
     console.error(msg);
     await supabase.from("followups").insert({ ...base, error: msg.slice(0, 1000), latency_ms: Date.now() - t0 });
     return json({ error: "Sorry, something went wrong. Please try again." }, 502);
+  }
+}
+
+/** The conversation the page sends: the last few turns, each capped. */
+function parseHistory(v: unknown): Turn[] {
+  return (Array.isArray(v) ? v : [])
+    .map((t) => {
+      const o = (t ?? {}) as Record<string, unknown>;
+      return { role: o.role === "assistant" ? "assistant" as const : "user" as const, content: String(o.content ?? "").slice(0, 1200) };
+    })
+    .filter((t) => t.content.trim())
+    .slice(-8);
+}
+
+/** Why the storyline below was suggested, how each moment relates to them, and what they could take from it. */
+export async function videoBridge(
+  supabase: SupabaseClient,
+  chatJSON: ChatJSON,
+  mainModel: string,
+  participant_id: string | null,
+  body: Record<string, unknown>,
+) {
+  const t0 = Date.now();
+  const entry_id = typeof body.entry_id === "string" ? body.entry_id : null;
+  if (!participant_id || !entry_id) return json({ error: "Missing entry." }, 400);
+  // The moments on the page now (after any "Show another video"), in page order.
+  type M = { id: string; chapter: string; label: string; why: string; start_seconds: number; end_seconds: number };
+  const moments: M[] = (Array.isArray(body.moments) ? body.moments : []).flatMap((x) => {
+    const o = (x ?? {}) as Record<string, unknown>;
+    if (typeof o.segment_id !== "string" || !["felt", "turn", "helped"].includes(String(o.chapter))) return [];
+    const start = Number(o.start_seconds), end = Number(o.end_seconds);
+    return [{
+      id: o.segment_id, chapter: String(o.chapter), label: clean(o.label, 120), why: clean(o.why, 400),
+      start_seconds: Number.isFinite(start) ? start : 0, end_seconds: Number.isFinite(end) ? end : 0,
+    }];
+  }).slice(0, 3);
+  if (!moments.length) return json({ error: "No videos to explain." }, 400);
+  const support = parseSupport(body.support);
+
+  const [{ data: entry }, { count }] = await Promise.all([
+    supabase.from("entries").select("situation, thought, reframe, participant_id, condition, scenario, support").eq("id", entry_id).maybeSingle(),
+    supabase.from("followups").select("id", { count: "exact", head: true }).eq("entry_id", entry_id).eq("kind", "video_bridge"),
+  ]);
+  if (!entry || entry.participant_id !== participant_id || !entry.reframe || entry.condition !== "video") {
+    return json({ error: "Entry not found." }, 404);
+  }
+  if ((count ?? 0) >= MAX_BRIDGES) return json({ error: "The videos have already been explained for this thought." }, 429);
+
+  const history = parseHistory(body.history);
+  const message = moments.map((m, i) => `${i + 1}. ${m.chapter}: ${m.id}`).join("; ").slice(0, 1000);
+  const base = { participant_id, entry_id, kind: "video_bridge", mode: support.mode, tone: support.tone, message, model: mainModel };
+  if (history.some((t) => t.role === "user" && isCrisis(t.content))) {
+    await supabase.from("followups").insert({ ...base, crisis_flagged: true, latency_ms: Date.now() - t0 });
+    return json({ crisis: true });
+  }
+
+  try {
+    const stories = await shownStories(supabase, "video", moments);
+    if (stories.length !== moments.length) throw new Error("Some moments could not be found");
+    const models = new Set<string>();
+    const r = await chatJSON<Record<string, unknown>>(
+      videoBridgeMessages({
+        situation: entry.situation + chatContext(entry.scenario, entry.situation, entry.thought, entry.support),
+        thought: entry.thought, reframe: entry.reframe, history, support, stories,
+      }),
+      { temperature: 0.4, maxTokens: 1200, onModel: (m) => models.add(m) },
+    );
+    const items = Array.isArray(r?.moments) ? r.moments as Record<string, unknown>[] : [];
+    const bridge: VideoBridge = {
+      intro: clean(r?.intro, 600),
+      moments: moments.map((_, i) => {
+        const o = items.find((x) => Number(x?.n) === i + 1) ?? items[i] ?? {};
+        return { n: i + 1, relates: clean(o.relates, 500), learn: clean(o.learn, 300) };
+      }),
+      takeaway: clean(r?.takeaway, 300),
+    };
+    if (!bridge.intro || bridge.moments.some((m) => !m.relates || !m.learn)) throw new Error("Incomplete video explanation");
+    const all = [bridge.intro, bridge.takeaway, ...bridge.moments.flatMap((m) => [m.relates, m.learn])];
+    if (isCrisis(...all)) throw new Error("Video explanation failed the safety screen");
+    await supabase.from("followups").insert({
+      ...base, reply: JSON.stringify(bridge), model: [...models].join(", ") || mainModel, latency_ms: Date.now() - t0,
+    });
+    return json({ bridge });
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : String(e);
+    console.error(msg);
+    await supabase.from("followups").insert({ ...base, error: msg.slice(0, 1000), latency_ms: Date.now() - t0 });
+    return json({ error: "Sorry, the videos couldn't be explained just now. Please try again." }, 502);
   }
 }
 

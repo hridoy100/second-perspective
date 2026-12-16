@@ -54,6 +54,15 @@ export type FollowUpTurn = {
   key?: string;
   /** How the voice came across (voice_tones), for a spoken turn in the voice chat. */
   tone?: { id: string | null; label: string | null; confidence: string | null; note: string | null };
+  /** The video explanation: why the storyline below was suggested (`content` holds it as plain text for the chat). */
+  bridge?: { data: VideoBridge; moments: StoryMoment[] };
+};
+
+/** Why the storyline below was suggested, how each moment relates to the participant, and what they could take from it. */
+export type VideoBridge = {
+  intro: string;
+  moments: { n: number; relates: string; learn: string }[];
+  takeaway: string;
 };
 
 /** A short-lived key for one live voice conversation (OpenAI Realtime), and its row in voice_sessions. */

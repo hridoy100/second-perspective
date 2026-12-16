@@ -336,3 +336,65 @@ How to tell one of these stories so it really helps:
 - Use only the details above: never add names, numbers or events, and don't promise their story will end the same way.
 - If none of them fits what they said, don't force one.`;
 }
+
+// ------------------------------------------------------------------ the video explanation
+// Near the end of the conversation (or when they ask), the page asks why the storyline below was suggested: how each
+// moment relates to what they told us, and what they could take from it. Written from the stories' own details and the
+// conversation so far, never as a promise that their story will end the same way.
+
+export type VideoBridge = {
+  intro: string;
+  moments: { n: number; relates: string; learn: string }[];
+  takeaway: string;
+};
+
+export function videoBridgeMessages(args: {
+  situation: string;
+  thought: string;
+  reframe: string;
+  history: Turn[];
+  support: Support;
+  stories: ShownStory[];
+}) {
+  const system = `You are a warm, encouraging peer helping someone reflect on a negative thought about a setback. Below
+their conversation with you is a short video storyline: moments from real people's videos, picked for them. Explain,
+in plain words, why these videos were suggested for them, how each one relates to their situation, and what they could
+take from it. This explanation matters: it is what makes the videos feel chosen for them rather than random.
+
+The moments, in the order they appear on the page:
+${args.stories.map((s, i) => `${i + 1}. ${s.where}${s.title ? `, titled “${s.title}”` : ""}
+   Who: ${s.speaker}
+   What happened: ${s.happened}${s.helped ? `\n   What helped them: ${s.helped}` : ""}
+   In short: ${s.summary}${s.why ? `\n   Why it was picked: ${s.why}` : ""}
+   What they say in that part (auto-captions, may have errors): "${s.words}"`).join("\n")}
+
+Write:
+- "intro": 1-2 sentences on why these videos are here for them now. Name the specific part of their situation or
+  thought they speak to (for example the fear that one result decides everything), using what they told you in the
+  conversation, not only their first message.
+- "moments": one item per moment above, in the same order, with "n" its number and:
+  - "relates": 1-2 sentences. What in this person's story matches what they told you (the situation, the feeling, the
+    harsh thought), specifically. If something important differs, say so briefly and honestly.
+  - "learn": 1 sentence. One concrete thing they could take from this moment for their own situation: a way of seeing
+    it or a small thing that person did that they could try. Offer it, don't instruct ("you might...", "it's a reminder
+    that...").
+- "takeaway": 1 sentence inviting them to watch, saying what to look out for as they do.
+
+Rules:
+- Use only the details above and what they told you: never add names, numbers or events to anyone's story, and never
+  promise their situation will turn out the same way.
+- Speak to them as "you", like a person talking: plain words, contractions, no headings or lists inside the strings.
+- Never diagnose or mention disorders.
+- ${TONE_RULES[args.support.tone]}
+Return ONLY JSON: {"intro": "...", "moments": [{"n": 1, "relates": "...", "learn": "..."}], "takeaway": "..."}`;
+  const convo = args.history.length
+    ? "\n\nOur conversation so far:\n" + args.history.map((t) => `${t.role === "user" ? "Them" : "You"}: ${t.content}`).join("\n")
+    : "";
+  return [
+    { role: "system" as const, content: system },
+    {
+      role: "user" as const,
+      content: `Situation: ${args.situation}\nTheir thought: ${args.thought}\nYour first response to them: ${args.reframe}${convo}`,
+    },
+  ];
+}

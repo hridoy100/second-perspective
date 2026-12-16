@@ -29,7 +29,7 @@ import { hasSession } from "../_shared/access.ts";
 import { embed } from "../_shared/embed.ts";
 import { isCrisis } from "../_shared/safety.ts";
 import { parseClarifications, parseSupport, workField } from "../_shared/support.ts";
-import { anonymize, clarify, followUp } from "./support.ts";
+import { anonymize, clarify, followUp, videoBridge } from "./support.ts";
 import { speak, transcribe, voiceSession, voiceTurn } from "./voice.ts";
 import { linkTones, tone, toneFeedback, toneHint } from "../_shared/tone.ts";
 import { buildStoryline, type StoryClip } from "./storyline.ts";
@@ -548,6 +548,7 @@ Deno.serve(async (req) => {
   }
   if (body.action === "clarify") return clarify(chatJSON, body);
   if (body.action === "follow_up") return followUp(supabase, chatJSON, mainModel, participant_id, body);
+  if (body.action === "video_bridge") return videoBridge(supabase, chatJSON, mainModel, participant_id, body);
   if (body.action === "anonymize") return anonymize(chatJSON, body);
   if (body.action === "transcribe") return transcribe(body);
   if (body.action === "voice_session") return voiceSession(supabase, participant_id, body);

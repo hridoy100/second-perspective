@@ -162,7 +162,7 @@ export default function Compare() {
         <h2>3. Response choices &amp; your data</h2>
         <div className="two-col" style={{ marginTop: 12 }}>
           <RatingScale
-            label="How useful was choosing the kind of response and its tone?"
+            label="How useful was being able to change how it responded (gentler, more direct, or just listening)?"
             low="1 · Not at all"
             high="7 · Very useful"
             value={a.support_useful}

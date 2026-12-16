@@ -4,7 +4,7 @@ import ReframeCard from "../components/ReframeCard";
 import StoryShift from "../components/StoryShift";
 import { SHOW_STORY_SHIFT } from "../lib/features";
 import StoryCard from "../components/StoryCard";
-import Storyline from "../components/Storyline";
+import Storyline, { storylineMoments, swapRounds } from "../components/Storyline";
 import OtherVideos from "../components/OtherVideos";
 import RatingScale from "../components/RatingScale";
 import CrisisNotice from "../components/CrisisNotice";
@@ -32,6 +32,9 @@ export default function Result() {
   const [written] = useState(support); // the card always names the style its text was written in
   const [nextShown, setNextShown] = useState(() => support.mode === "plan");
   const [storiesHidden, setStoriesHidden] = useState(false);
+  // "Show another video" presses (each swaps every moment that has an alternate), and a moment the chat asked to play.
+  const [swapRound, setSwapRound] = useState(0);
+  const [playReq, setPlayReq] = useState<{ i: number; n: number } | null>(null);
 
   if (!p) return <Navigate to="/" replace />;
   if (!stored) return <Navigate to="/write" replace />;
@@ -46,6 +49,8 @@ export default function Result() {
   // The storyline replaces the clip cards; the cards remain only as the fallback when no storyline could be built.
   const storyline = result.storyline ?? [];
   const hasStories = storyline.length > 0 || segments.length > 0;
+  const moments = storylineMoments(storyline, swapRound);
+  const canSwap = storyline.length > 0 && swapRound < swapRounds(storyline);
   const isVideo = result.condition === "video";
   const preset = scenarioById(stored.scenario);
 
@@ -142,26 +147,59 @@ export default function Result() {
             <StoryShift story={result.analysis.story} thought={thought} showNext={nextShown || !result.analysis.parts} />
           )}
 
-          <FollowUp participantId={p.id} entryId={result.entry_id} support={support} onSupportChange={setSupport} voiceChat={isVideo} />
+          <FollowUp
+            participantId={p.id}
+            entryId={result.entry_id}
+            support={support}
+            onSupportChange={setSupport}
+            voiceChat={isVideo}
+            stories={isVideo ? moments : []}
+            onWatch={(i) => {
+              setStoriesHidden(false);
+              setPlayReq({ i, n: Date.now() });
+            }}
+            onShowVideos={() => {
+              setStoriesHidden(false);
+              requestAnimationFrame(() => document.getElementById("video-stories")?.scrollIntoView({ behavior: "smooth", block: "start" }));
+            }}
+          />
 
           {isVideo && (
-            <section style={{ marginBottom: 20 }}>
+            <section id="video-stories" style={{ marginBottom: 20, scrollMarginTop: 16 }}>
               <div className="section-intro row between">
                 <h2>{storyline.length ? "Stories from people who've been there" : "Videos about something similar"}</h2>
                 {hasStories && (
-                  <button type="button" className="link" aria-expanded={!storiesHidden}
-                    onClick={() => {
-                      logEvent(p.id, result.entry_id, storiesHidden ? "stories_show" : "stories_hide");
-                      setStoriesHidden(!storiesHidden);
-                    }}>
-                    {storiesHidden ? "Show video stories" : "Hide video stories"}
-                  </button>
+                  <span className="section-actions">
+                    {canSwap && !storiesHidden && (
+                      <button type="button" className="link" aria-describedby="swap-hint"
+                        onClick={() => {
+                          const next = storylineMoments(storyline, swapRound + 1);
+                          logEvent(p.id, result.entry_id, "storyline_swap", {
+                            n: swapRound + 1,
+                            swapped: moments.flatMap((m, i) => (m.segment_id !== next[i].segment_id
+                              ? [{ chapter: m.chapter, from: m.segment_id, to: next[i].segment_id }] : [])),
+                          });
+                          setSwapRound(swapRound + 1);
+                        }}>
+                        ↻ Show another video
+                        <span id="swap-hint" hidden>Swaps the moments for similar ones from different videos</span>
+                      </button>
+                    )}
+                    <button type="button" className="link" aria-expanded={!storiesHidden}
+                      onClick={() => {
+                        logEvent(p.id, result.entry_id, storiesHidden ? "stories_show" : "stories_hide");
+                        if (!storiesHidden) setPlayReq(null);
+                        setStoriesHidden(!storiesHidden);
+                      }}>
+                      {storiesHidden ? "Show video stories" : "Hide video stories"}
+                    </button>
+                  </span>
                 )}
               </div>
               {storiesHidden ? (
                 <div className="card"><p className="muted">Video stories are hidden. You can show them again any time.</p></div>
               ) : storyline.length > 0 ? (
-                <Storyline moments={storyline} participantId={p.id} entryId={result.entry_id} />
+                <Storyline moments={storyline} participantId={p.id} entryId={result.entry_id} round={swapRound} playRequest={playReq} />
               ) : segments.length > 0 ? (
                 segments.map((s) => (
                   <StoryCard
@@ -195,7 +233,7 @@ export default function Result() {
 
           {turn && (
             <section className="card">
-              <h2>Quick check-in &amp; ratings</h2>
+              <h2>Quick check-in</h2>
               {sent ? (
                 <div className="feedback-saved" role="status">
                   <strong>Ratings saved.</strong>
@@ -211,17 +249,6 @@ export default function Result() {
                     value={ratings.belief_after}
                     onChange={(v) => setRatings({ ...ratings, belief_after: v })}
                   />
-
-                  {turn.rewrite && (
-                    <RatingScale
-                      label="How strongly do you believe your own rewritten thought?"
-                      low="1 · Not at all"
-                      high="10 · Completely"
-                      max={10}
-                      value={ratings.belief_rewrite}
-                      onChange={(v) => setRatings({ ...ratings, belief_rewrite: v })}
-                    />
-                  )}
 
                   {beforeEmotions.map((em) => (
                     <div key={em.emotion}>
@@ -241,40 +268,6 @@ export default function Result() {
                     </div>
                   ))}
 
-                  <div className="rating-grid">
-                    <RatingScale
-                      label="How relevant was this response?"
-                      low="1 · Not at all"
-                      high="7 · Very relevant"
-                      value={ratings.relevance}
-                      onChange={(v) => setRatings({ ...ratings, relevance: v })}
-                    />
-                    <RatingScale
-                      label="How helpful was it?"
-                      low="1 · Not at all"
-                      high="7 · Very helpful"
-                      value={ratings.helpfulness}
-                      onChange={(v) => setRatings({ ...ratings, helpfulness: v })}
-                    />
-                    <RatingScale
-                      label={isVideo ? "How much did you trust the reframe and stories?" : "How much did you trust the reframe?"}
-                      low="1 · Not at all"
-                      high="7 · Completely"
-                      value={ratings.trust}
-                      onChange={(v) => setRatings({ ...ratings, trust: v })}
-                    />
-                  </div>
-
-                  <label className="field">
-                    <span>Anything else about this version? <span className="muted small">(optional)</span></span>
-                    <textarea
-                      rows={2}
-                      maxLength={4000}
-                      value={ratings.comment ?? ""}
-                      placeholder="What stood out, felt generic, or felt missing?"
-                      onChange={(e) => setRatings({ ...ratings, comment: e.target.value })}
-                    />
-                  </label>
                   {err && <p className="error">{err}</p>}
                   <div className="row end">
                     <button type="button" onClick={submitFeedback} disabled={busy}>

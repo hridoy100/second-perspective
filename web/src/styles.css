@@ -1182,16 +1182,26 @@ button.focus-part.active, button.focus-part.active:hover:not(:disabled) { backgr
 .ghost-use { margin-left: auto; }
 
 /* Thinking-trap hints in the rewrite step: numbered to match the highlighted words in the original thought. */
+/* One colour per trap, shared by the highlighted words, their number and the card. */
+.t0 { --trap-fill: #ffe38a; --trap-fill-strong: #ffd257; --trap-ink: #8a5a00; }
+.t1 { --trap-fill: #e3d9ff; --trap-fill-strong: #cfc0ff; --trap-ink: #5b47b0; }
+/* Marker-pen highlight over the lower part of the line; wraps cleanly across lines. */
 .trap-mark {
-  background: var(--warn-bg); color: inherit; border-bottom: 2px solid var(--warn-border); border-radius: 3px;
-  padding: 0 2px; transition: background 0.12s ease;
+  color: inherit; background: linear-gradient(transparent 38%, var(--trap-fill) 38%, var(--trap-fill) 92%, transparent 92%);
+  -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 1px; border-radius: 2px;
+  cursor: help; transition: background 0.15s ease, opacity 0.15s ease;
 }
-.trap-mark.focused { background: #ffe3a8; border-bottom-color: var(--warn-text); }
-.trap-mark .trap-num { margin-left: 3px; vertical-align: 0.35em; }
+.trap-mark:focus-visible { outline: 2px solid var(--trap-ink); outline-offset: 2px; }
+.trap-mark.focused { background: linear-gradient(transparent 8%, var(--trap-fill-strong) 8%, var(--trap-fill-strong) 96%, transparent 96%); }
+.quoted-thought.has-focus .trap-mark:not(.focused) { opacity: 0.55; }
+.trap-ref {
+  font-size: 0.68rem; font-weight: 700; font-style: normal; color: var(--trap-ink);
+  margin: 0 1px 0 1px; vertical-align: 0.6em; line-height: 0;
+}
 .trap-num {
-  display: inline-grid; place-items: center; flex: none; width: 18px; height: 18px; border-radius: 50%;
-  font-size: 0.7rem; font-weight: 700; font-style: normal; line-height: 1;
-  background: var(--warn-text); color: #fff;
+  display: inline-grid; place-items: center; flex: none; width: 20px; height: 20px; border-radius: 50%;
+  font-size: 0.72rem; font-weight: 700; font-style: normal; line-height: 1;
+  background: var(--trap-fill-strong, var(--warn-bg)); color: var(--trap-ink, var(--warn-text));
 }
 .trap-hints {
   border: 1px solid var(--border); border-radius: 14px; padding: 20px 22px; background: var(--surface-tint);
@@ -1203,7 +1213,8 @@ button.focus-part.active, button.focus-part.active:hover:not(:disabled) { backgr
   background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
   transition: border-color 0.12s ease;
 }
-.trap-hint.focused { border-color: var(--warn-border); }
+.trap-hint { border-left: 4px solid var(--trap-fill-strong, var(--border)); }
+.trap-hint.focused { border-color: var(--trap-ink, var(--warn-border)); border-left-color: var(--trap-ink, var(--warn-border)); box-shadow: 0 1px 6px rgba(0, 0, 0, 0.06); }
 .trap-hint-top { display: flex; gap: 8px; align-items: center; margin-bottom: 4px; }
 .trap-name { font-weight: 700; font-size: 0.98rem; color: var(--text); }
 .trap-meaning { margin: 0 0 8px; font-size: 0.9rem; line-height: 1.5; color: var(--text-body); }
@@ -1786,3 +1797,22 @@ table.sus tbody tr.done th[scope="row"] { color: var(--muted); }
 .sus-dot.selected { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
 .sus-dot input { position: absolute; opacity: 0; pointer-events: none; }
 .sus-dot:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* The AI's explanation of the video storyline, at the end of the conversation, just above the videos. */
+.section-actions { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.bridge { margin-top: 16px; padding: 16px 18px; border-radius: 12px; background: var(--info-bg); border: 1px solid var(--border); border-left: 4px solid var(--teal); }
+.bridge-who { font-size: 0.74rem; font-weight: 700; color: var(--muted); }
+.bridge-title { margin: 2px 0 6px; font-size: 1.05rem; }
+.bridge p { margin: 4px 0; line-height: 1.55; }
+.bridge-intro { font-size: 0.98rem; }
+.bridge-moments { list-style: none; padding: 0; margin: 12px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.bridge-moments li { background: var(--surface); border: 1px solid var(--border); border-top: 3px solid; border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; }
+.bridge-chapter { display: block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
+.bridge-label { display: block; margin: 2px 0 4px; }
+.bridge-k { font-weight: 600; }
+.bridge .bridge-watch { padding: 2px 0; margin-top: auto; align-self: flex-start; }
+.bridge-takeaway { font-style: italic; }
+.bridge-go { margin-top: 8px; }
+.bridge-changed { margin-top: 8px !important; }
+.bridge-changed .link, .bridge-jump { padding: 0; }
+.fu-pill.fu-pill-videos { border-color: var(--teal); color: var(--teal); }

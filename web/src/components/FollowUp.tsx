@@ -3,14 +3,27 @@ import CrisisNotice from "./CrisisNotice";
 import MicButton from "./MicButton";
 import ToneChip from "./ToneChip";
 import VoiceChat from "./VoiceChat";
-import { logEvent, requestFollowUp, speakReply } from "../lib/api";
+import { logEvent, requestFollowUp, requestVideoBridge, speakReply } from "../lib/api";
 import { setSupportPreference } from "../lib/session";
 import { SHOW_SUPPORT_PICKER } from "../lib/features";
-import { MODE_INFO, TONE_INFO, type FollowUpKind, type FollowUpTurn, type Support } from "../types";
+import { CHAPTER_INFO, MODE_INFO, TONE_INFO, type FollowUpKind, type FollowUpTurn, type StoryMoment, type Support, type VideoBridge } from "../types";
 
 // DR2: after the response, the participant steers the conversation: ask a follow-up, add a thought, say it doesn't
 // fit, or change the kind of help and tone. Replies are written by the AI and stored with the entry.
 const MAX_TURNS = 8; // matches the server limit per thought
+// Near the end of the conversation the AI explains the video storyline below: after this many of its replies, when
+// they reach the follow-up limit, or when they ask ("Why these videos?").
+const BRIDGE_AFTER_REPLIES = 3;
+const momentKey = (ms: StoryMoment[]) => ms.map((m) => m.segment_id).join("|");
+
+/** The explanation as plain text, for the conversation history the AI is sent later. */
+function bridgeText(b: VideoBridge, ms: StoryMoment[]) {
+  return [
+    `About the videos below: ${b.intro}`,
+    ...b.moments.map((x, i) => `Moment ${i + 1}${ms[i] ? ` (“${ms[i].label}”)` : ""}: ${x.relates} ${x.learn}`),
+    b.takeaway,
+  ].filter(Boolean).join(" ");
+}
 // A moment of silence, played on Send so the browser allows the spoken reply that follows.
 const SILENCE = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=";
 
@@ -23,6 +36,12 @@ export default function FollowUp(props: {
   onSupportChange: (s: Support) => void;
   /** The spoken voice chat; off in the text-only version, which keeps the typed (or dictated) follow-ups. */
   voiceChat?: boolean;
+  /** The storyline moments on the page now (video version), which the AI explains near the end of the conversation. */
+  stories?: StoryMoment[];
+  /** Play storyline moment `i` (from the explanation). */
+  onWatch?: (i: number) => void;
+  /** Scroll to the video stories. */
+  onShowVideos?: () => void;
 }) {
   const voiceChat = props.voiceChat ?? true;
   const [turns, setTurns] = useState<FollowUpTurn[]>([]);
@@ -31,6 +50,8 @@ export default function FollowUp(props: {
   const [err, setErr] = useState("");
   const [voiceActive, setVoiceActive] = useState(false);
   const [speaking, setSpeaking] = useState(""); // the AI's words so far in the voice chat
+  const [bridgeBusy, setBridgeBusy] = useState(false); // the video explanation is being written
+  const [bridgeErr, setBridgeErr] = useState("");
   const threadRef = useRef<HTMLOListElement>(null);
   // Read-aloud: replies to a message they dictated with Speak are read out, like the voice chat; any reply can be.
   const dictated = useRef(false);
@@ -109,7 +130,7 @@ export default function FollowUp(props: {
     const el = threadRef.current;
     if (!el) return;
     el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
-  }, [turns.length, busy, speaking]);
+  }, [turns.length, busy, speaking, bridgeBusy]);
   useEffect(() => {
     if (!turns.length) return;
     const box = section.current?.getBoundingClientRect();
@@ -121,6 +142,50 @@ export default function FollowUp(props: {
   const { support } = props;
   const sent = turns.filter((t) => t.role === "user").length;
   const atLimit = sent >= MAX_TURNS;
+
+  // ---- the video explanation
+  const stories = props.stories ?? [];
+  const storiesKey = momentKey(stories);
+  const lastBridge = [...turns].reverse().find((t) => t.bridge)?.bridge;
+  const explained = !!lastBridge && momentKey(lastBridge.moments) === storiesKey;
+  const crisis = turns.some((t) => t.crisis);
+  const replies = turns.filter((t) => t.role === "assistant" && !t.crisis && !t.bridge).length;
+  const autoTried = useRef(false);
+  const bridgeRef = useRef<HTMLDivElement>(null);
+
+  async function explainVideos(auto: boolean) {
+    if (!stories.length || bridgeBusy || crisis || explained) return;
+    const moments = stories;
+    setBridgeBusy(true);
+    setBridgeErr("");
+    logEvent(props.participantId, props.entryId, "video_bridge_request", {
+      auto, replies, again: !!lastBridge, segments: moments.map((m) => m.segment_id),
+    });
+    try {
+      const r = await requestVideoBridge({ participant_id: props.participantId, entry_id: props.entryId, support, history: turns, moments });
+      if (r.crisis) setTurns((cur) => [...cur, { role: "assistant", content: "", crisis: true }]);
+      else if (r.bridge) {
+        const b = r.bridge;
+        setTurns((cur) => [...cur, { role: "assistant", content: bridgeText(b, moments), bridge: { data: b, moments } }]);
+        if (!auto) requestAnimationFrame(() => bridgeRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }));
+      }
+    } catch (e) {
+      setBridgeErr(e instanceof Error ? e.message : "The videos couldn't be explained just now.");
+    } finally {
+      setBridgeBusy(false);
+    }
+  }
+
+  // Around the end of the conversation: after a few replies, or once they reach the follow-up limit. Once only; after
+  // "Show another video" they can ask again from the card.
+  useEffect(() => {
+    if (autoTried.current || lastBridge || busy || voiceActive || !stories.length) return;
+    if (replies >= BRIDGE_AFTER_REPLIES || atLimit) {
+      autoTried.current = true;
+      void explainVideos(true);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [replies, atLimit, busy, voiceActive, storiesKey]);
 
   const quick: Quick[] = [
     ...(support.tone !== "gentle" ? [{ label: "Say it more gently", kind: "restyle" as const, message: "Could you say that more gently?", next: { tone: "gentle" as const } }] : []),
@@ -210,6 +275,20 @@ export default function FollowUp(props: {
               {turns.map((t, i) =>
                 t.crisis ? (
                   <li key={i} className="thread-crisis"><CrisisNotice /></li>
+                ) : t.bridge ? (
+                  <li key={i} className="bubble ai">
+                    <span className="bubble-who">AI</span>
+                    <p>
+                      {t.bridge === lastBridge
+                        ? "Before you go on, I've written below why the videos on this page were suggested for you and what you could take from each. "
+                        : "I explained an earlier set of videos here. "}
+                      {t.bridge === lastBridge && (
+                        <button type="button" className="link bridge-jump" onClick={() => bridgeRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}>
+                          Read it ↓
+                        </button>
+                      )}
+                    </p>
+                  </li>
                 ) : (
                   <li key={i} className={t.role === "user" ? "bubble you" : "bubble ai"}>
                     <span className="bubble-who">
@@ -230,6 +309,9 @@ export default function FollowUp(props: {
                 ),
               )}
               {busy && <li className="bubble ai pending"><span className="bubble-who">AI</span><p>Thinking…</p></li>}
+              {bridgeBusy && (
+                <li className="bubble ai pending"><span className="bubble-who">AI</span><p>Looking at how the videos below relate to you…</p></li>
+              )}
               {speaking && (
                 <li className="bubble ai live" aria-live="off">
                   <span className="bubble-who">AI · speaking</span>
@@ -247,6 +329,11 @@ export default function FollowUp(props: {
                 {q.label}
               </button>
             ))}
+            {stories.length > 0 && !explained && !crisis && (
+              <button type="button" className="fu-pill fu-pill-videos" disabled={busy || bridgeBusy || voiceActive} onClick={() => void explainVideos(false)}>
+                Why these videos?
+              </button>
+            )}
           </div>
 
           <div className={disabled ? "fu-composer disabled" : "fu-composer"}>
@@ -267,8 +354,79 @@ export default function FollowUp(props: {
           </div>
           <span className="fu-hint">Enter to send · Shift+Enter for a new line</span>
           {err && <p className="error">{err}</p>}
+          {bridgeErr && <p className="error">{bridgeErr}</p>}
         </div>
       </div>
+
+      {lastBridge && (
+        <div className="bridge" ref={bridgeRef}>
+          <BridgeCard
+            bridge={lastBridge.data}
+            moments={lastBridge.moments}
+            current={explained}
+            busy={bridgeBusy}
+            onWatch={(n) => {
+              logEvent(props.participantId, props.entryId, "video_bridge_watch", { index: n, segment_id: lastBridge.moments[n]?.segment_id });
+              props.onWatch?.(n);
+            }}
+            onShowVideos={() => {
+              logEvent(props.participantId, props.entryId, "video_bridge_go");
+              props.onShowVideos?.();
+            }}
+            onExplainAgain={() => void explainVideos(false)}
+          />
+        </div>
+      )}
     </section>
+  );
+}
+
+/** The AI's explanation of the video storyline: why it is here, and for each moment how it relates and what to take. */
+function BridgeCard(props: {
+  bridge: VideoBridge;
+  moments: StoryMoment[];
+  /** These are still the moments on the page (not swapped away since). */
+  current: boolean;
+  busy: boolean;
+  onWatch: (i: number) => void;
+  onShowVideos: () => void;
+  onExplainAgain: () => void;
+}) {
+  const { bridge, moments } = props;
+  return (
+    <>
+      <span className="bridge-who">From the AI · about the videos below</span>
+      <h3 className="bridge-title">Why these videos are here for you</h3>
+      <p className="bridge-intro">{bridge.intro}</p>
+      <ol className="bridge-moments">
+        {bridge.moments.map((x, i) => {
+          const m = moments[i];
+          if (!m) return null;
+          const info = CHAPTER_INFO[m.chapter];
+          return (
+            <li key={m.segment_id + i} style={{ borderTopColor: info.color }}>
+              <span className="bridge-chapter" style={{ color: info.color }}>{i + 1}. {info.label}</span>
+              <strong className="bridge-label">{m.label}</strong>
+              <p><span className="bridge-k">How it relates to you:</span> {x.relates}</p>
+              <p><span className="bridge-k">What you can take from it:</span> {x.learn}</p>
+              {props.current && (
+                <button type="button" className="link bridge-watch" onClick={() => props.onWatch(i)}>▶ Watch this moment</button>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+      {bridge.takeaway && <p className="bridge-takeaway">{bridge.takeaway}</p>}
+      {props.current ? (
+        <button type="button" className="secondary bridge-go" onClick={props.onShowVideos}>Go to the videos ↓</button>
+      ) : (
+        <p className="muted small bridge-changed">
+          You've swapped in other videos since this was written.{" "}
+          <button type="button" className="link" disabled={props.busy} onClick={props.onExplainAgain}>
+            {props.busy ? "Explaining…" : "Explain the new videos"}
+          </button>
+        </p>
+      )}
+    </>
   );
 }

@@ -1,4 +1,4 @@
-import type { ClarifyQuestion, Condition, EmotionRating, FollowUpKind, ReframeResult, RewriteResult, StoryMoment, Support } from "../types";
+import type { ClarifyQuestion, Condition, EmotionRating, FollowUpKind, ReframeResult, RewriteResult, StoryMoment, Support, VideoBridge } from "../types";
 
 // Three real moments from the verified clip library (two speakers), so the preview plays the storyline as built.
 const MOCK_STORYLINE: StoryMoment[] = [{"chapter": "felt", "segment_id": "yt_Cn3WPb6GJlI_118", "video_id": "Cn3WPb6GJlI", "channel": "Smile 2 Jannah", "title": "WHEN I FAILED MY A-LEVEL EXAMS", "speaker_context": "Speaker recounting their experience with A-level exam results", "challenge": "The speaker failed to achieve the required grades in one subject for university admission.", "how_they_coped": "They reflected on their effort, accepted the setback without blaming God, and found out they were still accepted to university despite the lower grade.", "content_warnings": [], "start_seconds": 148, "end_seconds": 174, "clip_start": 118, "clip_end": 221, "stage": "low_point", "arc": {"stages": [{"stage": "setback", "start": 118}, {"stage": "low_point", "start": 148}, {"stage": "coping", "start": 176}, {"stage": "turning_point", "start": 202}, {"stage": "now", "start": 208}], "tone": [[118, 0], [125, 0], [131, 0], [138, 0], [148, -1], [156, -2], [164, -2], [169, -2], [176, 1], [183, 1], [189, 1], [196, 0], [202, 1], [208, 2], [214, 2]]}, "label": "Results that felt like the end", "why": "Like you, this speaker took one disappointing result as a sign they would not get where they hoped.", "differs": "Their results were A-levels for university entry, not a single course exam."}, {"chapter": "turn", "segment_id": "yt_j_zo2uVc75E_37", "video_id": "j_zo2uVc75E", "channel": "Doctor A", "title": "How I Got Into My Dream Medical School", "speaker_context": "Doctor Ajay recounting his journey to medical school", "challenge": "He was initially relaxed and unfocused in 11th grade, risking failure to get into medical school.", "how_they_coped": "He had an eye-opening moment in 12th grade that motivated him to study seriously and improve his performance.", "content_warnings": [], "start_seconds": 124, "end_seconds": 152, "clip_start": 37, "clip_end": 161, "stage": "turning_point", "arc": {"stages": [{"stage": "now", "start": 37}, {"stage": "setback", "start": 59}, {"stage": "low_point", "start": 124}, {"stage": "turning_point", "start": 131}], "tone": [[37, 1], [42, 0], [43, 1], [47, 2], [52, 1], [57, 0], [59, 0], [61, 1], [63, 2], [68, 0], [72, 1], [76, 1], [78, 1], [79, 1], [80, 1], [82, 2], [84, 1], [86, -1], [89, 0], [91, 1], [97, -1], [98, 0], [100, 1], [105, 1], [106, 1], [110, 0], [111, 0], [117, 1], [120, 1], [124, -1], [129, -2], [131, 1], [134, 0], [136, 0], [140, -1], [144, 1], [149, 1], [151, 1], [155, 1], [160, 1]]}, "label": "Deciding it was not over", "why": "This speaker describes the moment a setback on the way to medical school stopped feeling final.", "differs": "He was applying to medical school, a longer road than one course."}, {"chapter": "helped", "segment_id": "yt_Cn3WPb6GJlI_118", "video_id": "Cn3WPb6GJlI", "channel": "Smile 2 Jannah", "title": "WHEN I FAILED MY A-LEVEL EXAMS", "speaker_context": "Speaker recounting their experience with A-level exam results", "challenge": "The speaker failed to achieve the required grades in one subject for university admission.", "how_they_coped": "They reflected on their effort, accepted the setback without blaming God, and found out they were still accepted to university despite the lower grade.", "content_warnings": [], "start_seconds": 176, "end_seconds": 202, "clip_start": 118, "clip_end": 221, "stage": "coping", "arc": {"stages": [{"stage": "setback", "start": 118}, {"stage": "low_point", "start": 148}, {"stage": "coping", "start": 176}, {"stage": "turning_point", "start": 202}, {"stage": "now", "start": 208}], "tone": [[118, 0], [125, 0], [131, 0], [138, 0], [148, -1], [156, -2], [164, -2], [169, -2], [176, 1], [183, 1], [189, 1], [196, 0], [202, 1], [208, 2], [214, 2]]}, "label": "Finding another way forward", "why": "Here the first speaker describes what they did next, which echoes the small next step in your response.", "differs": ""}];
@@ -130,6 +130,21 @@ export async function mockFollowUp(args: { kind: FollowUpKind; support: Support;
     next_step: "One small step: write down the single piece of feedback you'd most like to act on, and pick a day this week to start.",
   };
   return { reply: `[Mock reply] ${replies[args.kind]}` };
+}
+
+export async function mockVideoBridge(moments: StoryMoment[]): Promise<{ bridge: VideoBridge }> {
+  await new Promise((r) => setTimeout(r, 700));
+  return {
+    bridge: {
+      intro: "[Mock] These videos are here because they speak to the part of your thought that says this one setback decides everything.",
+      moments: moments.map((m, i) => ({
+        n: i + 1,
+        relates: `Like you, this person (${m.speaker_context || m.channel}) went through something that felt final at the time.`,
+        learn: "It's a reminder that how it feels right now isn't the whole story.",
+      })),
+      takeaway: "As you watch, notice the moment their view starts to shift.",
+    },
+  };
 }
 
 export async function mockAnonymize(texts: string[]): Promise<string[]> {

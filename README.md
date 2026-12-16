@@ -122,7 +122,7 @@ and reopen Settings to refresh the model list. GitHub Actions supplies the produ
    Set `STUDY_ACCESS_CODE` to the shared study code (quote it in dotenv files if it contains a `#`). Set
    `OPENAI_API_KEY` to enable OpenAI. Both values belong only on the server. Optionally set `OPENAI_MODELS`
    (comma-separated) to choose which low-cost OpenAI models Settings offers (only `-mini` and `-nano` models are
-   accepted); the first is the default. GPT-5 and o-series
+   accepted); the first is the default (`gpt-5.4-mini`), also used when the primary provider hits a rate limit. GPT-5 and o-series
    models are called with `OPENAI_REASONING_EFFORT` (default `low`) instead of a temperature. Use one model for
    every participant so the model doesn't become a difference between them.
 4. Deploy the functions:
@@ -171,7 +171,7 @@ Once admitted, open **Settings** in the header to select the API provider and mo
 With an OpenAI key configured, a Groq HTTP 429 automatically retries using the selected OpenAI fallback model.
 Selecting OpenAI sends requests there directly, including rewrite suggestions.
 
-Each participant goes through: **Welcome → Version A → Version B → comparison questions → Done.** Each version ends with a short usability page: the ten-item System Usability Scale (SUS, scored 0–100 when all ten are answered) and two optional one-line questions, where the version would be most useful and its biggest shortcoming. The comparison page asks everyone which part helped most (the written reframe, the AI conversation or the video stories) and adds a rating of the conversation for participants who used it. In the storyline, “Show another video” swaps a moment for one of up to two alternates per chapter from other videos, which the AI already judged a fit and timed the same way (event `storyline_swap`). (The video-diary concept page is set aside: `SHOW_DIARY` in `web/src/lib/features.ts`.)
+Each participant goes through: **Welcome → Version A → Version B → comparison questions → Done.** Each version ends with a short usability page: the ten-item System Usability Scale (SUS, scored 0–100 when all ten are answered) and two optional one-line questions, where the version would be most useful and its biggest shortcoming. The comparison page asks everyone which part helped most (the written reframe, the AI conversation or the video stories) and adds a rating of the conversation for participants who used it. In the video version, “Show another video” (beside “Hide video stories”) swaps the storyline's moments for alternates from other videos, up to two per chapter, which the AI already judged a fit and timed the same way (event `storyline_swap`). Near the end of the conversation (after the AI's third reply, at the follow-up limit, or when the participant taps “Why these videos?”) the AI explains the storyline just above it: why these videos were suggested, how each moment relates to what the participant said, and what they could take from it, with a button to play each moment (reframe action `video_bridge`, stored in `followups` with kind `video_bridge`; events `video_bridge_request`, `video_bridge_watch`, `video_bridge_go`). After a swap it can explain the new videos. (The video-diary concept page is set aside: `SHOW_DIARY` in `web/src/lib/features.ts`.)
 In each version they pick a situation card, write their thought, read the reframe (plus clips in the video
 version), then pick thinking traps and rewrite the thought with AI feedback.
 

@@ -9,7 +9,7 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import { corsHeaders, json } from "../_shared/cors.ts";
-import { selectModels } from "../_shared/llm.ts";
+import { batchModels, selectModels } from "../_shared/llm.ts";
 import { NARRATIVE_RUBRIC } from "../_shared/prompts.ts";
 
 const supabase = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
@@ -95,7 +95,7 @@ Deno.serve(async (req) => {
   const limit = Math.max(0, Math.min(60, Number.isInteger(body?.limit) ? body.limit : 24));
 
   // One fixed coder for every text: OpenAI when it's configured, otherwise the default provider.
-  const models = selectModels({ provider: "openai" }) ?? selectModels(null);
+  const models = batchModels();
   if (!models) return json({ error: "No model is configured." }, 500);
 
   try {

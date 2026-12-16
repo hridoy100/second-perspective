@@ -2,10 +2,10 @@ import { FunctionsHttpError } from "@supabase/supabase-js";
 import { isConfigured, supabase } from "./supabase";
 import type {
   Clarification, ClarifyQuestion, Condition, DroppedSuggestion, EmotionRating, EnhanceChoice, FollowUpKind, FollowUpTurn, Order, Ratings,
-  ReframeResult, RewriteResult, Severity, Support, VoiceSession, WritingHelp, WritingLog, WritingSuggestion,
+  ReframeResult, RewriteResult, Severity, StoryMoment, Support, VideoBridge, VoiceSession, WritingHelp, WritingLog, WritingSuggestion,
 } from "../types";
 import { blobToBase64 } from "./voice";
-import { mockAnonymize, mockClarify, mockDiscover, mockFollowUp, mockReframe, mockRewrite, mockSuggest } from "./mock";
+import { mockAnonymize, mockClarify, mockDiscover, mockFollowUp, mockReframe, mockRewrite, mockSuggest, mockVideoBridge } from "./mock";
 import { getParticipant, recordLocalEvent } from "./session";
 import { clearAccess, getAccess, getModelSettings, saveAccess, type ModelCatalog, type StudyAccess } from "./studyAccess";
 
@@ -112,6 +112,22 @@ export async function requestFollowUp(args: {
   if (!isConfigured || !supabase || !args.entry_id) return mockFollowUp(args);
   const history = args.history.filter((t) => !t.crisis).map(({ role, content }) => ({ role, content }));
   return invoke<{ reply?: string; crisis?: boolean }>("reframe", { action: "follow_up", ...args, history });
+}
+
+/** Why the storyline below was suggested: how each moment (as shown now, after any swaps) relates to them. */
+export async function requestVideoBridge(args: {
+  participant_id: string;
+  entry_id: string | null;
+  support: Support;
+  history: FollowUpTurn[];
+  moments: StoryMoment[];
+}): Promise<{ bridge?: VideoBridge; crisis?: boolean }> {
+  if (!isConfigured || !supabase || !args.entry_id) return mockVideoBridge(args.moments);
+  const history = args.history.filter((t) => !t.crisis && !t.bridge).map(({ role, content }) => ({ role, content }));
+  const moments = args.moments.map((m) => ({
+    segment_id: m.segment_id, chapter: m.chapter, label: m.label, why: m.why, start_seconds: m.start_seconds, end_seconds: m.end_seconds,
+  }));
+  return invoke("reframe", { action: "video_bridge", ...args, history, moments });
 }
 
 /** Speak-to-type: the recording is turned into text by OpenAI and not stored. */
