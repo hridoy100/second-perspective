@@ -18,7 +18,7 @@ const WRAP_UP = "About 20 seconds are left. Close now as your instructions descr
 // Halfway, a quiet note so the story isn't squeezed out by listening. It never starts a reply: the AI uses it at its
 // next turn, after the participant has finished speaking.
 const HALFWAY_AT = MAX_SECONDS / 2;
-const HALFWAY = "It's halfway through the conversation. If you already know what happened, how it feels and what worries them most, recap and move toward the story at your next turn, once they've finished speaking. If not, keep listening.";
+const HALFWAY = "It's halfway through the conversation. At your next turn, once they've finished speaking, reflect back what you've heard and move toward the story and the case for a fairer view, using what they've told you so far. Don't ask questions to fill gaps.";
 
 type Status = "idle" | "connecting" | "listening" | "speaking" | "ended";
 

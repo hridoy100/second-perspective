@@ -35,7 +35,7 @@ export function parseClarifications(v: unknown): Clarification[] {
 export const MODE_RULES: Record<SupportMode, string> = {
   listen: `They mainly want to feel heard right now.
 - "acknowledge": 2-3 sentences that reflect back what happened and how it feels, using specifics from their situation.
-- "perspective": 1-2 gentle sentences at most, or a single open question. No advice here.
+- "perspective": 1-2 gentle sentences at most. No advice and no questions here.
 - "next_step": still write one small, optional step. It stays hidden until they say they are ready for it.`,
   perspective: `They want to see the situation another way.
 - "acknowledge": 1-2 sentences.
@@ -68,7 +68,8 @@ export function clarifyMessages(situation: string, thought: string, emotion: str
 Ask only when a missing detail would noticeably change a good response, for example what worries them most, whether this has happened before, or what they fear will happen next.
 If the situation and thought already give enough to write a specific, grounded response, return no questions.
 Rules:
-- At most 2 questions, each under 12 words, addressed to "you".
+- At most 1 question, under 12 words, addressed to "you". Most of the time, return none: people who are upset find
+  questions tiring.
 - Each question has 3-4 short answer options (2-6 words each) that cover the likely answers. Do not add "Other" or "Skip": the page adds those.
 - Never ask about self-harm, health, or identifying details (names, employers, schools, places).
 - Never repeat something the situation already says.
@@ -97,38 +98,41 @@ export function followUpMessages(args: {
   const task: Record<FollowUpKind, string> = {
     message: "Reply to what they just wrote. If they added a thought or detail, respond to it specifically. If they asked a question, answer it.",
     restyle: "They asked you to respond differently. Rewrite your earlier response about their thought in the new style, 3-5 sentences.",
-    not_fit: "They said your response doesn't fit their situation. Acknowledge that briefly, then either adjust using only what they told you, or ask one short question about what feels off.",
+    not_fit: "They said your response doesn't fit their situation. Acknowledge that briefly and without defending it, then offer a different, gentler way of seeing it using only what they told you.",
     next_step: "They are ready to think about a next step. Suggest one or two small, concrete steps that fit their situation, in 2-3 sentences.",
   };
-  // Encouraging, not interviewing: at most one question in the whole thread, and a short story once they have shared.
+  // Calming and persuading, not interviewing: questions annoy people who are upset, so at most one in the whole thread
+  // (followUp checks the reply), and a story once they have shared a little.
   const askedBefore = args.history.some((t) => t.role === "assistant" && t.content.includes("?"));
   const stories = args.stories ?? [];
   const toldStory = args.history.some((t) => t.role === "assistant" &&
     (/\b(picture|imagine|i think of) (someone|a student|a person)\b/i.test(t.content) || /\b(storyline|video \d|moment \d|below)\b/i.test(t.content)));
   const encourage = args.kind === "message"
     ? `
-Your goal is to help them feel more hopeful: gently make the case for a better outcome than their thought predicts, and
-motivate them toward it, while taking their feelings seriously and never promising how things will turn out.
-${askedBefore ? "You have already asked a question in this conversation: do not ask another. End with a statement." : "Ask at most one short question, and only if something essential is missing; otherwise end with a statement."}
-${!toldStory && !askedBefore
-  ? `First check you have enough context for a story: from their thought and messages, do you know what happened, how
-it feels, and what worries them most? If something essential is missing, don't tell a story or point to a video yet:
-reply in 2-3 sentences that name what's hard and ask one open question about the missing part. Otherwise:`
-  : ""}
+Your goal is to calm them and gently persuade them toward a fairer, more hopeful view than their thought: take their
+feelings seriously, then make the case, warmly and concretely, that this is less final than it feels. Never promise how
+things will turn out.
+You are not interviewing them. Talk in statements. ${askedBefore
+  ? "You have already asked a question in this conversation: do not ask any more. No question marks at all."
+  : "Don't ask questions: work with what they've told you, even if it's little. Only if their message gives you nothing at all to respond to may you ask one short question, after something calming; otherwise no question marks at all."}
+Never ask permission, never check your understanding ("Did I get that right?"), and never end on a question.
+How to persuade, the way a caring friend would: put it in proportion (one result, one day, one group of people),
+separate what they know from what they're guessing, name what the facts don't show yet, and say that setbacks like
+this are common and people get through them one small step at a time.
 ${toldStory
-  ? "Reply in 2-5 sentences: build on the story you told (if they ask about it, tell more of it from its details) and point to one small, doable step toward a better outcome."
+  ? "Reply in 2-5 sentences: calm, build on the story you told (if they ask about it, tell more of it from its details), and point to one small, doable step toward a better outcome."
   : stories.length
-  ? `Now that they have shared more, reply in 7-10 sentences: one sentence showing you understood them, then tell one of
-the real stories below as described there (who, what happened, how it felt, what changed), connect it to them, use it to
-calm and encourage them, and end with one small, doable step.`
-  : `Now that they have shared more, reply in 5-7 sentences: one sentence reflecting what they said, then a short encouraging
-story (3-4 sentences) presented as an illustration ("Picture someone who...", "I think of a student who..."), never as a
-real or famous person, in which someone in a similar spot feels the same, takes one small step, and things turn out better
-than they feared. Keep it simple and believable, then link it back to them in one sentence.`}
+  ? `Reply in 7-10 sentences: one or two sentences that show you understood and calm them, then tell one of the real
+stories below as described there (who, what happened, how it felt, what changed), connect it to them, use it as the
+heart of the case for a fairer view, and end with one small, doable step, as a statement.`
+  : `Reply in 5-7 sentences: one or two sentences that show you understood and calm them, then a short encouraging story
+(3-4 sentences) presented as an illustration ("Picture someone who...", "I think of a student who..."), never as a real
+or famous person, in which someone in a similar spot feels the same, takes one small step, and things turn out better
+than they feared. Keep it simple and believable, then link it back to them in one sentence, as a statement.`}
 Write like a person talking: plain words, contractions, no lists or headings, and don't open with "It sounds like".
 Name what's hard plainly and warmly ("That's a really hard week."). If they used a strong word about themselves
-("useless", "a failure", "never"), gently reflect what it seems to mean for them rather than arguing with it. Offer any
-step as their choice ("if it feels right, you could..."), using only what they told you.
+("useless", "a failure", "never"), say kindly why it goes further than what happened, without arguing with how they
+feel. Offer any step as their choice ("if it feels right, you could..."), using only what they told you.
 ${stories.length ? storiesBlock(stories) : "The story is the only made-up part; never invent facts about them."}`
     : "";
   const system = `You are continuing a short reflection with someone about a negative thought. You are a warm, encouraging peer, not a therapist.
@@ -245,8 +249,7 @@ export function chatContext(scenario: string | null, situation: string, thought:
   let note = "";
   if (field) note = `\nTheir ${field.noun} is in ${field.label}: keep that in mind, and prefer examples and steps that fit that field.`;
   else if (kind) note = `\nYou don't know yet what field their ${kind === "internship" ? "internship" : "work"} is in (tech, finance, ` +
-    `healthcare, retail...). While gathering context, ask about it once, naturally ("What kind of work was it?"), and use ` +
-    `the answer: it shapes which story and which next step fit.`;
+    `healthcare, retail...). Don't ask about it; if they mention it, use it to choose which story and which next step fit.`;
   return (lines.length ? `\nTheir answers to the quick questions before the response:\n${lines.join("\n")}` : "") + note;
 }
 

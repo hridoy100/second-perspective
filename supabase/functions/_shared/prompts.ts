@@ -119,7 +119,7 @@ Return ONLY a JSON object with these keys:
 
 Stay grounded in what the person actually wrote:
 - Never invent facts about them: no past successes, strengths, effort, preparation, grades, friendships or support they did not mention.
-- If evidence against the thought would help, invite them to look for it themselves with a question (e.g. "Can you think of a time when...?") instead of asserting it.
+- If evidence against the thought would help, point gently to what the facts they gave do and don't show, or to general truths, rather than asserting facts about them. Write statements, not questions: the response should calm and persuade, not quiz them.
 - General truths about people are fine (e.g. "most people face rejection several times"); claims about this specific person are not.${styleRules(support)}`;
 
   const shots = EXAMPLES.flatMap((e) => [

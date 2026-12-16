@@ -131,7 +131,7 @@ export async function mockFollowUp(args: { kind: FollowUpKind; support: Support;
   const replies: Record<FollowUpKind, string> = {
     message: "Thanks for adding that. It makes sense that this part weighs on you most.",
     restyle: `Here it is again, ${args.support.tone} and focused on ${args.support.mode === "listen" ? "how it feels" : args.support.mode === "plan" ? "what to do next" : "another way to see it"}.`,
-    not_fit: "Sorry that missed the mark. What part of your situation did I get wrong?",
+    not_fit: "Sorry that missed the mark. Let me try it another way: this one result tells you less about you than it feels like right now.",
     next_step: "One small step: write down the single piece of feedback you'd most like to act on, and pick a day this week to start.",
   };
   return { reply: `[Mock reply] ${replies[args.kind]}` };

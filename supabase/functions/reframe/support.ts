@@ -59,7 +59,8 @@ export async function clarify(chatJSON: ChatJSON, body: Record<string, unknown>)
       })
       .filter((q) => q.question && q.options.length >= 2 && !isCrisis(q.question, ...q.options))
       .filter((q) => !fieldQ.length || !/\b(field|industry|kind of (internship|work|job)|type of (internship|work|job)|line of work)\b/i.test(q.question))
-      .slice(0, 2 - fieldQ.length);
+      // One quick question at most: the work-field one when it applies, otherwise the AI's (if it found one worth asking).
+      .slice(0, 1 - fieldQ.length);
     return json({ questions: [...fieldQ, ...questions] });
   } catch (e) {
     console.warn("clarify failed:", e instanceof Error ? e.message : e);
@@ -108,16 +109,27 @@ export async function followUp(
 
   try {
     const models = new Set<string>();
-    const r = await chatJSON<{ reply?: string }>(
-      followUpMessages({
-        situation: entry.situation + chatContext(entry.scenario, entry.situation, entry.thought, entry.support) +
-          await toneHint(supabase, participant_id, [...(((entry.support as Record<string, unknown> | null)?.voice_tones as string[]) ?? []), body.voice_tone]).catch(() => ""),
-        thought: entry.thought, reframe: entry.reframe, history, message, kind, support,
-        stories: await shownStories(supabase, entry.condition, entry.segments_shown).catch(() => []),
-      }),
-      { temperature: 0.5, maxTokens: 700, onModel: (m) => models.add(m) },
-    );
-    const reply = String(r?.reply ?? "").trim().slice(0, 2000);
+    const prompt = followUpMessages({
+      situation: entry.situation + chatContext(entry.scenario, entry.situation, entry.thought, entry.support) +
+        await toneHint(supabase, participant_id, [...(((entry.support as Record<string, unknown> | null)?.voice_tones as string[]) ?? []), body.voice_tone]).catch(() => ""),
+      thought: entry.thought, reframe: entry.reframe, history, message, kind, support,
+      stories: await shownStories(supabase, entry.condition, entry.segments_shown).catch(() => []),
+    });
+    const opts = { temperature: 0.5, maxTokens: 700, onModel: (m: string) => models.add(m) };
+    let reply = String((await chatJSON<{ reply?: string }>(prompt, opts))?.reply ?? "").trim().slice(0, 2000);
+    // Too many questions annoy people who are upset: at most one question in the whole conversation. A reply that asks
+    // more (a second question, or any after one was already asked) is rewritten once as statements.
+    const askedBefore = history.some((t) => t.role === "assistant" && t.content.includes("?"));
+    const questions = (reply.match(/\?/g) ?? []).length;
+    if (reply && (questions > 1 || (askedBefore && questions > 0))) {
+      const again = await chatJSON<{ reply?: string }>([
+        ...prompt,
+        { role: "assistant", content: JSON.stringify({ reply }) },
+        { role: "user", content: "(Note from the study tool, not from them: rewrite that reply without any questions. Keep what it says, but say it as calm, warm statements. Same JSON format.)" },
+      ], opts).catch(() => null);
+      const fixed = String(again?.reply ?? "").trim().slice(0, 2000);
+      if (fixed && (fixed.match(/\?/g) ?? []).length < questions) reply = fixed;
+    }
     if (!reply) throw new Error("Empty follow-up reply from model");
     if (isCrisis(reply)) throw new Error("Follow-up reply failed the safety screen");
     await supabase.from("followups").insert({
