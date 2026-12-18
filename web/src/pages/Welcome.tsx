@@ -12,8 +12,8 @@ export default function Welcome() {
   const [code, setCode] = useState("");
   const [showCode, setShowCode] = useState(false);
   const [agree, setAgree] = useState(false);
-  // Researchers set the order via ?order=text-first / ?order=video-first, or the settings panel below.
-  const [order, setOrder] = useState<Order>(params.get("order") === "video-first" ? "video-first" : "text-first");
+  // Video-first unless a study link says ?order=text-first; researchers can also switch it in the settings panel below.
+  const [order, setOrder] = useState<Order>(params.get("order") === "text-first" ? "text-first" : "video-first");
   // Between-subjects groups for this sign-in are chosen in Settings; a study link's ?enhance=on|off and
   // ?help=clearer|gentler|negative set them too.
   useEffect(() => {
@@ -146,22 +146,22 @@ export default function Welcome() {
             <summary>Researcher settings (order &amp; links)</summary>
             <div className="researcher-body">
               <div className="choice-grid">
+                <label className={order === "video-first" ? "choice-pill selected" : "choice-pill"}>
+                  <input type="radio" name="order" checked={order === "video-first"} onChange={() => setOrder("video-first")} />
+                  <span><strong>Video-first (default):</strong> A = video · B = text-only</span>
+                </label>
                 <label className={order === "text-first" ? "choice-pill selected" : "choice-pill"}>
                   <input type="radio" name="order" checked={order === "text-first"} onChange={() => setOrder("text-first")} />
                   <span><strong>Text-first:</strong> A = text-only · B = video</span>
                 </label>
-                <label className={order === "video-first" ? "choice-pill selected" : "choice-pill"}>
-                  <input type="radio" name="order" checked={order === "video-first"} onChange={() => setOrder("video-first")} />
-                  <span><strong>Video-first:</strong> A = video · B = text-only</span>
-                </label>
               </div>
               <p className="small muted" style={{ margin: "12px 0 10px" }}>The links also carry the clip search and writing suggestion groups chosen in Settings.</p>
               <div className="copy-links">
-                <button type="button" className="secondary btn-sm" onClick={() => copyStudyLink("text-first")}>
-                  Copy Text-first URL
-                </button>
                 <button type="button" className="secondary btn-sm" onClick={() => copyStudyLink("video-first")}>
                   Copy Video-first URL
+                </button>
+                <button type="button" className="secondary btn-sm" onClick={() => copyStudyLink("text-first")}>
+                  Copy Text-first URL
                 </button>
                 {copiedLink && <span className="small muted">{copiedLink}</span>}
               </div>

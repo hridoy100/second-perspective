@@ -225,8 +225,8 @@ Milestone 3 additions (both versions; they follow the design requirements in the
   stored. At the end, participants can download their reflections and choose whether anonymized versions may be quoted.
 Counterbalance which version has the videos:
 
+- A = with videos, B = text-only (the default when a link has no `order`): `https://<user>.github.io/<repo>/#/?order=video-first`
 - A = text-only, B = with videos: `https://<user>.github.io/<repo>/#/?order=text-first`
-- A = with videos, B = text-only: `https://<user>.github.io/<repo>/#/?order=video-first`
 - Or set it under "Researcher settings" on the welcome page.
 
 The interview guide is in `study/interview_protocol.md`.
